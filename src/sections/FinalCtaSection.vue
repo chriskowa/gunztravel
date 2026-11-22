@@ -1,5 +1,6 @@
 <script setup>
 import { faWhatsapp } from '@fortawesome/free-brands-svg-icons'
+
 defineProps({
   waHref: {
     type: String,
@@ -9,20 +10,22 @@ defineProps({
 </script>
 
 <template>
-  <section class="px-4 py-20 lg:px-6 lg:py-28">
-    <div class="mx-auto max-w-7xl rounded-[2rem] bg-gradient-to-br from-brand-400 via-brand-500 to-brand-600 p-8 text-ink-900 shadow-soft lg:p-12">
+  <section class="px-4 py-14 lg:px-6 lg:py-20">
+    <div class="mx-auto max-w-7xl rounded-[2rem] bg-gradient-to-br from-brand-400 via-brand-500 to-brand-600 p-7 text-ink-900 shadow-soft sm:p-10 lg:p-12">
       <div class="grid gap-6 lg:grid-cols-[1fr_auto] lg:items-center">
         <div>
-          <h2 class="text-3xl font-black tracking-tight sm:text-4xl">Butuh travel atau sewa mobil dari Malang?</h2>
-          <p class="mt-3 max-w-2xl text-base leading-7 text-ink-900/80">
-            Hubungi admin Gunz Travel sekarang untuk cek jadwal, harga, dan ketersediaan armada.
+          <h2 class="text-2xl font-black tracking-tight text-ink-900 sm:text-3xl lg:text-4xl">
+            Siap berangkat travel, sewa mobil, atau trip wisata Jawa Timur?
+          </h2>
+          <p class="mt-3 max-w-2xl text-sm leading-6 text-ink-900/90 sm:text-base sm:leading-7">
+            Kirim tanggal, titik jemput, dan tujuan Anda via WhatsApp. Admin Gunz Travel siap bantu cek ketersediaan unit dan jadwal.
           </p>
         </div>
         <a
           :href="waHref"
           target="_blank"
           rel="noopener"
-          class="inline-flex items-center justify-center gap-2 rounded-full bg-ink-900 px-8 py-4 text-sm font-black text-white transition hover:bg-white hover:text-ink-900"
+          class="inline-flex min-h-[48px] items-center justify-center gap-2.5 rounded-full bg-ink-900 px-8 py-4 text-sm font-black text-white transition hover:bg-white hover:text-ink-900"
         >
           <font-awesome-icon :icon="faWhatsapp" class="text-xl" />
           Chat WhatsApp Sekarang

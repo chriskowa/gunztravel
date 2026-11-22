@@ -2,7 +2,7 @@
 import { FontAwesomeIcon } from '@fortawesome/vue-fontawesome'
 import { faCalendarCheck, faComments, faCircleCheck, faCarSide } from '@fortawesome/free-solid-svg-icons'
 
-const props = defineProps({
+defineProps({
   steps: {
     type: Array,
     default: () => [
@@ -32,36 +32,34 @@ const props = defineProps({
 </script>
 
 <template>
-  <section class="bg-gradient-to-br from-orange-50 via-white to-amber-50 px-4 py-24 text-slate-900 lg:px-6 lg:py-32">
+  <section class="border-y border-slate-200/70 bg-brand-50/50 px-4 py-14 text-slate-900 lg:px-6 lg:py-20">
     <div class="mx-auto max-w-7xl">
-      <div class="mb-16 max-w-2xl">
-        <p class="mb-4 text-sm font-extrabold uppercase tracking-widest text-brand-700">Proses Mudah</p>
-        <h2 class="text-3xl font-black leading-tight tracking-tight text-slate-950 sm:text-4xl lg:text-5xl lg:leading-tight">
-          Cepat, jelas, tanpa ribet.
-        </h2>
-        <p class="mt-6 text-base leading-relaxed text-slate-600 sm:text-lg">
-          Hanya butuh beberapa menit. Kirim rincian perjalanan, dapatkan konfirmasi instan, dan kendaraan premium siap menjemput Anda tepat waktu.
+      <div class="flex flex-col gap-3 md:flex-row md:items-end md:justify-between">
+        <div class="max-w-xl">
+          <p class="text-xs font-extrabold uppercase tracking-wider text-brand-800">Cara Pemesanan</p>
+          <h2 class="mt-2 text-2xl font-black tracking-tight text-slate-950 sm:text-3xl lg:text-4xl">
+            Cepat, jelas, tanpa ribet
+          </h2>
+        </div>
+        <p class="max-w-md text-sm leading-6 text-slate-600">
+          Kirim rincian perjalanan via WhatsApp, dapatkan konfirmasi jadwal dan armada dari admin.
         </p>
       </div>
 
-      <div class="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+      <div class="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
         <div
           v-for="(step, index) in steps"
           :key="step.title"
-          class="relative overflow-hidden rounded-[2.5rem] border border-white bg-white p-8 shadow-soft transition-all duration-300 hover:-translate-y-1.5 hover:shadow-xl"
+          class="relative overflow-hidden rounded-3xl border border-slate-200 bg-white p-6"
         >
-          <!-- Number watermark -->
-          <div class="absolute -right-4 -top-6 text-8xl font-black text-slate-100 select-none">
-            {{ index + 1 }}
-          </div>
-          
-          <div class="relative z-10">
-            <div class="mb-6 flex h-14 w-14 items-center justify-center rounded-3xl bg-brand-50 text-xl text-brand-700 shadow-inner ring-1 ring-brand-100">
+          <div class="mb-4 flex items-center justify-between">
+            <div class="flex h-11 w-11 items-center justify-center rounded-2xl bg-brand-50 text-lg text-brand-800 ring-1 ring-brand-200">
               <font-awesome-icon :icon="step.icon" />
             </div>
-            <h3 class="mb-3 text-xl font-black text-slate-950">{{ step.title }}</h3>
-            <p class="text-sm leading-relaxed text-slate-600">{{ step.desc }}</p>
+            <span class="text-2xl font-black text-slate-300">0{{ index + 1 }}</span>
           </div>
+          <h3 class="text-lg font-black text-slate-950">{{ step.title }}</h3>
+          <p class="mt-1.5 text-sm leading-6 text-slate-600">{{ step.desc }}</p>
         </div>
       </div>
     </div>

@@ -1,16 +1,22 @@
 <script setup>
 import { computed, onMounted, onUnmounted } from 'vue'
-import { useRoute } from 'vue-router'
+import { faWhatsapp } from '@fortawesome/free-brands-svg-icons'
 import {
   faCarSide,
   faCity,
+  faCloudSun,
   faComments,
+  faCompass,
+  faFireFlameCurved,
   faLocationDot,
   faMountain,
   faMosque,
   faPlaneDeparture,
+  faTree,
+  faUmbrellaBeach,
   faUserTie,
   faVanShuttle,
+  faWater,
 } from '@fortawesome/free-solid-svg-icons'
 import { fleets } from '../data/fleets'
 import AreaSection from '../sections/AreaSection.vue'
@@ -21,7 +27,6 @@ import FleetSection from '../sections/FleetSection.vue'
 import HeroSection from '../sections/HeroSection.vue'
 import PriceSection from '../sections/PriceSection.vue'
 import QuickBookingSection from '../sections/QuickBookingSection.vue'
-import ReviewsSection from '../sections/ReviewsSection.vue'
 import ServicesSection from '../sections/ServicesSection.vue'
 import StepsSection from '../sections/StepsSection.vue'
 import ToursSection from '../sections/ToursSection.vue'
@@ -29,7 +34,7 @@ import ToursSection from '../sections/ToursSection.vue'
 const phone = '6281805093192'
 
 const waHref = computed(() => {
-  const text = 'Halo Gunz Travel, saya ingin bertanya tentang layanan travel atau sewa mobil.'
+  const text = 'Halo Gunz Travel, saya ingin bertanya tentang layanan travel, sewa mobil, atau paket wisata.'
   return `https://wa.me/${phone}?text=${encodeURIComponent(text)}`
 })
 
@@ -58,7 +63,7 @@ const services = [
   {
     icon: faCity,
     title: 'Travel Malang Surabaya',
-    desc: 'Travel Malang Surabaya door to door mulai Rp150.000/orang. Jemput rumah, hotel, stasiun.',
+    desc: 'Travel Malang Surabaya door to door mulai Rp150.000/orang. Jemput rumah, hotel, atau stasiun.',
     url: '/travel-malang-surabaya/',
   },
   {
@@ -70,68 +75,111 @@ const services = [
   {
     icon: faVanShuttle,
     title: 'Hiace dan Elf Rombongan',
-    desc: 'Sewa Hiace Commuter, Hiace Premio, dan Elf Long untuk rombongan 14 sampai 18 seat.',
+    desc: 'Sewa Hiace Commuter, Hiace Premio, dan Elf Long untuk rombongan 10 sampai 18 seat.',
     url: '/sewa-hiace-malang/',
   },
 ]
 
+const featuredTours = [
+  {
+    icon: faMountain,
+    tag: 'Favorit Bule & Lokal',
+    title: 'Paket Wisata Bromo',
+    desc: 'Open trip & private Mount Bromo Sunrise Tour dari Malang atau Surabaya. Jeep 4WD Penanjakan, Kawah, dan Savana.',
+    priceFrom: 'Mulai Rp250.000/org',
+    image: '/bromo.webp',
+    url: '/paket-wisata-bromo/',
+  },
+  {
+    icon: faCloudSun,
+    tag: 'Negeri di Atas Awan',
+    title: 'Paket Wisata B29 Lumajang',
+    desc: 'Trip sunrise Puncak B29 Argosari (2.900 mdpl) dengan panorama lautan awan, Kaldera Bromo, dan puncak Semeru.',
+    priceFrom: 'Mulai Rp1.500.000/grup',
+    image: 'https://upload.wikimedia.org/wikipedia/commons/thumb/a/ad/Argosari_negeri_di_atas_awan.jpg/1280px-Argosari_negeri_di_atas_awan.jpg',
+    url: '/paket-wisata-b29-lumajang/',
+  },
+  {
+    icon: faWater,
+    tag: 'Top Destinasi Bule',
+    title: 'Paket Wisata Tumpak Sewu',
+    desc: 'Tumpak Sewu Waterfall Tour dari Malang & Surabaya: Panorama Viewpoint, dasar lembah, Telaga Biru, dan Goa Tetes.',
+    priceFrom: 'Mulai Rp850.000/grup',
+    image: 'https://upload.wikimedia.org/wikipedia/commons/thumb/2/25/Tumpak_sewu_waterfall.jpg/1280px-Tumpak_sewu_waterfall.jpg',
+    url: '/paket-wisata-tumpak-sewu/',
+  },
+]
+
+const moreTours = [
+  {
+    icon: faFireFlameCurved,
+    title: 'Paket Wisata Kawah Ijen',
+    shortNote: 'Blue Fire & drop Pelabuhan Ketapang (Bali)',
+    url: '/paket-wisata-kawah-ijen/',
+  },
+  {
+    icon: faCompass,
+    title: 'Tour Bromo - Tumpak Sewu - Ijen',
+    shortNote: 'East Java Overland 3D2N & 4D3N',
+    url: '/paket-wisata-bromo-tumpak-sewu-ijen/',
+  },
+  {
+    icon: faUmbrellaBeach,
+    title: 'Wisata Pantai Selatan Malang',
+    shortNote: 'Tiga Warna, Teluk Asmara, Balekambang',
+    url: '/paket-wisata-pantai-selatan-malang/',
+  },
+  {
+    icon: faTree,
+    title: 'Paket Wisata Ranu Regulo',
+    shortNote: 'Day trip & camping kaki Semeru TNBTS',
+    url: '/paket-wisata-ranu-regulo/',
+  },
+  {
+    icon: faCity,
+    title: 'City Tour Malang Batu',
+    shortNote: 'Jatim Park, Museum Angkut, Jodipan',
+    url: '/city-tour-malang-batu/',
+  },
+  {
+    icon: faMosque,
+    title: 'Wisata Religi & Ziarah Wali',
+    shortNote: 'Masjid Tiban, Gus Dur & Wali Songo',
+    url: '/wisata-religi-malang/',
+  },
+]
+
 const prices = [
-  { name: 'Travel Malang Juanda', price: 'Rp150.000/orang', best: 'Penumpang bandara' },
-  { name: 'Travel Malang Surabaya', price: 'Rp150.000/orang', best: 'Perjalanan reguler' },
-  { name: 'Sewa Avanza / Mobilio', price: 'Hubungi admin', best: 'Keluarga kecil' },
-  { name: 'Sewa Innova Reborn', price: 'Hubungi admin', best: 'Keluarga dan bisnis' },
-  { name: 'Sewa Hiace', price: 'Hubungi admin', best: 'Rombongan' },
-  { name: 'Sewa Elf Long', price: 'Hubungi admin', best: 'Rombongan besar' },
-  { name: 'Open Trip Bromo', price: 'Mulai Rp250.000/orang', best: 'Wisata Bromo' },
+  { name: 'Travel Malang Juanda', price: 'Rp150.000/orang', best: 'Penumpang bandara', url: '/travel-malang-juanda/' },
+  { name: 'Travel Malang Surabaya', price: 'Rp150.000/orang', best: 'Perjalanan reguler', url: '/travel-malang-surabaya/' },
+  { name: 'Sewa Avanza / Innova', price: 'Hubungi admin', best: 'Keluarga & dinas', url: '/sewa-mobil-malang/' },
+  { name: 'Sewa Hiace / Elf Long', price: 'Hubungi admin', best: 'Rombongan 10-18 seat', url: '/sewa-hiace-malang/' },
+  { name: 'Open Trip Bromo Sunrise', price: 'Mulai Rp250.000/orang', best: 'Wisata Bromo', url: '/paket-wisata-bromo/' },
+  { name: 'Private Trip Tumpak Sewu', price: 'Mulai Rp850.000/grup', best: 'Air terjun & Goa Tetes', url: '/paket-wisata-tumpak-sewu/' },
+  { name: 'Private Trip Puncak B29', price: 'Mulai Rp1.500.000/grup', best: 'Negeri di Atas Awan', url: '/paket-wisata-b29-lumajang/' },
 ]
 
 const areas = [
   'Malang Kota',
   'Batu',
-  'Kepanjen',
   'Juanda',
   'Surabaya',
-  'Bromo',
+  'Gunung Bromo',
+  'Puncak B29',
+  'Tumpak Sewu',
+  'Kawah Ijen',
+  'Ranu Regulo',
   'Pantai Selatan',
+  'Banyuwangi',
   'Bali',
   'Jogja',
-  'Hotel',
-  'Stasiun',
-  'Terminal',
 ]
 
 const benefits = [
-  { icon: faLocationDot, title: 'Jemput Antar Fleksibel', desc: 'Titik jemput bisa disesuaikan dengan kebutuhan customer.' },
-  { icon: faVanShuttle, title: 'Armada Lengkap', desc: 'Tersedia city car, MPV, SUV, unit premium, Hiace, dan Elf.' },
-  { icon: faUserTie, title: 'Driver Berpengalaman', desc: 'Driver memahami rute Malang, Juanda, Bromo, Batu, Bali, dan Jogja.' },
+  { icon: faLocationDot, title: 'Jemput Antar Fleksibel', desc: 'Penjemputan di rumah, hotel, stasiun, maupun Bandara Juanda Surabaya.' },
+  { icon: faVanShuttle, title: 'Armada Lengkap', desc: 'Tersedia city car, MPV, SUV, unit premium, Hiace, dan Elf Long.' },
+  { icon: faUserTie, title: 'Driver Berpengalaman', desc: 'Driver memahami rute Malang, Juanda, Bromo, B29, Tumpak Sewu, Ijen, dan Bali.' },
   { icon: faComments, title: 'Booking via WhatsApp', desc: 'Cukup kirim tanggal, tujuan, jumlah penumpang, dan titik jemput.' },
-]
-
-const tours = [
-  {
-    icon: faMountain,
-    title: 'Paket Wisata Bromo',
-    desc: 'Open trip dan private trip Bromo dari Malang dengan pilihan armada sesuai kebutuhan.',
-    url: '/paket-wisata-bromo/',
-  },
-  {
-    icon: faCity,
-    title: 'City Tour Malang Batu',
-    desc: 'Kunjungan destinasi populer Malang dan Batu untuk keluarga, kantor, dan tamu luar kota.',
-    url: '/city-tour-malang-batu/',
-  },
-  {
-    icon: faMosque,
-    title: 'Wisata Religi',
-    desc: 'Transportasi untuk ziarah dan wisata religi dengan armada keluarga atau rombongan.',
-    url: '/wisata-religi-malang/',
-  },
-]
-
-const reviews = [
-  { name: 'Pelanggan Gunz Travel', service: 'Travel Malang Juanda', text: 'Admin cepat merespons, driver tepat waktu, dan perjalanan terasa nyaman.' },
-  { name: 'Pelanggan Gunz Travel', service: 'Sewa Hiace Malang', text: 'Armada cocok untuk rombongan keluarga. Proses booking mudah melalui WhatsApp.' },
-  { name: 'Pelanggan Gunz Travel', service: 'Wisata Bromo', text: 'Perjalanan ke Bromo lancar. Driver paham rute dan komunikatif.' },
 ]
 
 const faqs = [
@@ -144,18 +192,28 @@ const faqs = [
     a: 'Harga travel Malang Surabaya mulai dari Rp150.000 per orang dengan sistem door to door. Harga final menyesuaikan titik jemput dan tujuan akhir.',
   },
   {
-    q: 'Apakah Gunz Travel melayani jemput ke rumah?',
-    a: 'Ya. Penjemputan bisa dilakukan di rumah, hotel, stasiun, bandara, atau titik lain sesuai kesepakatan. Layanan door to door tersedia untuk semua rute.',
+    q: 'Apakah Gunz Travel melayani paket wisata Bromo, B29, Tumpak Sewu, dan Kawah Ijen?',
+    a: 'Ya. Tersedia open trip dan private trip ke Gunung Bromo, Puncak B29 Lumajang, Air Terjun Tumpak Sewu, dan Kawah Ijen (termasuk paket kombinasi 3D2N dan opsi drop ke Pelabuhan Ketapang menuju Bali).',
   },
-  { q: 'Apakah bisa pesan travel mendadak?', a: 'Bisa, selama armada masih tersedia. Namun, pemesanan H-1 lebih disarankan agar jadwal lebih aman, terutama untuk travel Malang Juanda dan travel Malang Surabaya.' },
-  { q: 'Apakah tersedia layanan antar jemput Bandara Juanda?', a: 'Ya. Gunz Travel melayani travel Malang Juanda dan Juanda Malang 24 jam dengan armada nyaman dan driver berpengalaman.' },
-  { q: 'Apakah bisa sewa mobil Malang untuk luar kota?', a: 'Bisa. Sewa mobil Malang dengan driver untuk tujuan Surabaya, Bromo, Bali, Jogja, dan kota lain. Tersedia Avanza, Innova, Alphard, Pajero, Hiace, dan Elf.' },
-  { q: 'Apakah tersedia armada rombongan?', a: 'Ya. Tersedia sewa Hiace Commuter, Hiace Premio, dan Elf Long 14 sampai 18 seat untuk rombongan keluarga, kantor, dan wisata.' },
-  { q: 'Bagaimana cara booking Gunz Travel?', a: 'Customer cukup menghubungi admin melalui WhatsApp dan mengirim data perjalanan: tanggal, jam, titik jemput, tujuan, dan jumlah penumpang.' },
+  {
+    q: 'Apakah tersedia layanan untuk wisatawan mancanegara (bule)?',
+    a: 'Ya. Kami melayani private tour untuk wisatawan asing dengan English-speaking driver, penjemputan dari Bandara Juanda Surabaya atau Malang, serta pengurusan Jeep Bromo dan local guide Tumpak Sewu atau Kawah Ijen.',
+  },
+  {
+    q: 'Apakah Gunz Travel melayani jemput ke rumah atau hotel?',
+    a: 'Ya. Penjemputan bisa dilakukan di rumah, hotel, stasiun, bandara, atau titik lain sesuai kesepakatan.',
+  },
+  {
+    q: 'Apakah tersedia armada rombongan untuk wisata atau ziarah?',
+    a: 'Ya. Tersedia sewa Hiace Commuter, Hiace Premio, dan Elf Long 14 sampai 18 seat untuk rombongan keluarga, kantor, outing, dan ziarah.',
+  },
+  {
+    q: 'Bagaimana cara booking Gunz Travel?',
+    a: 'Hubungi admin melalui WhatsApp dan kirim data perjalanan: tanggal, jam, titik jemput, tujuan, dan jumlah penumpang.',
+  },
 ]
 
 /* ── SEO: FAQ + BreadcrumbList + Service JSON-LD ── */
-const route = useRoute()
 const baseUrl = 'https://gunztravel.com'
 
 function setJsonLd(id, data) {
@@ -191,7 +249,7 @@ onMounted(() => {
   setJsonLd('ld-service-home', {
     '@context': 'https://schema.org',
     '@type': 'Service',
-    serviceType: 'Travel dan Rental Mobil',
+    serviceType: 'Travel, Rental Mobil & Paket Wisata Jawa Timur',
     provider: {
       '@type': 'TravelAgency',
       name: 'Gunz Travel',
@@ -201,14 +259,19 @@ onMounted(() => {
       { '@type': 'City', name: 'Malang' },
       { '@type': 'City', name: 'Surabaya' },
       { '@type': 'Place', name: 'Bandara Juanda' },
+      { '@type': 'Place', name: 'Gunung Bromo' },
+      { '@type': 'Place', name: 'Puncak B29 Lumajang' },
+      { '@type': 'Place', name: 'Air Terjun Tumpak Sewu' },
+      { '@type': 'Place', name: 'Kawah Ijen Banyuwangi' },
     ],
     hasOfferCatalog: {
       '@type': 'OfferCatalog',
-      name: 'Travel & Sewa Mobil Malang',
+      name: 'Travel, Sewa Mobil & Paket Wisata Jawa Timur',
       itemListElement: [
         { '@type': 'OfferCatalog', name: 'Travel Malang Juanda 24 Jam', itemListElement: [{ '@type': 'Offer', itemOffered: { '@type': 'Service', name: 'Travel Malang Juanda', description: 'Antar jemput Malang ke Bandara Juanda 24 jam door to door' } }] },
         { '@type': 'OfferCatalog', name: 'Travel Malang Surabaya', itemListElement: [{ '@type': 'Offer', itemOffered: { '@type': 'Service', name: 'Travel Malang Surabaya', description: 'Travel Malang Surabaya door to door mulai Rp150.000' } }] },
         { '@type': 'OfferCatalog', name: 'Sewa Mobil Malang', itemListElement: [{ '@type': 'Offer', itemOffered: { '@type': 'Service', name: 'Sewa Mobil Malang dengan Driver', description: 'Rental mobil Malang lengkap: Avanza, Innova, Alphard, Pajero, Hiace, Elf' } }] },
+        { '@type': 'OfferCatalog', name: 'Paket Wisata Bromo, B29, Tumpak Sewu & Kawah Ijen', itemListElement: [{ '@type': 'Offer', itemOffered: { '@type': 'Service', name: 'East Java Tour Package', description: 'Paket wisata Bromo, Puncak B29 Lumajang, Tumpak Sewu, Kawah Ijen Blue Fire, Pantai Selatan Malang, dan Ranu Regulo' } }] },
       ],
     },
   })
@@ -226,48 +289,48 @@ onUnmounted(() => {
     <HeroSection :wa-href="waHref" />
     <QuickBookingSection @submit="sendBooking" />
     <ServicesSection :services="services" />
+    <ToursSection :featured-tours="featuredTours" :more-tours="moreTours" />
     <FleetSection :fleets="fleets" />
     <PriceSection :prices="prices" :wa-href="waHref" />
     <AreaSection :areas="areas" />
     <BenefitsSection :benefits="benefits" />
     <StepsSection />
-    <ToursSection :tours="tours" />
-    <ReviewsSection :reviews="reviews" />
 
-    <!-- SEO Content Section -->
-    <section class="px-4 py-16 lg:px-6 lg:py-24">
-      <div class="mx-auto max-w-4xl">
-        <div class="rounded-[2rem] border border-slate-200 bg-white p-8 shadow-sm lg:p-12">
-          <h2 class="text-2xl font-black tracking-tight text-slate-950 sm:text-3xl">
-            Travel Malang Juanda &amp; Travel Malang Surabaya – Layanan 24 Jam Door to Door
-          </h2>
-          <div class="mt-6 space-y-4 text-sm leading-7 text-slate-600">
-            <p>
-              <strong>Gunz Travel</strong> adalah penyedia jasa <strong>travel Malang Juanda</strong> dan <strong>travel Malang Surabaya</strong> yang beroperasi
-              <strong>24 jam</strong>. Kami melayani rute <strong>travel Malang – Juanda</strong> dengan sistem door to door, termasuk penjemputan di rumah, hotel,
-              stasiun, dan terminal di area Malang, Batu, dan sekitarnya menuju Bandara Juanda Surabaya.
-            </p>
-            <p>
-              Layanan <strong>travel Malang Juanda 24 jam</strong> kami dirancang untuk penumpang dengan jadwal penerbangan pagi, siang, maupun malam.
-              Anda tidak perlu khawatir dengan jadwal yang kaku – kami menyesuaikan waktu keberangkatan dengan jam penerbangan Anda.
-              Driver berpengalaman dan paham rute Malang–Juanda via tol maupun jalur alternatif.
-            </p>
-            <p>
-              Selain rute bandara, Gunz Travel juga menyediakan layanan <strong>travel Malang Surabaya</strong> untuk perjalanan reguler antar kota.
-              Dengan armada terawat dan driver berpengalaman, perjalanan Malang – Surabaya menjadi lebih nyaman dan terjangkau mulai dari Rp150.000 per orang.
-            </p>
-            <p>
-              Kami juga menyediakan <strong>sewa mobil Malang</strong> dengan driver untuk berbagai kebutuhan: <strong>sewa Innova Malang</strong>,
-              <strong>sewa Alphard Malang</strong>, <strong>sewa Hiace Malang</strong>, <strong>sewa Pajero Malang</strong>, dan <strong>sewa Elf Malang</strong>.
-              Semua unit dilengkapi driver profesional dan bisa dijemput di titik manapun di Malang dan Batu.
+    <!-- SEO & Destination Overview Section -->
+    <section class="px-4 py-14 lg:px-6 lg:py-20">
+      <div class="mx-auto max-w-7xl rounded-3xl border border-slate-200 bg-white p-6 sm:p-8 lg:p-10">
+        <div class="grid gap-8 lg:grid-cols-2">
+          <div>
+            <p class="text-xs font-extrabold uppercase tracking-wider text-brand-800">Tentang Layanan</p>
+            <h2 class="mt-2 text-2xl font-black tracking-tight text-slate-950 sm:text-3xl">
+              Travel Malang Juanda, Sewa Mobil &amp; Wisata Jawa Timur
+            </h2>
+            <p class="mt-4 text-sm leading-7 text-slate-600">
+              <strong>Gunz Travel</strong> melayani <strong>travel Malang Juanda 24 jam</strong> dan <strong>travel Malang Surabaya</strong>
+              dengan sistem door to door mulai Rp150.000/orang. Penjemputan fleksibel di rumah, hotel, stasiun, dan terminal di area Malang dan Batu,
+              serta tersedia layanan <strong>sewa mobil Malang dengan driver</strong> (Avanza, Innova Reborn, Alphard, Pajero, Hiace, dan Elf Long).
             </p>
           </div>
-          <div class="mt-6 flex flex-wrap gap-2">
-            <router-link to="/travel-malang-juanda/" class="rounded-full bg-brand-50 px-4 py-2 text-xs font-extrabold text-brand-800 transition hover:bg-brand-100">Travel Malang Juanda</router-link>
-            <router-link to="/travel-malang-surabaya/" class="rounded-full bg-brand-50 px-4 py-2 text-xs font-extrabold text-brand-800 transition hover:bg-brand-100">Travel Malang Surabaya</router-link>
-            <router-link to="/sewa-mobil-malang/" class="rounded-full bg-slate-100 px-4 py-2 text-xs font-extrabold text-slate-700 transition hover:bg-slate-200">Sewa Mobil Malang</router-link>
-            <router-link to="/sewa-innova-reborn-malang/" class="rounded-full bg-slate-100 px-4 py-2 text-xs font-extrabold text-slate-700 transition hover:bg-slate-200">Sewa Innova Malang</router-link>
-            <router-link to="/sewa-hiace-malang/" class="rounded-full bg-slate-100 px-4 py-2 text-xs font-extrabold text-slate-700 transition hover:bg-slate-200">Sewa Hiace Malang</router-link>
+          <div>
+            <h3 class="text-lg font-black text-slate-950">Paket Wisata Populer untuk Wisatawan Lokal &amp; Mancanegara</h3>
+            <p class="mt-3 text-sm leading-7 text-slate-600">
+              Selain antar jemput bandara dan sewa kendaraan, kami melayani <strong>paket wisata Bromo</strong> (Mount Bromo Sunrise Tour),
+              <strong>paket wisata B29 Lumajang</strong> (Negeri di Atas Awan Argosari), <strong>paket wisata Tumpak Sewu</strong> (Panorama &amp; Goa Tetes),
+              <strong>Kawah Ijen Blue Fire</strong>, hingga rute <strong>East Java Overland Bromo - Tumpak Sewu - Ijen</strong> dengan opsi pengantaran ke Pelabuhan Ketapang menuju Bali,
+              serta <strong>Pantai Selatan Malang</strong> dan <strong>Danau Ranu Regulo</strong>.
+            </p>
+            <div class="mt-5 flex flex-wrap gap-2">
+              <router-link to="/travel-malang-juanda/" class="rounded-full bg-brand-50 px-3.5 py-2 text-xs font-extrabold text-brand-800 ring-1 ring-brand-200 transition hover:bg-brand-100">Travel Malang Juanda</router-link>
+              <router-link to="/travel-malang-surabaya/" class="rounded-full bg-brand-50 px-3.5 py-2 text-xs font-extrabold text-brand-800 ring-1 ring-brand-200 transition hover:bg-brand-100">Travel Malang Surabaya</router-link>
+              <router-link to="/paket-wisata-bromo/" class="rounded-full bg-brand-50 px-3.5 py-2 text-xs font-extrabold text-brand-800 ring-1 ring-brand-200 transition hover:bg-brand-100">Paket Wisata Bromo</router-link>
+              <router-link to="/paket-wisata-b29-lumajang/" class="rounded-full bg-brand-50 px-3.5 py-2 text-xs font-extrabold text-brand-800 ring-1 ring-brand-200 transition hover:bg-brand-100">Paket Wisata B29</router-link>
+              <router-link to="/paket-wisata-tumpak-sewu/" class="rounded-full bg-brand-50 px-3.5 py-2 text-xs font-extrabold text-brand-800 ring-1 ring-brand-200 transition hover:bg-brand-100">Paket Wisata Tumpak Sewu</router-link>
+              <router-link to="/paket-wisata-kawah-ijen/" class="rounded-full bg-brand-50 px-3.5 py-2 text-xs font-extrabold text-brand-800 ring-1 ring-brand-200 transition hover:bg-brand-100">Paket Wisata Kawah Ijen</router-link>
+              <router-link to="/paket-wisata-bromo-tumpak-sewu-ijen/" class="rounded-full bg-slate-100 px-3.5 py-2 text-xs font-extrabold text-slate-800 transition hover:bg-slate-200">Bromo - Tumpak Sewu - Ijen</router-link>
+              <router-link to="/paket-wisata-pantai-selatan-malang/" class="rounded-full bg-slate-100 px-3.5 py-2 text-xs font-extrabold text-slate-800 transition hover:bg-slate-200">Pantai Selatan Malang</router-link>
+              <router-link to="/paket-wisata-ranu-regulo/" class="rounded-full bg-slate-100 px-3.5 py-2 text-xs font-extrabold text-slate-800 transition hover:bg-slate-200">Paket Wisata Ranu Regulo</router-link>
+              <router-link to="/sewa-mobil-malang/" class="rounded-full bg-slate-100 px-3.5 py-2 text-xs font-extrabold text-slate-800 transition hover:bg-slate-200">Sewa Mobil Malang</router-link>
+            </div>
           </div>
         </div>
       </div>

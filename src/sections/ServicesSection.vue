@@ -10,32 +10,35 @@ defineProps({
 </script>
 
 <template>
-  <section id="layanan" class="px-4 py-20 lg:px-6 lg:py-28">
+  <section id="layanan" class="px-4 py-14 lg:px-6 lg:py-20">
     <div class="mx-auto max-w-7xl">
-      <div class="mx-auto max-w-3xl text-center">
-        <p class="text-sm font-extrabold uppercase tracking-wide text-brand-700">Layanan Utama</p>
-        <h2 class="mt-3 text-3xl font-black tracking-tight text-slate-950 sm:text-4xl">
-          Pilih layanan sesuai kebutuhan perjalanan Anda
-        </h2>
-        <p class="mt-4 text-base leading-7 text-slate-600">Klik layanan untuk melihat detail rute, armada, harga, dan cara booking.</p>
+      <div class="flex flex-col gap-3 md:flex-row md:items-end md:justify-between">
+        <div class="max-w-2xl">
+          <p class="text-xs font-extrabold uppercase tracking-wider text-brand-800">Layanan Utama</p>
+          <h2 class="mt-2 text-2xl font-black tracking-tight text-slate-950 sm:text-3xl lg:text-4xl">
+            Travel bandara, antar kota &amp; sewa mobil dengan driver
+          </h2>
+        </div>
+        <p class="max-w-md text-sm leading-6 text-slate-600">
+          Pilih layanan untuk melihat detail area penjemputan, pilihan armada, jadwal, dan estimasi harga.
+        </p>
       </div>
 
-      <div class="mt-10 grid gap-5 md:grid-cols-2 lg:grid-cols-4">
+      <div class="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
         <router-link
           v-for="service in services"
           :key="service.title"
           :to="service.url"
-          class="group relative overflow-hidden rounded-[1.75rem] border border-slate-200 bg-white p-6 shadow-sm transition hover:-translate-y-1 hover:border-brand-200 hover:shadow-soft"
+          class="group flex flex-col rounded-3xl border border-slate-200 bg-white p-6 transition hover:-translate-y-0.5 hover:border-brand-300 hover:shadow-soft"
         >
-          <div class="absolute -right-12 -top-12 h-24 w-24 rounded-full bg-brand-100/60 blur-2xl"></div>
-          <div class="relative mb-5 flex h-12 w-12 items-center justify-center rounded-2xl bg-brand-50 text-xl text-brand-700 ring-1 ring-brand-100">
+          <div class="mb-4 flex h-11 w-11 items-center justify-center rounded-2xl bg-brand-50 text-lg text-brand-800 ring-1 ring-brand-200">
             <font-awesome-icon :icon="service.icon" />
           </div>
-          <h3 class="relative text-lg font-black text-slate-950 group-hover:text-brand-700">{{ service.title }}</h3>
-          <p class="relative mt-3 text-sm leading-6 text-slate-600">{{ service.desc }}</p>
-          <div class="relative mt-6 inline-flex items-center gap-2 text-sm font-extrabold text-brand-700">
-            Lihat detail
-            <font-awesome-icon class="transition group-hover:translate-x-0.5" :icon="faArrowRight" />
+          <h3 class="text-lg font-black text-slate-950 group-hover:text-brand-800">{{ service.title }}</h3>
+          <p class="mt-2 flex-1 text-sm leading-6 text-slate-600">{{ service.desc }}</p>
+          <div class="mt-5 inline-flex items-center gap-2 text-sm font-extrabold text-brand-800">
+            <span>Lihat detail</span>
+            <font-awesome-icon class="text-xs transition group-hover:translate-x-0.5" :icon="faArrowRight" />
           </div>
         </router-link>
       </div>

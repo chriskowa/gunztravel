@@ -55,7 +55,6 @@ const faqs = [
   { q: 'Bisa jemput di rumah atau hotel?', a: 'Bisa. Titik jemput fleksibel sesuai kesepakatan.' },
   { q: 'Bisa untuk luar kota?', a: 'Bisa. Rute luar kota menyesuaikan durasi dan kebutuhan armada.' },
   { q: 'Cara booking?', a: 'Klik WhatsApp, kirim tanggal, jam, jemput, tujuan, dan jumlah penumpang. Admin konfirmasi unit & harga.' },
-  { q: 'Cara booking?', a: 'Klik WhatsApp, kirim tanggal, jam, jemput, tujuan, dan jumlah penumpang. Admin konfirmasi unit & harga.' },
 ]
 
 /* ── SEO: JSON-LD structured data ── */

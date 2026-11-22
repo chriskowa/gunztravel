@@ -364,6 +364,18 @@ onUnmounted(() => {
           <router-link to="/sewa-mobil-malang/" class="rounded-full bg-slate-100 px-4 py-2 text-xs font-extrabold text-slate-700 transition hover:bg-slate-200">
             Sewa Mobil Malang
           </router-link>
+          <router-link to="/paket-wisata-bromo/" class="rounded-full bg-slate-100 px-4 py-2 text-xs font-extrabold text-slate-700 transition hover:bg-slate-200">
+            Paket Wisata Bromo
+          </router-link>
+          <router-link to="/paket-wisata-tumpak-sewu/" class="rounded-full bg-slate-100 px-4 py-2 text-xs font-extrabold text-slate-700 transition hover:bg-slate-200">
+            Paket Wisata Tumpak Sewu
+          </router-link>
+          <router-link to="/paket-wisata-b29-lumajang/" class="rounded-full bg-slate-100 px-4 py-2 text-xs font-extrabold text-slate-700 transition hover:bg-slate-200">
+            Paket Wisata B29 Lumajang
+          </router-link>
+          <router-link to="/paket-wisata-bromo-tumpak-sewu-ijen/" class="rounded-full bg-slate-100 px-4 py-2 text-xs font-extrabold text-slate-700 transition hover:bg-slate-200">
+            Tour Bromo - Tumpak Sewu - Ijen
+          </router-link>
         </div>
       </div>
     </section>

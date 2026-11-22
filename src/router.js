@@ -8,6 +8,7 @@ import BlogLanding from './pages/BlogLanding.vue'
 import BlogPost from './pages/BlogPost.vue'
 import NotFoundPage from './pages/NotFoundPage.vue'
 import ContactPage from './pages/ContactPage.vue'
+import { tourRoutes } from './data/tours'
 
 const siteName = 'Gunz Travel'
 
@@ -220,235 +221,10 @@ const routes = [
       fallbackIcon: 'bus',
     },
   },
-  {
-    path: '/paket-wisata-bromo/',
-    name: 'paket-wisata-bromo',
+  ...tourRoutes.map((tourRoute) => ({
+    ...tourRoute,
     component: TourDetailPage,
-    meta: { title: 'Paket Wisata Bromo dari Malang - Open Trip & Private Trip', description: 'Paket wisata Bromo dari Malang mulai Rp250.000/orang. Open trip Bromo sunrise, private trip 2D1N, camping Bromo. Termasuk jeep, tiket masuk, driver berpengalaman. Booking via WhatsApp.' },
-    props: {
-      title: 'Paket Wisata Bromo dari Malang',
-      subtitle: 'Open trip dan private trip Gunung Bromo dari Malang. Nikmati sunrise, kawah Bromo, padang savana, dan Bukit Teletubbies dengan armada nyaman dan driver berpengalaman.',
-      heroImage: '/bromo.webp',
-      packages: [
-        {
-          name: 'Open Trip Bromo Sunrise',
-          desc: 'Paket open trip berbagi jeep dengan wisatawan lain. Berangkat malam, sunrise pagi, kembali siang.',
-          price: 'Rp250.000–300.000/orang',
-          priceNum: '250000',
-          tag: 'Paling Populer',
-          facilities: ['Mobil + Sopir + BBM dari Malang', 'Jeep Bromo (1 jeep 6 orang)', 'Tiket masuk kawasan Bromo'],
-        },
-        {
-          name: 'Paket Bromo 1 Day Trip',
-          desc: 'Private trip satu hari penuh. Lebih fleksibel, bisa request destinasi tambahan.',
-          price: 'Rp500.000–750.000/orang',
-          priceNum: '500000',
-          tag: 'Private',
-          facilities: ['Transportasi PP dari Malang', 'Jeep Bromo', 'Tiket masuk', 'Wisata sunrise + kawah', 'Sarapan'],
-        },
-        {
-          name: 'Paket Bromo 2D1N',
-          desc: 'Paket lengkap 2 hari 1 malam dengan penginapan di area Bromo. Cocok untuk pengalaman lebih lengkap.',
-          price: 'Rp1.200.000–1.500.000/orang',
-          priceNum: '1200000',
-          tag: '2 Hari 1 Malam',
-          facilities: ['Transportasi PP dari Malang', 'Penginapan 1 malam', 'Jeep Bromo', 'Tiket masuk', 'Makan (sarapan + makan malam)'],
-        },
-        {
-          name: 'Paket Camping Bromo',
-          desc: 'Pengalaman camping di area Bromo dengan perlengkapan lengkap. Cocok untuk adventure lovers.',
-          price: 'Rp1.000.000–1.300.000/orang',
-          priceNum: '1000000',
-          tag: 'Adventure',
-          facilities: ['Transportasi PP dari Malang', 'Camping gear lengkap', 'Makan selama camping', 'Tiket masuk kawasan'],
-        },
-        {
-          name: 'Private Trip Bromo',
-          desc: 'Trip eksklusif untuk keluarga atau grup kecil. Jadwal dan rute bisa disesuaikan sepenuhnya.',
-          price: 'Rp2.000.000–3.500.000/grup',
-          priceNum: '2000000',
-          tag: 'Eksklusif',
-          facilities: ['Transportasi pribadi dari Malang', 'Jeep pribadi', 'Tiket masuk', 'Makan', 'Penjadwalan fleksibel'],
-        },
-      ],
-      itinerary: [
-        { time: '23.30', activity: 'Penjemputan di Kota Malang (rumah/hotel/stasiun)' },
-        { time: '00.30', activity: 'Perjalanan menuju rest area Bromo' },
-        { time: '01.30', activity: 'Transit dan pindah ke Jeep di rest area Bromo' },
-        { time: '02.00', activity: 'Perjalanan menuju Sunrise Point (Puncak Penanjakan)' },
-        { time: '04.00', activity: 'Menikmati Sunrise View Gunung Bromo' },
-        { time: '06.00', activity: 'Mendaki ke Kawah Bromo dan Pura Luhur Poten' },
-        { time: '08.00', activity: 'Explore Lautan Pasir (Pasir Berbisik)' },
-        { time: '09.00', activity: 'Explore Padang Savana dan Bukit Teletubbies' },
-        { time: '10.00', activity: 'Perjalanan kembali ke rest area Bromo' },
-        { time: '11.00', activity: 'Perjalanan kembali ke Kota Malang' },
-        { time: '12.00', activity: 'Pengantaran di Kota Malang – trip selesai' },
-      ],
-      destinations: [
-        { name: 'Sunrise Point (Puncak Penanjakan)', desc: 'Spot terbaik untuk menikmati matahari terbit dengan latar Gunung Bromo, Batok, dan Semeru.' },
-        { name: 'Kawah Bromo', desc: 'Kawah aktif yang dapat dijelajahi. Naik tangga 250 anak tangga menuju bibir kawah.' },
-        { name: 'Pura Luhur Poten', desc: 'Pura Hindu yang terletak di kaki Gunung Bromo, di tengah Lautan Pasir.' },
-        { name: 'Lautan Pasir (Pasir Berbisik)', desc: 'Area luas yang dikelilingi pasir vulkanik. Spot foto ikonik Bromo.' },
-        { name: 'Padang Savana', desc: 'Padang rumput hijau yang luas dan indah, cocok untuk foto landscape.' },
-        { name: 'Bukit Teletubbies', desc: 'Bukit-bukit kecil hijau dengan pemandangan menakjubkan di area Bromo.' },
-      ],
-      includes: [
-        'Shuttle dari hotel ke meeting point jeep',
-        'Jeep Bromo (1 jeep muat 6 orang)',
-        'Tiket masuk kawasan Bromo',
-        'Driver berpengalaman dari Malang',
-        'BBM dan tol',
-        'Dokumentasi perjalanan',
-      ],
-      notes: [
-        'Harga dapat berubah tergantung musim dan permintaan (high season / long weekend).',
-        'Bawa jaket tebal – suhu di Bromo bisa mencapai 3°C saat malam dan dini hari.',
-        'Penjemputan bisa di rumah, hotel, atau stasiun di area Malang dan Batu.',
-        'Pastikan untuk menanyakan fasilitas tambahan atau request khusus ke admin.',
-      ],
-      faqs: [
-        { q: 'Berapa harga open trip Bromo dari Malang?', a: 'Harga open trip Bromo mulai dari Rp250.000 per orang. Harga sudah termasuk mobil, sopir, dan BBM dari Malang ke Bromo.' },
-        { q: 'Apa bedanya open trip dan private trip Bromo?', a: 'Open trip berbagi jeep dengan wisatawan lain (1 jeep 6 orang). Private trip menggunakan jeep pribadi, jadwal dan rute lebih fleksibel.' },
-        { q: 'Jam berapa berangkat ke Bromo?', a: 'Penjemputan biasanya jam 23.30 malam dari Kota Malang. Ini agar tiba di sunrise point sebelum matahari terbit sekitar jam 04.00–05.00.' },
-        { q: 'Apakah bisa dijemput di hotel atau stasiun?', a: 'Bisa. Penjemputan di rumah, hotel, stasiun, atau titik lain di area Malang dan Batu sesuai kesepakatan.' },
-        { q: 'Apakah anak kecil dihitung 1 orang?', a: 'Anak usia 3 tahun ke atas dihitung 1 kursi/seat.' },
-        { q: 'Bagaimana jika cuaca buruk saat di Bromo?', a: 'Trip tetap berjalan. Namun jika kondisi sangat ekstrem, admin akan koordinasi dengan peserta untuk penjadwalan ulang.' },
-      ],
-    },
-  },
-  {
-    path: '/city-tour-malang-batu/',
-    name: 'city-tour-malang-batu',
-    component: TourDetailPage,
-    meta: { title: 'City Tour Malang Batu - Paket Wisata Harian Malang', description: 'Paket city tour Malang Batu dengan driver. Kunjungi Jatim Park, Museum Angkut, Batu Night Spectacular, Coban Rondo, dan destinasi populer lainnya. Booking via WhatsApp.' },
-    props: {
-      title: 'City Tour Malang Batu',
-      subtitle: 'Paket wisata harian untuk keluarga, kantor, dan tamu luar kota. Kunjungi destinasi populer di Malang dan Batu dengan armada nyaman dan driver yang paham rute wisata.',
-      heroImage: 'wisata-malang-batu.jpg',
-      packages: [
-        {
-          name: 'City Tour Malang 1 Hari',
-          desc: 'Kunjungan destinasi populer di Kota Malang. Cocok untuk tamu luar kota yang ingin explore Malang dalam sehari.',
-          price: 'Mulai Rp500.000/mobil',
-          priceNum: '500000',
-          tag: 'Malang Kota',
-          facilities: ['Mobil + Sopir + BBM (12 jam)', 'Jemput dan antar hotel/stasiun', 'Rute fleksibel sesuai request'],
-        },
-        {
-          name: 'City Tour Batu 1 Hari',
-          desc: 'Explore wahana dan destinasi populer di Kota Batu. Ideal untuk keluarga dan anak-anak.',
-          price: 'Mulai Rp500.000/mobil',
-          priceNum: '500000',
-          tag: 'Kota Batu',
-          facilities: ['Mobil + Sopir + BBM (12 jam)', 'Jemput dan antar di Malang/Batu', 'Rute bisa disesuaikan'],
-        },
-        {
-          name: 'Paket Malang – Batu Full Day',
-          desc: 'Kombinasi city tour Malang dan Batu dalam satu hari penuh. Destinasi lebih lengkap.',
-          price: 'Mulai Rp700.000/mobil',
-          priceNum: '700000',
-          tag: 'Rekomendasi',
-          facilities: ['Mobil + Sopir + BBM (12 jam)', 'Jemput dan antar fleksibel', 'Kunjungi Malang & Batu'],
-        },
-      ],
-      destinations: [
-        { name: 'Jatim Park 1, 2 & 3', desc: 'Taman hiburan edukasi terbesar di Jawa Timur. Cocok untuk keluarga dan anak-anak.' },
-        { name: 'Museum Angkut', desc: 'Museum transportasi terbesar di Asia Tenggara dengan koleksi kendaraan dari berbagai era.' },
-        { name: 'Batu Night Spectacular (BNS)', desc: 'Taman hiburan malam dengan wahana seru dan lampion warna-warni.' },
-        { name: 'Coban Rondo', desc: 'Air terjun alami yang sejuk di kawasan Pujon, Batu. Cocok untuk piknik keluarga.' },
-        { name: 'Alun-Alun Kota Malang', desc: 'Pusat kota Malang dengan taman hijau, kuliner, dan landmark bersejarah.' },
-        { name: 'Kampung Warna-Warni Jodipan', desc: 'Kampung ikonik dengan rumah-rumah berwarna cerah di tepi Sungai Brantas.' },
-        { name: 'Selecta', desc: 'Taman rekreasi dan pemandian air panas di lereng Gunung Arjuno.' },
-        { name: 'Omah Kayu', desc: 'Rumah pohon dengan pemandangan Kota Batu dari ketinggian. Spot foto populer.' },
-        { name: 'Paralayang Batu', desc: 'Spot paralayang dan viewpoint dengan pemandangan Kota Batu dari atas bukit.' },
-      ],
-      includes: [
-        'Mobil dengan driver berpengalaman',
-        'BBM dan tol selama perjalanan',
-        'Jemput dan antar di area Malang/Batu',
-        'Durasi 12 jam (overtime bisa diatur)',
-        'Konsultasi rute wisata dari admin',
-      ],
-      notes: [
-        'Harga di atas belum termasuk tiket masuk wahana/destinasi dan parkir.',
-        'Tiket wahana bisa dibeli langsung di lokasi atau request dibelikan oleh driver.',
-        'Overtime dikenakan biaya tambahan (ditentukan oleh admin).',
-        'Rute wisata bisa di-custom sesuai keinginan – konsultasi ke admin.',
-      ],
-      faqs: [
-        { q: 'Berapa harga city tour Malang Batu?', a: 'Harga city tour mulai dari Rp500.000 per mobil (12 jam). Harga sudah termasuk mobil, sopir, dan BBM. Belum termasuk tiket masuk wahana.' },
-        { q: 'Apakah bisa request destinasi sendiri?', a: 'Bisa. Rute wisata fleksibel dan bisa disesuaikan dengan keinginan. Chat admin untuk konsultasi rute terbaik.' },
-        { q: 'Berapa lama durasi city tour?', a: 'Durasi standar 12 jam. Jika butuh lebih lama, bisa request overtime dengan biaya tambahan.' },
-        { q: 'Apakah bisa dijemput di stasiun atau bandara?', a: 'Bisa. Penjemputan di stasiun Malang, hotel, rumah, atau bandara Juanda.' },
-        { q: 'Armada apa saja yang tersedia?', a: 'Tersedia Avanza, Innova, Hiace, dan Elf sesuai jumlah peserta. Chat admin untuk rekomendasi.' },
-      ],
-    },
-  },
-  {
-    path: '/wisata-religi-malang/',
-    name: 'wisata-religi-malang',
-    component: TourDetailPage,
-    meta: { title: 'Wisata Religi Malang - Paket Ziarah & Transportasi Rombongan', description: 'Paket wisata religi dan ziarah dari Malang dengan armada keluarga atau rombongan. Kunjungi masjid, pesantren, makam wali, dan tempat bersejarah. Booking via WhatsApp.' },
-    props: {
-      title: 'Wisata Religi Malang',
-      subtitle: 'Transportasi untuk ziarah dan wisata religi dari Malang. Cocok untuk rombongan keluarga, jamaah masjid, dan pengajian. Tersedia armada keluarga hingga bus mini.',
-      heroImage: 'wisata-religi.webp',
-      packages: [
-        {
-          name: 'Wisata Religi Malang Raya',
-          desc: 'Kunjungan ziarah ke masjid dan makam bersejarah di area Malang dan Batu.',
-          price: 'Mulai Rp500.000/mobil',
-          priceNum: '500000',
-          tag: 'Malang & Batu',
-          facilities: ['Mobil + Sopir + BBM (12 jam)', 'Jemput dan antar area Malang', 'Rute bisa disesuaikan'],
-        },
-        {
-          name: 'Ziarah Wali Jawa Timur',
-          desc: 'Rombongan ziarah ke makam wali di Jawa Timur (Sunan Ampel, Sunan Giri, Sunan Drajat, dll).',
-          price: 'Hubungi admin',
-          priceNum: '',
-          tag: 'Wali Songo',
-          facilities: ['Hiace/Elf + Sopir + BBM', 'Rute ziarah disesuaikan', 'Bisa multi-day'],
-        },
-        {
-          name: 'Wisata Religi Rombongan',
-          desc: 'Paket transportasi untuk rombongan besar (jamaah, pengajian, sekolah). Armada Hiace atau Elf.',
-          price: 'Hubungi admin',
-          priceNum: '',
-          tag: 'Rombongan',
-          facilities: ['Hiace (10–14 seat) atau Elf (14–18 seat)', 'Sopir berpengalaman', 'Rute & durasi fleksibel'],
-        },
-      ],
-      destinations: [
-        { name: 'Masjid Agung Jami Malang', desc: 'Masjid bersejarah di pusat Kota Malang, dibangun sejak era kolonial Belanda.' },
-        { name: 'Masjid Tiban Turen', desc: 'Masjid unik di Turen, Malang, yang terkenal karena cerita pembangunannya yang misterius.' },
-        { name: 'Makam Sunan Ampel Surabaya', desc: 'Makam Sunan Ampel, salah satu Wali Songo, di Surabaya. Destinasi ziarah utama Jawa Timur.' },
-        { name: 'Makam Sunan Giri Gresik', desc: 'Makam Sunan Giri di Gresik, salah satu penyebar Islam di Jawa.' },
-        { name: 'Pesantren & Pondok Malang', desc: 'Kunjungan ke pesantren dan pondok di area Malang dan sekitarnya.' },
-        { name: 'Masjid Agung Batu', desc: 'Masjid besar di Kota Batu dengan arsitektur modern dan pemandangan pegunungan.' },
-      ],
-      includes: [
-        'Armada sesuai jumlah rombongan',
-        'Driver berpengalaman dan paham rute ziarah',
-        'BBM dan tol selama perjalanan',
-        'Jemput dan antar di area Malang/Batu',
-        'Jadwal fleksibel sesuai kebutuhan jamaah',
-      ],
-      notes: [
-        'Harga menyesuaikan jumlah rombongan, tujuan, dan durasi perjalanan.',
-        'Untuk ziarah Wali Songo multi-day, hubungi admin untuk penawaran khusus.',
-        'Bisa digabung dengan wisata kuliner atau destinasi lain sesuai request.',
-        'Tersedia armada dari Avanza hingga Elf Long untuk berbagai ukuran rombongan.',
-      ],
-      faqs: [
-        { q: 'Apakah tersedia armada untuk rombongan ziarah?', a: 'Ya. Tersedia Hiace Commuter (10–14 seat), Hiace Premio, dan Elf Long (14–18 seat) untuk rombongan besar.' },
-        { q: 'Apakah bisa ziarah ke makam wali di luar Malang?', a: 'Bisa. Kami melayani rute ziarah ke Sunan Ampel (Surabaya), Sunan Giri (Gresik), Sunan Drajat (Lamongan), dan tujuan lainnya.' },
-        { q: 'Berapa harga wisata religi untuk rombongan?', a: 'Harga menyesuaikan jumlah peserta, tujuan, dan durasi. Chat admin untuk penawaran khusus rombongan.' },
-        { q: 'Apakah bisa multi-day (lebih dari 1 hari)?', a: 'Bisa. Paket multi-day tersedia untuk ziarah Wali Songo atau rute jauh. Admin bantu susun itinerary.' },
-        { q: 'Bagaimana cara booking untuk rombongan?', a: 'Hubungi admin via WhatsApp, kirim jumlah peserta, tujuan ziarah, tanggal keberangkatan, dan titik jemput.' },
-      ],
-    },
-  },
+  })),
   {
     path: '/blog',
     name: 'blog-landing',
@@ -500,7 +276,9 @@ router.afterEach((to) => {
   const rawTitle = typeof to.meta?.title === 'string' ? to.meta.title.trim() : ''
   const fullTitle = rawTitle ? `${rawTitle} | ${siteName}` : siteName
   const desc = typeof to.meta?.description === 'string' ? to.meta.description.trim() : ''
-  const ogImage = to.meta?.ogImage || '/logo-gunz-travel.webp'
+  const keywords = typeof to.meta?.keywords === 'string' ? to.meta.keywords.trim() : ''
+  const ogImageRaw = to.meta?.ogImage || '/logo-gunz-travel.webp'
+  const ogImageUrl = /^https?:\/\//i.test(ogImageRaw) ? ogImageRaw : baseUrl + ogImageRaw
 
   document.title = fullTitle
 
@@ -515,17 +293,18 @@ router.afterEach((to) => {
   }
 
   setMeta('name', 'description', desc)
+  if (keywords) setMeta('name', 'keywords', keywords)
   setMeta('property', 'og:title', fullTitle)
   setMeta('property', 'og:description', desc)
   setMeta('property', 'og:type', 'website')
   setMeta('property', 'og:url', baseUrl + to.path)
-  setMeta('property', 'og:image', baseUrl + ogImage)
+  setMeta('property', 'og:image', ogImageUrl)
   setMeta('property', 'og:site_name', siteName)
   setMeta('property', 'og:locale', 'id_ID')
   setMeta('name', 'twitter:card', 'summary_large_image')
   setMeta('name', 'twitter:title', fullTitle)
   setMeta('name', 'twitter:description', desc)
-  setMeta('name', 'twitter:image', baseUrl + ogImage)
+  setMeta('name', 'twitter:image', ogImageUrl)
 
   let canonical = document.querySelector('link[rel="canonical"]')
   if (!canonical) {

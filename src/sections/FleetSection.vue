@@ -26,33 +26,32 @@ function next(carName, total) {
 </script>
 
 <template>
-  <section id="armada" class="bg-white px-4 py-20 lg:px-6 lg:py-28">
+  <section id="armada" class="px-4 py-14 lg:px-6 lg:py-20">
     <div class="mx-auto max-w-7xl">
-      <div class="flex flex-col gap-5 md:flex-row md:items-end md:justify-between">
+      <div class="flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
         <div class="max-w-2xl">
-          <p class="text-sm font-extrabold uppercase tracking-wide text-brand-700">Armada Tersedia</p>
-          <h2 class="mt-3 text-3xl font-black tracking-tight text-slate-950 sm:text-4xl">
+          <p class="text-xs font-extrabold uppercase tracking-wider text-brand-800">Armada Tersedia</p>
+          <h2 class="mt-2 text-2xl font-black tracking-tight text-slate-950 sm:text-3xl lg:text-4xl">
             Unit lengkap untuk pribadi, keluarga, kantor, dan rombongan
           </h2>
-          <p class="mt-4 text-base leading-7 text-slate-600">Pilih unit sesuai jumlah penumpang. Semua dengan driver.</p>
+          <p class="mt-2 text-sm leading-6 text-slate-600 sm:text-base">
+            Pilih kendaraan sesuai jumlah peserta dan rute perjalanan. Semua unit sudah termasuk driver.
+          </p>
         </div>
         <router-link
           to="/sewa-mobil-malang/"
-          class="inline-flex items-center justify-center rounded-full bg-slate-950 px-6 py-3 text-sm font-extrabold text-white shadow-sm transition hover:bg-brand-600"
+          class="inline-flex min-h-[44px] items-center justify-center self-start rounded-full bg-ink-900 px-6 py-2.5 text-sm font-extrabold text-white transition hover:bg-brand-600 md:self-auto"
         >
           Lihat semua armada
         </router-link>
       </div>
 
-      <div class="mt-10 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
+      <div class="mt-8 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
         <article
           v-for="car in fleets"
           :key="car.name"
-          class="group relative overflow-hidden rounded-[1.75rem] border border-slate-200 bg-white shadow-sm transition hover:-translate-y-1 hover:border-brand-200 hover:shadow-soft"
+          class="group flex flex-col overflow-hidden rounded-3xl border border-slate-200 bg-white transition hover:-translate-y-0.5 hover:border-brand-300 hover:shadow-soft"
         >
-          <div class="absolute -right-16 -top-16 h-52 w-52 rounded-full bg-brand-100/50 blur-2xl"></div>
-
-          <!-- Image carousel card -->
           <div class="relative border-b border-slate-100">
             <div
               v-if="car.images && car.images.length && !brokenImages[car.name]"
@@ -66,72 +65,66 @@ function next(carName, total) {
                 decoding="async"
                 @error="brokenImages[car.name] = true"
               />
-              <div class="absolute inset-0 bg-gradient-to-t from-slate-950/40 via-slate-950/10 to-transparent"></div>
+              <div class="absolute inset-0 bg-gradient-to-t from-slate-950/35 via-transparent to-transparent"></div>
 
-              <!-- Carousel arrows -->
               <template v-if="car.images.length > 1">
                 <button
                   type="button"
-                  class="absolute left-2 top-1/2 z-10 flex h-8 w-8 -translate-y-1/2 items-center justify-center rounded-full bg-white/90 text-slate-700 shadow-md backdrop-blur transition hover:bg-white hover:text-brand-700"
-                  aria-label="Foto sebelumnya"
+                  class="absolute left-2 top-1/2 z-10 flex h-10 w-10 -translate-y-1/2 items-center justify-center rounded-full bg-white/95 text-slate-800 shadow-md transition hover:bg-white hover:text-brand-800"
+                  aria-label="Foto armada sebelumnya"
                   @click.prevent="prev(car.name, car.images.length)"
                 >
                   <font-awesome-icon :icon="faChevronLeft" class="text-xs" />
                 </button>
                 <button
                   type="button"
-                  class="absolute right-2 top-1/2 z-10 flex h-8 w-8 -translate-y-1/2 items-center justify-center rounded-full bg-white/90 text-slate-700 shadow-md backdrop-blur transition hover:bg-white hover:text-brand-700"
-                  aria-label="Foto berikutnya"
+                  class="absolute right-2 top-1/2 z-10 flex h-10 w-10 -translate-y-1/2 items-center justify-center rounded-full bg-white/95 text-slate-800 shadow-md transition hover:bg-white hover:text-brand-800"
+                  aria-label="Foto armada berikutnya"
                   @click.prevent="next(car.name, car.images.length)"
                 >
                   <font-awesome-icon :icon="faChevronRight" class="text-xs" />
                 </button>
 
-                <!-- Dots indicator -->
-                <div class="absolute bottom-2 left-1/2 z-10 flex -translate-x-1/2 gap-1.5">
+                <div class="absolute bottom-2.5 left-1/2 z-10 flex -translate-x-1/2 gap-1.5">
                   <span
                     v-for="(img, i) in car.images"
                     :key="i"
                     class="h-1.5 rounded-full transition-all duration-300"
-                    :class="i === getIndex(car.name, car.images.length) ? 'w-4 bg-white' : 'w-1.5 bg-white/50'"
+                    :class="i === getIndex(car.name, car.images.length) ? 'w-4 bg-white' : 'w-1.5 bg-white/55'"
                   ></span>
                 </div>
               </template>
 
-              <div class="absolute left-5 top-5 inline-flex rounded-full bg-white/85 px-3 py-1 text-xs font-extrabold text-slate-900 backdrop-blur">
+              <div class="absolute left-4 top-4 inline-flex rounded-full bg-white/95 px-3 py-1 text-xs font-extrabold text-slate-900 shadow-sm">
                 {{ car.capacity }}
               </div>
             </div>
 
-            <!-- Fallback when no images -->
-            <div v-else class="flex items-center justify-between gap-3 bg-gradient-to-br from-slate-50 via-white to-brand-50 p-6">
+            <div v-else class="flex items-center justify-between gap-3 bg-slate-50 p-6">
               <div>
-                <p class="text-xs font-extrabold uppercase tracking-wide text-slate-500">Rekomendasi</p>
-                <p class="mt-2 text-lg font-black text-slate-950">{{ car.name }}</p>
+                <p class="text-xs font-extrabold uppercase tracking-wide text-slate-600">Armada</p>
+                <p class="mt-1 text-lg font-black text-slate-950">{{ car.name }}</p>
                 <p class="mt-1 text-xs font-bold text-slate-600">{{ car.capacity }}</p>
               </div>
-              <div class="inline-flex h-14 w-14 items-center justify-center rounded-3xl bg-white text-2xl text-brand-700 ring-1 ring-slate-200">
+              <div class="inline-flex h-12 w-12 items-center justify-center rounded-2xl bg-white text-xl text-brand-800 ring-1 ring-slate-200">
                 <font-awesome-icon :icon="car.icon" />
               </div>
             </div>
           </div>
 
-          <div class="relative p-6">
-            <p class="text-lg font-black text-slate-950" v-if="car.images && car.images.length">{{ car.name }}</p>
-            <p class="text-sm leading-7 text-slate-600">{{ car.desc }}</p>
-            <div class="mt-5 flex flex-wrap items-center gap-2">
-              <span class="rounded-full bg-slate-100 px-3 py-1 text-xs font-extrabold text-slate-700">Dengan driver</span>
-              <span class="rounded-full bg-brand-50 px-3 py-1 text-xs font-extrabold text-brand-800">Door to door</span>
+          <div class="flex flex-1 flex-col p-6">
+            <h3 v-if="car.images && car.images.length" class="text-lg font-black text-slate-950">{{ car.name }}</h3>
+            <p class="mt-1.5 flex-1 text-sm leading-6 text-slate-600">{{ car.desc }}</p>
+            <div class="mt-4 flex flex-wrap items-center gap-2">
+              <span class="rounded-full bg-slate-100 px-3 py-1 text-xs font-bold text-slate-700">Dengan driver</span>
+              <span class="rounded-full bg-brand-50 px-3 py-1 text-xs font-bold text-brand-800">Door to door</span>
             </div>
             <router-link
               :to="car.url"
-              class="mt-6 inline-flex w-full items-center justify-center rounded-2xl bg-brand-500 px-5 py-4 text-sm font-black text-ink-900 transition hover:bg-ink-900 hover:text-white"
+              class="mt-5 inline-flex min-h-[44px] w-full items-center justify-center rounded-2xl bg-brand-500 px-5 py-3 text-sm font-black text-ink-900 transition hover:bg-ink-900 hover:text-white"
             >
-              Lihat detail & pesan
+              Lihat detail &amp; pesan
             </router-link>
-            <p v-if="!car.images || !car.images.length || brokenImages[car.name]" class="mt-3 text-center text-xs font-semibold text-slate-500">
-              Foto armada bisa ditambahkan di sini agar lebih meyakinkan.
-            </p>
           </div>
         </article>
       </div>
