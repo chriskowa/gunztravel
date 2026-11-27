@@ -1,0 +1,717 @@
+<!doctype html>
+<html lang="id"><head>
+    <!-- Preload Critical Hero LCP Image -->
+    <style type="text/css">:root, :host {
+  --fa-font-solid: normal 900 1em/1 'Font Awesome 7 Free';
+  --fa-font-regular: normal 400 1em/1 'Font Awesome 7 Free';
+  --fa-font-light: normal 300 1em/1 'Font Awesome 7 Pro';
+  --fa-font-thin: normal 100 1em/1 'Font Awesome 7 Pro';
+  --fa-font-duotone: normal 900 1em/1 'Font Awesome 7 Duotone';
+  --fa-font-duotone-regular: normal 400 1em/1 'Font Awesome 7 Duotone';
+  --fa-font-duotone-light: normal 300 1em/1 'Font Awesome 7 Duotone';
+  --fa-font-duotone-thin: normal 100 1em/1 'Font Awesome 7 Duotone';
+  --fa-font-brands: normal 400 1em/1 'Font Awesome 7 Brands';
+  --fa-font-sharp-solid: normal 900 1em/1 'Font Awesome 7 Sharp';
+  --fa-font-sharp-regular: normal 400 1em/1 'Font Awesome 7 Sharp';
+  --fa-font-sharp-light: normal 300 1em/1 'Font Awesome 7 Sharp';
+  --fa-font-sharp-thin: normal 100 1em/1 'Font Awesome 7 Sharp';
+  --fa-font-sharp-duotone-solid: normal 900 1em/1 'Font Awesome 7 Sharp Duotone';
+  --fa-font-sharp-duotone-regular: normal 400 1em/1 'Font Awesome 7 Sharp Duotone';
+  --fa-font-sharp-duotone-light: normal 300 1em/1 'Font Awesome 7 Sharp Duotone';
+  --fa-font-sharp-duotone-thin: normal 100 1em/1 'Font Awesome 7 Sharp Duotone';
+  --fa-font-slab-regular: normal 400 1em/1 'Font Awesome 7 Slab';
+  --fa-font-slab-press-regular: normal 400 1em/1 'Font Awesome 7 Slab Press';
+  --fa-font-whiteboard-semibold: normal 600 1em/1 'Font Awesome 7 Whiteboard';
+  --fa-font-thumbprint-light: normal 300 1em/1 'Font Awesome 7 Thumbprint';
+  --fa-font-notdog-solid: normal 900 1em/1 'Font Awesome 7 Notdog';
+  --fa-font-notdog-duo-solid: normal 900 1em/1 'Font Awesome 7 Notdog Duo';
+  --fa-font-etch-solid: normal 900 1em/1 'Font Awesome 7 Etch';
+  --fa-font-graphite-thin: normal 100 1em/1 'Font Awesome 7 Graphite';
+  --fa-font-jelly-regular: normal 400 1em/1 'Font Awesome 7 Jelly';
+  --fa-font-jelly-fill-regular: normal 400 1em/1 'Font Awesome 7 Jelly Fill';
+  --fa-font-jelly-duo-regular: normal 400 1em/1 'Font Awesome 7 Jelly Duo';
+  --fa-font-chisel-regular: normal 400 1em/1 'Font Awesome 7 Chisel';
+  --fa-font-utility-semibold: normal 600 1em/1 'Font Awesome 7 Utility';
+  --fa-font-utility-duo-semibold: normal 600 1em/1 'Font Awesome 7 Utility Duo';
+  --fa-font-utility-fill-semibold: normal 600 1em/1 'Font Awesome 7 Utility Fill';
+}
+
+.svg-inline--fa {
+  box-sizing: content-box;
+  display: var(--fa-display, inline-block);
+  height: 1em;
+  overflow: visible;
+  vertical-align: -0.125em;
+  width: var(--fa-width, 1.25em);
+}
+.svg-inline--fa.fa-2xs {
+  vertical-align: 0.1em;
+}
+.svg-inline--fa.fa-xs {
+  vertical-align: 0em;
+}
+.svg-inline--fa.fa-sm {
+  vertical-align: -0.0714285714em;
+}
+.svg-inline--fa.fa-lg {
+  vertical-align: -0.2em;
+}
+.svg-inline--fa.fa-xl {
+  vertical-align: -0.25em;
+}
+.svg-inline--fa.fa-2xl {
+  vertical-align: -0.3125em;
+}
+.svg-inline--fa.fa-pull-left,
+.svg-inline--fa .fa-pull-start {
+  float: inline-start;
+  margin-inline-end: var(--fa-pull-margin, 0.3em);
+}
+.svg-inline--fa.fa-pull-right,
+.svg-inline--fa .fa-pull-end {
+  float: inline-end;
+  margin-inline-start: var(--fa-pull-margin, 0.3em);
+}
+.svg-inline--fa.fa-li {
+  width: var(--fa-li-width, 2em);
+  inset-inline-start: calc(-1 * var(--fa-li-width, 2em));
+  inset-block-start: 0.25em; /* syncing vertical alignment with Web Font rendering */
+}
+
+.fa-layers-counter, .fa-layers-text {
+  display: inline-block;
+  position: absolute;
+  text-align: center;
+}
+
+.fa-layers {
+  display: inline-block;
+  height: 1em;
+  position: relative;
+  text-align: center;
+  vertical-align: -0.125em;
+  width: var(--fa-width, 1.25em);
+}
+.fa-layers .svg-inline--fa {
+  inset: 0;
+  margin: auto;
+  position: absolute;
+  transform-origin: center center;
+}
+
+.fa-layers-text {
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  transform-origin: center center;
+}
+
+.fa-layers-counter {
+  background-color: var(--fa-counter-background-color, #ff253a);
+  border-radius: var(--fa-counter-border-radius, 1em);
+  box-sizing: border-box;
+  color: var(--fa-inverse, #fff);
+  line-height: var(--fa-counter-line-height, 1);
+  max-width: var(--fa-counter-max-width, 5em);
+  min-width: var(--fa-counter-min-width, 1.5em);
+  overflow: hidden;
+  padding: var(--fa-counter-padding, 0.25em 0.5em);
+  right: var(--fa-right, 0);
+  text-overflow: ellipsis;
+  top: var(--fa-top, 0);
+  transform: scale(var(--fa-counter-scale, 0.25));
+  transform-origin: top right;
+}
+
+.fa-layers-bottom-right {
+  bottom: var(--fa-bottom, 0);
+  right: var(--fa-right, 0);
+  top: auto;
+  transform: scale(var(--fa-layers-scale, 0.25));
+  transform-origin: bottom right;
+}
+
+.fa-layers-bottom-left {
+  bottom: var(--fa-bottom, 0);
+  left: var(--fa-left, 0);
+  right: auto;
+  top: auto;
+  transform: scale(var(--fa-layers-scale, 0.25));
+  transform-origin: bottom left;
+}
+
+.fa-layers-top-right {
+  top: var(--fa-top, 0);
+  right: var(--fa-right, 0);
+  transform: scale(var(--fa-layers-scale, 0.25));
+  transform-origin: top right;
+}
+
+.fa-layers-top-left {
+  left: var(--fa-left, 0);
+  right: auto;
+  top: var(--fa-top, 0);
+  transform: scale(var(--fa-layers-scale, 0.25));
+  transform-origin: top left;
+}
+
+.fa-1x {
+  font-size: 1em;
+}
+
+.fa-2x {
+  font-size: 2em;
+}
+
+.fa-3x {
+  font-size: 3em;
+}
+
+.fa-4x {
+  font-size: 4em;
+}
+
+.fa-5x {
+  font-size: 5em;
+}
+
+.fa-6x {
+  font-size: 6em;
+}
+
+.fa-7x {
+  font-size: 7em;
+}
+
+.fa-8x {
+  font-size: 8em;
+}
+
+.fa-9x {
+  font-size: 9em;
+}
+
+.fa-10x {
+  font-size: 10em;
+}
+
+.fa-2xs {
+  font-size: calc(10 / 16 * 1em); /* converts a 10px size into an em-based value that's relative to the scale's 16px base */
+  line-height: calc(1 / 10 * 1em); /* sets the line-height of the icon back to that of it's parent */
+  vertical-align: calc((6 / 10 - 0.375) * 1em); /* vertically centers the icon taking into account the surrounding text's descender */
+}
+
+.fa-xs {
+  font-size: calc(12 / 16 * 1em); /* converts a 12px size into an em-based value that's relative to the scale's 16px base */
+  line-height: calc(1 / 12 * 1em); /* sets the line-height of the icon back to that of it's parent */
+  vertical-align: calc((6 / 12 - 0.375) * 1em); /* vertically centers the icon taking into account the surrounding text's descender */
+}
+
+.fa-sm {
+  font-size: calc(14 / 16 * 1em); /* converts a 14px size into an em-based value that's relative to the scale's 16px base */
+  line-height: calc(1 / 14 * 1em); /* sets the line-height of the icon back to that of it's parent */
+  vertical-align: calc((6 / 14 - 0.375) * 1em); /* vertically centers the icon taking into account the surrounding text's descender */
+}
+
+.fa-lg {
+  font-size: calc(20 / 16 * 1em); /* converts a 20px size into an em-based value that's relative to the scale's 16px base */
+  line-height: calc(1 / 20 * 1em); /* sets the line-height of the icon back to that of it's parent */
+  vertical-align: calc((6 / 20 - 0.375) * 1em); /* vertically centers the icon taking into account the surrounding text's descender */
+}
+
+.fa-xl {
+  font-size: calc(24 / 16 * 1em); /* converts a 24px size into an em-based value that's relative to the scale's 16px base */
+  line-height: calc(1 / 24 * 1em); /* sets the line-height of the icon back to that of it's parent */
+  vertical-align: calc((6 / 24 - 0.375) * 1em); /* vertically centers the icon taking into account the surrounding text's descender */
+}
+
+.fa-2xl {
+  font-size: calc(32 / 16 * 1em); /* converts a 32px size into an em-based value that's relative to the scale's 16px base */
+  line-height: calc(1 / 32 * 1em); /* sets the line-height of the icon back to that of it's parent */
+  vertical-align: calc((6 / 32 - 0.375) * 1em); /* vertically centers the icon taking into account the surrounding text's descender */
+}
+
+.fa-width-auto {
+  --fa-width: auto;
+}
+
+.fa-fw,
+.fa-width-fixed {
+  --fa-width: 1.25em;
+}
+
+.fa-ul {
+  list-style-type: none;
+  margin-inline-start: var(--fa-li-margin, 2.5em);
+  padding-inline-start: 0;
+}
+.fa-ul > li {
+  position: relative;
+}
+
+.fa-li {
+  inset-inline-start: calc(-1 * var(--fa-li-width, 2em));
+  position: absolute;
+  text-align: center;
+  width: var(--fa-li-width, 2em);
+  line-height: inherit;
+}
+
+/* Heads Up: Bordered Icons will not be supported in the future!
+  - This feature will be deprecated in the next major release of Font Awesome (v8)!
+  - You may continue to use it in this version *v7), but it will not be supported in Font Awesome v8.
+*/
+/* Notes:
+* --@{v.$css-prefix}-border-width = 1/16 by default (to render as ~1px based on a 16px default font-size)
+* --@{v.$css-prefix}-border-padding =
+  ** 3/16 for vertical padding (to give ~2px of vertical whitespace around an icon considering it's vertical alignment)
+  ** 4/16 for horizontal padding (to give ~4px of horizontal whitespace around an icon)
+*/
+.fa-border {
+  border-color: var(--fa-border-color, #eee);
+  border-radius: var(--fa-border-radius, 0.1em);
+  border-style: var(--fa-border-style, solid);
+  border-width: var(--fa-border-width, 0.0625em);
+  box-sizing: var(--fa-border-box-sizing, content-box);
+  padding: var(--fa-border-padding, 0.1875em 0.25em);
+}
+
+.fa-pull-left,
+.fa-pull-start {
+  float: inline-start;
+  margin-inline-end: var(--fa-pull-margin, 0.3em);
+}
+
+.fa-pull-right,
+.fa-pull-end {
+  float: inline-end;
+  margin-inline-start: var(--fa-pull-margin, 0.3em);
+}
+
+.fa-beat {
+  animation-name: fa-beat;
+  animation-delay: var(--fa-animation-delay, 0s);
+  animation-direction: var(--fa-animation-direction, normal);
+  animation-duration: var(--fa-animation-duration, 1s);
+  animation-iteration-count: var(--fa-animation-iteration-count, infinite);
+  animation-timing-function: var(--fa-animation-timing, ease-in-out);
+}
+
+.fa-bounce {
+  animation-name: fa-bounce;
+  animation-delay: var(--fa-animation-delay, 0s);
+  animation-direction: var(--fa-animation-direction, normal);
+  animation-duration: var(--fa-animation-duration, 1s);
+  animation-iteration-count: var(--fa-animation-iteration-count, infinite);
+  animation-timing-function: var(--fa-animation-timing, cubic-bezier(0.28, 0.84, 0.42, 1));
+}
+
+.fa-fade {
+  animation-name: fa-fade;
+  animation-delay: var(--fa-animation-delay, 0s);
+  animation-direction: var(--fa-animation-direction, normal);
+  animation-duration: var(--fa-animation-duration, 1s);
+  animation-iteration-count: var(--fa-animation-iteration-count, infinite);
+  animation-timing-function: var(--fa-animation-timing, cubic-bezier(0.4, 0, 0.6, 1));
+}
+
+.fa-beat-fade {
+  animation-name: fa-beat-fade;
+  animation-delay: var(--fa-animation-delay, 0s);
+  animation-direction: var(--fa-animation-direction, normal);
+  animation-duration: var(--fa-animation-duration, 1s);
+  animation-iteration-count: var(--fa-animation-iteration-count, infinite);
+  animation-timing-function: var(--fa-animation-timing, cubic-bezier(0.4, 0, 0.6, 1));
+}
+
+.fa-flip {
+  animation-name: fa-flip;
+  animation-delay: var(--fa-animation-delay, 0s);
+  animation-direction: var(--fa-animation-direction, normal);
+  animation-duration: var(--fa-animation-duration, 1s);
+  animation-iteration-count: var(--fa-animation-iteration-count, infinite);
+  animation-timing-function: var(--fa-animation-timing, ease-in-out);
+}
+
+.fa-shake {
+  animation-name: fa-shake;
+  animation-delay: var(--fa-animation-delay, 0s);
+  animation-direction: var(--fa-animation-direction, normal);
+  animation-duration: var(--fa-animation-duration, 1s);
+  animation-iteration-count: var(--fa-animation-iteration-count, infinite);
+  animation-timing-function: var(--fa-animation-timing, linear);
+}
+
+.fa-spin {
+  animation-name: fa-spin;
+  animation-delay: var(--fa-animation-delay, 0s);
+  animation-direction: var(--fa-animation-direction, normal);
+  animation-duration: var(--fa-animation-duration, 2s);
+  animation-iteration-count: var(--fa-animation-iteration-count, infinite);
+  animation-timing-function: var(--fa-animation-timing, linear);
+}
+
+.fa-spin-reverse {
+  --fa-animation-direction: reverse;
+}
+
+.fa-pulse,
+.fa-spin-pulse {
+  animation-name: fa-spin;
+  animation-direction: var(--fa-animation-direction, normal);
+  animation-duration: var(--fa-animation-duration, 1s);
+  animation-iteration-count: var(--fa-animation-iteration-count, infinite);
+  animation-timing-function: var(--fa-animation-timing, steps(8));
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .fa-beat,
+  .fa-bounce,
+  .fa-fade,
+  .fa-beat-fade,
+  .fa-flip,
+  .fa-pulse,
+  .fa-shake,
+  .fa-spin,
+  .fa-spin-pulse {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+@keyframes fa-beat {
+  0%, 90% {
+    transform: scale(1);
+  }
+  45% {
+    transform: scale(var(--fa-beat-scale, 1.25));
+  }
+}
+@keyframes fa-bounce {
+  0% {
+    transform: scale(1, 1) translateY(0);
+  }
+  10% {
+    transform: scale(var(--fa-bounce-start-scale-x, 1.1), var(--fa-bounce-start-scale-y, 0.9)) translateY(0);
+  }
+  30% {
+    transform: scale(var(--fa-bounce-jump-scale-x, 0.9), var(--fa-bounce-jump-scale-y, 1.1)) translateY(var(--fa-bounce-height, -0.5em));
+  }
+  50% {
+    transform: scale(var(--fa-bounce-land-scale-x, 1.05), var(--fa-bounce-land-scale-y, 0.95)) translateY(0);
+  }
+  57% {
+    transform: scale(1, 1) translateY(var(--fa-bounce-rebound, -0.125em));
+  }
+  64% {
+    transform: scale(1, 1) translateY(0);
+  }
+  100% {
+    transform: scale(1, 1) translateY(0);
+  }
+}
+@keyframes fa-fade {
+  50% {
+    opacity: var(--fa-fade-opacity, 0.4);
+  }
+}
+@keyframes fa-beat-fade {
+  0%, 100% {
+    opacity: var(--fa-beat-fade-opacity, 0.4);
+    transform: scale(1);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(var(--fa-beat-fade-scale, 1.125));
+  }
+}
+@keyframes fa-flip {
+  50% {
+    transform: rotate3d(var(--fa-flip-x, 0), var(--fa-flip-y, 1), var(--fa-flip-z, 0), var(--fa-flip-angle, -180deg));
+  }
+}
+@keyframes fa-shake {
+  0% {
+    transform: rotate(-15deg);
+  }
+  4% {
+    transform: rotate(15deg);
+  }
+  8%, 24% {
+    transform: rotate(-18deg);
+  }
+  12%, 28% {
+    transform: rotate(18deg);
+  }
+  16% {
+    transform: rotate(-22deg);
+  }
+  20% {
+    transform: rotate(22deg);
+  }
+  32% {
+    transform: rotate(-12deg);
+  }
+  36% {
+    transform: rotate(12deg);
+  }
+  40%, 100% {
+    transform: rotate(0deg);
+  }
+}
+@keyframes fa-spin {
+  0% {
+    transform: rotate(0deg);
+  }
+  100% {
+    transform: rotate(360deg);
+  }
+}
+.fa-rotate-90 {
+  transform: rotate(90deg);
+}
+
+.fa-rotate-180 {
+  transform: rotate(180deg);
+}
+
+.fa-rotate-270 {
+  transform: rotate(270deg);
+}
+
+.fa-flip-horizontal {
+  transform: scale(-1, 1);
+}
+
+.fa-flip-vertical {
+  transform: scale(1, -1);
+}
+
+.fa-flip-both,
+.fa-flip-horizontal.fa-flip-vertical {
+  transform: scale(-1, -1);
+}
+
+.fa-rotate-by {
+  transform: rotate(var(--fa-rotate-angle, 0));
+}
+
+.svg-inline--fa .fa-primary {
+  fill: var(--fa-primary-color, currentColor);
+  opacity: var(--fa-primary-opacity, 1);
+}
+
+.svg-inline--fa .fa-secondary {
+  fill: var(--fa-secondary-color, currentColor);
+  opacity: var(--fa-secondary-opacity, 0.4);
+}
+
+.svg-inline--fa.fa-swap-opacity .fa-primary {
+  opacity: var(--fa-secondary-opacity, 0.4);
+}
+
+.svg-inline--fa.fa-swap-opacity .fa-secondary {
+  opacity: var(--fa-primary-opacity, 1);
+}
+
+.svg-inline--fa mask .fa-primary,
+.svg-inline--fa mask .fa-secondary {
+  fill: black;
+}
+
+.svg-inline--fa.fa-inverse {
+  fill: var(--fa-inverse, #fff);
+}
+
+.fa-stack {
+  display: inline-block;
+  height: 2em;
+  line-height: 2em;
+  position: relative;
+  vertical-align: middle;
+  width: 2.5em;
+}
+
+.fa-inverse {
+  color: var(--fa-inverse, #fff);
+}
+
+.svg-inline--fa.fa-stack-1x {
+  --fa-width: 1.25em;
+  height: 1em;
+  width: var(--fa-width);
+}
+.svg-inline--fa.fa-stack-2x {
+  --fa-width: 2.5em;
+  height: 2em;
+  width: var(--fa-width);
+}
+
+.fa-stack-1x,
+.fa-stack-2x {
+  inset: 0;
+  margin: auto;
+  position: absolute;
+  z-index: var(--fa-stack-z-index, auto);
+}</style><link rel="preload" as="image" href="/images/hero/bromo-mountain.webp" fetchpriority="high">
+    <!-- Google Tag Manager (skipped during headless build-time prerender) -->
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      window.addEventListener('load', function () {
+        if (window.__PRERENDER__) return;
+        var runGtm = function () {
+          (function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+          new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+          j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+          'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+          })(window,document,'script','dataLayer','GTM-K27KWHGZ');
+        };
+        if ('requestIdleCallback' in window) requestIdleCallback(runGtm, { timeout: 1500 });
+        else setTimeout(runGtm, 300);
+      });
+    </script>
+    <!-- Google tag (gtag.js) -->
+    
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      if (!window.__PRERENDER__) {
+        gtag('js', new Date());
+        gtag('config', 'AW-16762703567');
+      }
+      function gtagReportConversion() {
+        if (window.__PRERENDER__) return;
+        gtag('event', 'conversion', {
+          'send_to': 'AW-16762703567/IFGfCPHe_PMaEM-dirk-',
+          'transport_type': 'beacon'
+        });
+      }
+    </script>
+    <meta charset="UTF-8">
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
+    <link rel="shortcut icon" href="/favicon.ico">
+    <link rel="manifest" href="/site.webmanifest">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Travel Malang Juanda &amp; Surabaya 24 Jam, dan Sewa Mobil Malang | Gunz Travel</title>
+    <meta name="description" content="Gunz Travel melayani travel Malang Juanda 24 jam &amp; Malang Surabaya mulai Rp150.000/orang, jemput langsung dari rumah, hotel, atau stasiun via tol. Sewa mobil Malang lepas kunci mulai 300 ribuan &amp; paket wisata Bromo.">
+    <meta name="keywords" content="travel malang juanda, travel malang surabaya, travel malang juanda 24 jam, sewa mobil malang, paket wisata bromo, paket wisata b29 lumajang, paket wisata tumpak sewu, paket wisata kawah ijen, bromo tumpak sewu ijen tour, east java tour, wisata pantai selatan malang, paket wisata ranu regulo, sewa hiace malang">
+    <link rel="canonical" href="https://gunztravel.com/">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Gunz Travel">
+    <meta property="og:locale" content="id_ID">
+    <meta property="og:url" content="https://gunztravel.com/">
+    <meta property="og:title" content="Travel Malang Juanda &amp; Surabaya 24 Jam, dan Sewa Mobil Malang | Gunz Travel">
+    <meta property="og:description" content="Gunz Travel melayani travel Malang Juanda 24 jam &amp; Malang Surabaya mulai Rp150.000/orang, jemput langsung dari rumah, hotel, atau stasiun via tol. Sewa mobil Malang lepas kunci mulai 300 ribuan &amp; paket wisata Bromo.">
+    <meta property="og:image" content="https://gunztravel.com/logo-gunz-travel.webp">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Travel Malang Juanda &amp; Surabaya 24 Jam, dan Sewa Mobil Malang | Gunz Travel">
+    <meta name="twitter:description" content="Gunz Travel melayani travel Malang Juanda 24 jam &amp; Malang Surabaya mulai Rp150.000/orang, jemput langsung dari rumah, hotel, atau stasiun via tol. Sewa mobil Malang lepas kunci mulai 300 ribuan &amp; paket wisata Bromo.">
+    <meta name="twitter:image" content="https://gunztravel.com/logo-gunz-travel.webp">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+    <noscript><link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" /></noscript>
+    <meta name="author" content="Gunz Travel">
+    <meta name="geo.region" content="ID-JI">
+    <meta name="geo.placename" content="Malang">
+    <meta name="geo.position" content="-7.9786;112.6309">
+    <meta name="ICBM" content="-7.9786, 112.6309">
+    <meta name="robots" content="index, follow">
+    <meta name="googlebot" content="index, follow">
+    <link rel="sitemap" type="application/xml" href="/sitemap.xml">
+    <script id="ld-base-entity" type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "WebSite",
+          "@id": "https://gunztravel.com/#website",
+          "url": "https://gunztravel.com/",
+          "name": "Gunz Travel",
+          "inLanguage": ["id", "en"],
+          "publisher": { "@id": "https://gunztravel.com/#organization" }
+        },
+        {
+          "@type": "TravelAgency",
+          "@id": "https://gunztravel.com/#organization",
+          "name": "Gunz Travel",
+          "alternateName": ["Gunz Travel Malang", "Gunz Travel & Tour Malang"],
+          "description": "Jasa travel Malang Juanda 24 jam, travel Malang Surabaya antar jemput alamat via tol, sewa mobil Malang lepas kunci & dengan driver, serta paket wisata Bromo, B29 Lumajang, Tumpak Sewu, Kawah Ijen, Pantai Selatan Malang & Ranu Regulo.",
+          "url": "https://gunztravel.com/",
+          "hasMap": "https://share.google/XVfAGbT1kTYnMESGD",
+          "logo": {
+            "@type": "ImageObject",
+            "url": "https://gunztravel.com/logo-gunz-travel.webp"
+          },
+          "image": "https://gunztravel.com/logo-gunz-travel.webp",
+          "telephone": "+6281805093192",
+          "contactPoint": {
+            "@type": "ContactPoint",
+            "telephone": "+6281805093192",
+            "contactType": "customer service",
+            "areaServed": "ID",
+            "availableLanguage": ["Indonesian", "English"]
+          },
+          "address": {
+            "@type": "PostalAddress",
+            "streetAddress": "Jl. Cokroaminoto No.43",
+            "addressLocality": "Klojen, Kota Malang",
+            "addressRegion": "Jawa Timur",
+            "postalCode": "65111",
+            "addressCountry": "ID"
+          },
+          "geo": {
+            "@type": "GeoCoordinates",
+            "latitude": "-7.9786",
+            "longitude": "112.6309"
+          },
+          "areaServed": [
+            {"@type": "City", "name": "Malang"},
+            {"@type": "City", "name": "Batu"},
+            {"@type": "City", "name": "Surabaya"},
+            {"@type": "Place", "name": "Bandara Juanda"},
+            {"@type": "Place", "name": "Gunung Bromo"},
+            {"@type": "Place", "name": "Puncak B29 Lumajang"},
+            {"@type": "Place", "name": "Air Terjun Tumpak Sewu"},
+            {"@type": "Place", "name": "Kawah Ijen Banyuwangi"}
+          ],
+          "priceRange": "Rp150.000 - Rp1.500.000",
+          "openingHoursSpecification": {
+            "@type": "OpeningHoursSpecification",
+            "dayOfWeek": ["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday","Sunday"],
+            "opens": "00:00",
+            "closes": "23:59"
+          },
+          "sameAs": [
+            "https://www.instagram.com/gunztravel/",
+            "https://www.facebook.com/gunztravel/",
+            "https://www.tiktok.com/@gunztravel"
+          ]
+        }
+      ]
+    }
+    </script>
+    <script type="module" crossorigin="" src="/assets/index-txeN97RZ.js"></script>
+    <link rel="modulepreload" crossorigin="" href="/assets/useLang-BtN8SYzD.js">
+    <link rel="modulepreload" crossorigin="" href="/assets/index.es-DbuoRDxr.js">
+    <link rel="modulepreload" crossorigin="" href="/assets/free-brands-svg-icons-BuEGqsqb.js">
+    <link rel="modulepreload" crossorigin="" href="/assets/runtime-dom.esm-bundler-BxX6Z9pU.js">
+    <link rel="stylesheet" crossorigin="" href="/assets/index-BRnYV6l4.css">
+  <script id="ld-faq-home" type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Apakah Gunz Travel melayani travel Malang Juanda 24 jam?","acceptedAnswer":{"@type":"Answer","text":"Ya. Penjemputan menyesuaikan jam penerbangan Anda, langsung dijemput dari rumah, hotel, atau stasiun 24 jam by reservation."}},{"@type":"Question","name":"Apakah tersedia sewa mobil lepas kunci di Malang?","acceptedAnswer":{"@type":"Answer","text":"Ya, tersedia Honda Brio, Daihatsu Ayla, Avanza, dan Innova untuk sewa lepas kunci (S&K verifikasi KTP/SIM berlaku) maupun dengan driver. Tarif mulai 300 ribuan, silakan langsung Call atau WhatsApp untuk detail."}},{"@type":"Question","name":"Apakah bisa pesan paket wisata Bromo, B29, Tumpak Sewu, dan Kawah Ijen sekaligus?","acceptedAnswer":{"@type":"Answer","text":"Bisa. Tersedia paket one-day maupun kombinasi 2H1M–3H2M dengan driver berpengalaman, pilihan antar-jemput Malang atau Surabaya, hingga drop Pelabuhan Ketapang / Bali."}},{"@type":"Question","name":"Bagaimana cara pemesanan paling cepat?","acceptedAnswer":{"@type":"Answer","text":"Isi form cek ketersediaan di atas atau klik tombol WhatsApp. Kirim tanggal, titik jemput, tujuan, dan jumlah penumpang — admin segera mengonfirmasi jadwal & tarif."}}]}</script><script id="ld-breadcrumb-home" type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","@id":"https://gunztravel.com/#breadcrumb","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://gunztravel.com/"}]}</script><script id="ld-service-home" type="application/ld+json">{"@context":"https://schema.org","@type":"Service","serviceType":"Travel, Rental Mobil & Paket Wisata Jawa Timur","provider":{"@id":"https://gunztravel.com/#organization"},"mainEntityOfPage":{"@id":"https://gunztravel.com/#website"},"areaServed":[{"@type":"City","name":"Malang"},{"@type":"City","name":"Surabaya"},{"@type":"Place","name":"Bandara Juanda"},{"@type":"Place","name":"Gunung Bromo"},{"@type":"Place","name":"Puncak B29 Lumajang"},{"@type":"Place","name":"Air Terjun Tumpak Sewu"},{"@type":"Place","name":"Kawah Ijen Banyuwangi"}],"hasOfferCatalog":{"@type":"OfferCatalog","name":"Travel, Sewa Mobil & Paket Wisata Jawa Timur","itemListElement":[{"@type":"OfferCatalog","name":"Travel Malang Juanda 24 Jam","itemListElement":[{"@type":"Offer","itemOffered":{"@type":"Service","name":"Travel Malang Juanda","description":"Antar jemput langsung dari rumah, hotel, atau stasiun Malang ke Bandara Juanda 24 jam via tol"}}]},{"@type":"OfferCatalog","name":"Travel Malang Surabaya","itemListElement":[{"@type":"Offer","itemOffered":{"@type":"Service","name":"Travel Malang Surabaya","description":"Travel Malang Surabaya jemput langsung di alamat mulai Rp150.000 via tol"}}]},{"@type":"OfferCatalog","name":"Sewa Mobil Malang","itemListElement":[{"@type":"Offer","itemOffered":{"@type":"Service","name":"Sewa Mobil Malang","description":"Rental mobil Malang lepas kunci & dengan driver: Brio, Ayla, Avanza, Innova, Alphard, Hiace, Elf"}}]},{"@type":"OfferCatalog","name":"Paket Wisata Bromo, B29, Tumpak Sewu & Kawah Ijen","itemListElement":[{"@type":"Offer","itemOffered":{"@type":"Service","name":"East Java Tour Package","description":"Paket wisata Bromo, Puncak B29 Lumajang, Tumpak Sewu, Kawah Ijen Blue Fire, Pantai Selatan Malang, dan Ranu Regulo"}}]}]}}</script></head>
+  <body>
+    <!-- Google Tag Manager (noscript) -->
+    <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-K27KWHGZ"
+    height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+    <!-- End Google Tag Manager (noscript) -->
+    <noscript>
+      <div style="padding:2rem;text-align:center">
+        <h1>Gunz Travel – Travel Malang Juanda 24 Jam & Sewa Mobil Malang</h1>
+        <p>Layanan travel Malang Juanda, travel Malang Surabaya, dan sewa mobil Malang dengan driver. Hubungi WhatsApp: +62 818-0509-3192</p>
+        <a href="https://wa.me/6281805093192">Chat WhatsApp</a>
+      </div>
+    </noscript>
+    <div id="app" data-v-app="" data-server-rendered="true"><div class="min-h-screen w-full max-w-[100vw] overflow-x-hidden bg-[#fffdf7] pb-24 text-slate-900 antialiased md:pb-0"><div><header class="sticky top-0 z-50 w-full border-b border-slate-200/80 bg-white/95 glass"><div class="mx-auto max-w-7xl px-3 sm:px-4 lg:px-6"><div class="hidden border-b border-slate-100 py-1.5 lg:block"><div class="flex items-center justify-between text-xs font-medium text-slate-600"><p class="truncate">Gunz Travel &amp; Tourism · Jl. Cokroaminoto No.43, Klojen, Malang</p><div class="flex items-center gap-5"><a class="font-bold text-slate-800 hover:text-brand-800" href="tel:+6281805093192">0818-0509-3192</a><span class="hidden xl:inline text-slate-500">24 Jam by Reservation</span></div></div></div><nav class="flex items-center justify-between gap-2 py-2.5 lg:py-3" aria-label="Navigasi utama"><a aria-current="page" href="/" class="router-link-active router-link-exact-active flex items-center gap-2.5" aria-label="Gunz Travel beranda"><div class="flex h-9 w-9 items-center justify-center overflow-hidden rounded-xl bg-white ring-2 ring-brand-300 sm:h-10 sm:w-10"><img src="/logo-gunz-travel.webp" alt="Logo Gunz Travel" class="h-full w-full object-contain p-1" width="40" height="40" loading="eager" decoding="async"></div><div class="leading-tight"><p class="text-sm font-black tracking-tight text-slate-950 sm:text-base">Gunz Travel</p><p class="text-[11px] font-semibold text-slate-600">Travel · Rental · Tour</p></div></a><div class="hidden items-center gap-1 rounded-xl border border-slate-200 bg-slate-50/80 p-1 text-sm font-semibold text-slate-700 lg:flex"><a aria-current="page" href="/#layanan" class="router-link-active router-link-exact-active rounded-lg px-3.5 py-2 transition hover:bg-white hover:text-brand-800">Layanan</a><a href="/paket-wisata/" class="rounded-lg px-3.5 py-2 transition hover:bg-white hover:text-brand-800">Paket Wisata</a><a aria-current="page" href="/#armada" class="router-link-active router-link-exact-active rounded-lg px-3.5 py-2 transition hover:bg-white hover:text-brand-800">Armada</a><a aria-current="page" href="/#harga" class="router-link-active router-link-exact-active rounded-lg px-3.5 py-2 transition hover:bg-white hover:text-brand-800">Harga</a><a aria-current="page" href="/#faq" class="router-link-active router-link-exact-active rounded-lg px-3.5 py-2 transition hover:bg-white hover:text-brand-800">FAQ</a><a href="/blog/" class="rounded-lg px-3.5 py-2 transition hover:bg-white hover:text-brand-800">Blog</a></div><div class="flex items-center gap-2"><div class="inline-flex h-10 items-center rounded-xl border border-slate-300 bg-slate-50 p-0.5 text-xs font-extrabold" role="group" aria-label="Language switcher"><button type="button" class="flex h-full min-w-[36px] items-center justify-center rounded-lg px-2 transition bg-ink-900 text-white"> ID </button><button type="button" class="flex h-full min-w-[36px] items-center justify-center rounded-lg px-2 transition text-slate-600 hover:text-slate-950"> EN </button></div><a href="tel:+6281805093192" class="hidden h-10 items-center gap-2 rounded-xl border border-slate-300 bg-white px-4 text-sm font-bold text-slate-800 transition hover:border-brand-700 hover:bg-brand-50 hover:text-brand-800 lg:inline-flex">Telepon</a><a href="https://wa.me/6281805093192?text=Halo%20Gunz%20Travel%2C%20saya%20ingin%20bertanya%20tentang%20layanan%20travel%2C%20sewa%20mobil%2C%20atau%20paket%20wisata." target="_blank" rel="noopener" class="cta-glow hidden h-10 items-center justify-center gap-2 rounded-xl bg-brand-500 px-4 text-sm font-extrabold text-ink-900 transition hover:bg-ink-900 hover:text-white md:inline-flex"><svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"></path></svg><span>Chat WhatsApp</span></a><button class="inline-flex h-10 min-w-[44px] items-center justify-center gap-1.5 rounded-xl border border-slate-300 bg-white px-3 text-xs font-bold text-slate-800 lg:hidden" type="button" aria-label="Buka menu navigasi" aria-expanded="false"><svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path></svg><span>Menu</span></button></div></nav></div></header><div class="fixed inset-0 z-[60] lg:hidden" role="dialog" aria-modal="true" aria-label="Menu navigasi" style="display: none;"><div class="absolute inset-0 bg-slate-950/50"></div><div class="absolute right-0 top-0 flex h-full w-[86%] max-w-sm flex-col bg-white shadow-2xl"><div class="flex items-center justify-between border-b border-slate-200 px-5 py-4"><div class="flex items-center gap-2.5"><div class="flex h-9 w-9 items-center justify-center overflow-hidden rounded-xl bg-white ring-2 ring-brand-300"><img src="/logo-gunz-travel.webp" alt="Logo Gunz Travel" class="h-full w-full object-contain p-1" width="36" height="36" loading="eager" decoding="async"></div><div class="leading-tight"><p class="text-sm font-black text-slate-950">Gunz Travel</p><p class="text-xs font-semibold text-slate-600">Travel · Rental · Tour</p></div></div><button class="inline-flex h-10 w-10 items-center justify-center rounded-xl border border-slate-300 bg-white text-slate-800" type="button" aria-label="Tutup menu"><svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path></svg></button></div><div class="flex-1 overflow-y-auto px-5 py-5"><div class="grid gap-2 text-sm font-bold text-slate-800"><a aria-current="page" href="/#layanan" class="router-link-active router-link-exact-active flex min-h-[44px] items-center rounded-xl border border-slate-200 bg-slate-50 px-4 py-2.5 hover:border-brand-300 hover:bg-brand-50">Layanan</a><a href="/paket-wisata/" class="flex min-h-[44px] items-center rounded-xl border border-slate-200 bg-slate-50 px-4 py-2.5 hover:border-brand-300 hover:bg-brand-50">Paket Wisata</a><a aria-current="page" href="/#armada" class="router-link-active router-link-exact-active flex min-h-[44px] items-center rounded-xl border border-slate-200 bg-slate-50 px-4 py-2.5 hover:border-brand-300 hover:bg-brand-50">Armada</a><a aria-current="page" href="/#harga" class="router-link-active router-link-exact-active flex min-h-[44px] items-center rounded-xl border border-slate-200 bg-slate-50 px-4 py-2.5 hover:border-brand-300 hover:bg-brand-50">Harga</a><a aria-current="page" href="/#faq" class="router-link-active router-link-exact-active flex min-h-[44px] items-center rounded-xl border border-slate-200 bg-slate-50 px-4 py-2.5 hover:border-brand-300 hover:bg-brand-50">FAQ</a><a href="/blog/" class="flex min-h-[44px] items-center rounded-xl border border-slate-200 bg-slate-50 px-4 py-2.5 hover:border-brand-300 hover:bg-brand-50">Blog &amp; Panduan</a><a href="/contact/" class="flex min-h-[44px] items-center rounded-xl border border-slate-200 bg-slate-50 px-4 py-2.5 hover:border-brand-300 hover:bg-brand-50">Kontak &amp; Lokasi</a></div><div class="mt-5 rounded-2xl border border-slate-200 bg-slate-50 p-4"><p class="text-xs font-extrabold uppercase tracking-wide text-brand-800">Kontak cepat</p><p class="mt-1 text-sm font-semibold text-slate-700">Respon cepat via WhatsApp, booking 24 jam by reservation.</p><div class="mt-3.5 grid gap-2"><a href="https://wa.me/6281805093192?text=Halo%20Gunz%20Travel%2C%20saya%20ingin%20bertanya%20tentang%20layanan%20travel%2C%20sewa%20mobil%2C%20atau%20paket%20wisata." target="_blank" rel="noopener" class="cta-glow inline-flex min-h-[44px] items-center justify-center gap-2 rounded-xl bg-brand-500 px-4 py-3 text-sm font-black text-ink-900 hover:bg-ink-900 hover:text-white"><svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"></path></svg> Chat WhatsApp</a><a href="tel:+6281805093192" class="inline-flex min-h-[44px] items-center justify-center rounded-xl border border-slate-300 bg-white px-4 py-3 text-sm font-bold text-slate-800 hover:border-brand-700 hover:bg-brand-50">Telepon 0818-0509-3192</a></div></div></div></div></div></div><main id="home" class="overflow-x-hidden"><section class="relative overflow-hidden bg-ink-900"><div class="absolute inset-0"><div class="absolute inset-0 transition-opacity duration-700 ease-in-out opacity-100"><img src="/images/hero/bromo-mountain.webp" alt="Paket Wisata Bromo, B29 dan Tumpak Sewu dari Malang - Gunz Travel" width="1024" height="1024" class="h-full w-full object-cover" loading="eager" fetchpriority="high" decoding="sync"><div class="absolute inset-0 bg-gradient-to-r from-ink-900/90 via-ink-900/65 to-ink-900/25"></div></div><div class="absolute inset-0 transition-opacity duration-700 ease-in-out opacity-0"><img src="/images/hero/malang-city.webp" alt="Travel Malang Juanda - Pemandangan Kota Malang Gunz Travel" width="1248" height="832" class="h-full w-full object-cover" loading="lazy" fetchpriority="low" decoding="async"><div class="absolute inset-0 bg-gradient-to-r from-ink-900/90 via-ink-900/65 to-ink-900/25"></div></div><div class="absolute inset-0 transition-opacity duration-700 ease-in-out opacity-0"><img src="/images/hero/juanda-airport.webp" alt="Travel Malang Juanda 24 Jam - Antar Jemput Bandara Juanda Surabaya" width="1024" height="1024" class="h-full w-full object-cover" loading="lazy" fetchpriority="low" decoding="async"><div class="absolute inset-0 bg-gradient-to-r from-ink-900/90 via-ink-900/65 to-ink-900/25"></div></div></div><div class="relative z-10 mx-auto max-w-7xl px-4 pt-10 pb-14 sm:pt-16 sm:pb-20 lg:px-6 lg:pt-20 lg:pb-24"><div class="max-w-xl lg:max-w-2xl"><p class="mb-2 text-xs font-extrabold uppercase tracking-[0.16em] text-brand-400">Gunz Travel Malang · Antar Jemput Alamat via Tol</p><h1 class="text-2xl font-extrabold leading-snug tracking-tight text-white sm:text-4xl lg:text-[3.1rem] lg:leading-[1.15]">Travel Malang Juanda &amp; Surabaya 24 Jam, dan Sewa Mobil Malang</h1><p class="mt-3 max-w-xl text-sm leading-6 text-slate-200 sm:mt-4 sm:text-lg sm:leading-7">Jemput langsung dari rumah, hotel, atau stasiun di Malang, Batu, dan Singosari mulai Rp150.000/kursi. Tersedia juga sewa mobil lepas kunci mulai 300 ribuan serta paket wisata Bromo &amp; Jawa Timur.</p><div class="mt-6 flex flex-col gap-2.5 sm:flex-row sm:items-center sm:gap-3"><a href="https://wa.me/6281805093192?text=Halo%20Gunz%20Travel%2C%20saya%20ingin%20menanyakan%20jadwal%2C%20tarif%2C%20dan%20ketersediaan%20armada." target="_blank" rel="noopener" class="cta-glow hidden min-h-[46px] items-center justify-center gap-2 rounded-xl bg-brand-500 px-6 py-3 text-sm font-extrabold text-ink-900 transition hover:bg-white md:inline-flex"><svg class="svg-inline--fa fa-whatsapp text-base" data-prefix="fab" data-icon="whatsapp" role="img" viewBox="0 0 448 512" aria-hidden="true"><path class="" fill="currentColor" d="M380.9 97.1c-41.9-42-97.7-65.1-157-65.1-122.4 0-222 99.6-222 222 0 39.1 10.2 77.3 29.6 111L0 480 117.7 449.1c32.4 17.7 68.9 27 106.1 27l.1 0c122.3 0 224.1-99.6 224.1-222 0-59.3-25.2-115-67.1-157zm-157 341.6c-33.2 0-65.7-8.9-94-25.7l-6.7-4-69.8 18.3 18.6-68.1-4.4-7c-18.5-29.4-28.2-63.3-28.2-98.2 0-101.7 82.8-184.5 184.6-184.5 49.3 0 95.6 19.2 130.4 54.1s56.2 81.2 56.1 130.5c0 101.8-84.9 184.6-186.6 184.6zM325.1 300.5c-5.5-2.8-32.8-16.2-37.9-18-5.1-1.9-8.8-2.8-12.5 2.8s-14.3 18-17.6 21.8c-3.2 3.7-6.5 4.2-12 1.4-32.6-16.3-54-29.1-75.5-66-5.7-9.8 5.7-9.1 16.3-30.3 1.8-3.7 .9-6.9-.5-9.7s-12.5-30.1-17.1-41.2c-4.5-10.8-9.1-9.3-12.5-9.5-3.2-.2-6.9-.2-10.6-.2s-9.7 1.4-14.8 6.9c-5.1 5.6-19.4 19-19.4 46.3s19.9 53.7 22.6 57.4c2.8 3.7 39.1 59.7 94.8 83.8 35.2 15.2 49 16.5 66.6 13.9 10.7-1.6 32.8-13.4 37.4-26.4s4.6-24.1 3.2-26.4c-1.3-2.5-5-3.9-10.5-6.6z"></path></svg><span>Pesan via WhatsApp</span></a><a href="#cek-harga" class="cta-glow inline-flex min-h-[44px] items-center justify-center rounded-xl bg-brand-500 px-5 py-2.5 text-sm font-extrabold text-ink-900 transition hover:bg-white md:hidden">Cek Harga &amp; Jadwal</a><a href="/paket-wisata/" class="inline-flex min-h-[44px] items-center justify-center rounded-xl border border-white/40 bg-ink-900/45 px-5 py-2.5 text-sm font-bold text-white backdrop-blur-sm transition hover:bg-white hover:text-ink-900 md:min-h-[46px]">Lihat Paket Wisata</a></div><div class="mt-6 flex items-center gap-1 sm:mt-8"><button type="button" class="flex h-8 w-8 items-center justify-center rounded-lg" aria-label="Tampilkan foto hero 1"><span class="block h-1.5 rounded-full transition-all duration-300 w-5 bg-brand-400"></span></button><button type="button" class="flex h-8 w-8 items-center justify-center rounded-lg" aria-label="Tampilkan foto hero 2"><span class="block h-1.5 rounded-full transition-all duration-300 w-2 bg-white/45 hover:bg-white/80"></span></button><button type="button" class="flex h-8 w-8 items-center justify-center rounded-lg" aria-label="Tampilkan foto hero 3"><span class="block h-1.5 rounded-full transition-all duration-300 w-2 bg-white/45 hover:bg-white/80"></span></button></div></div></div></section><section id="cek-harga" class="relative z-10 -mt-5 px-4 lg:-mt-8 lg:px-6"><div class="mx-auto max-w-7xl rounded-2xl border border-slate-200 bg-white p-4 shadow-soft sm:p-6"><div class="grid gap-4 lg:grid-cols-[0.68fr_1.32fr] lg:items-center lg:gap-6"><div><p class="text-[11px] font-extrabold uppercase tracking-wider text-brand-800">Cek Harga &amp; Kursi</p><h2 class="mt-1 text-lg font-black tracking-tight text-slate-950 sm:text-2xl">Cek ketersediaan via WhatsApp</h2><p class="mt-1 hidden text-sm leading-6 text-slate-600 sm:block">Isi data singkat untuk membuat format pesan otomatis ke admin Gunz Travel.</p></div><form class="grid grid-cols-2 gap-2.5 lg:grid-cols-12 lg:gap-3"><label class="col-span-2 grid min-w-0 gap-1 sm:col-span-1 lg:col-span-4"><span class="text-xs font-bold text-slate-700">Layanan</span><select class="block h-11 w-full max-w-full min-w-0 truncate rounded-xl border border-slate-300 bg-slate-50 px-3 py-2 text-sm font-medium text-slate-900 outline-none transition focus:border-brand-700 focus:bg-white"><optgroup label="Travel &amp; Bandara"><option>Travel Malang Juanda</option><option>Travel Juanda Malang</option><option>Travel Malang Surabaya</option><option>Travel Batu Juanda</option></optgroup><optgroup label="Sewa Mobil (Lepas Kunci / Driver)"><option>Sewa Mobil Lepas Kunci</option><option>Sewa Mobil Malang (Dengan Driver)</option><option>Sewa Hiace Malang</option><option>Sewa Elf Malang</option></optgroup><optgroup label="Paket Wisata Jawa Timur"><option>Paket Wisata Bromo</option><option>Paket Fun Trail Savana Bromo</option><option>Paket Wisata B29 Lumajang</option><option>Paket Wisata Tumpak Sewu</option><option>Paket Wisata Kawah Ijen</option><option>Tour Bromo - Tumpak Sewu - Ijen</option><option>Paket Wisata Pantai Selatan Malang</option><option>Paket Wisata Ranu Regulo</option><option>City Tour Malang Batu</option><option>Wisata Religi Malang</option></optgroup></select></label><label class="col-span-2 grid min-w-0 gap-1 sm:col-span-1 lg:col-span-4"><span class="text-xs font-bold text-slate-700">Armada</span><select class="block h-11 w-full max-w-full min-w-0 truncate rounded-xl border border-slate-300 bg-slate-50 px-3 py-2 text-sm font-medium text-slate-900 outline-none transition focus:border-brand-700 focus:bg-white"><option value="Belum memilih">Belum memilih</option><option>Brio / Ayla / Agya</option><option>Avanza / Mobilio</option><option>Innova Reborn</option><option>Alphard / Vellfire</option><option>Pajero / Fortuner VRZ</option><option>Hiace Commuter / Premio</option><option>Elf Long 18 Seat / 14 Seat</option></select></label><label class="col-span-1 grid min-w-0 gap-1 lg:col-span-4"><span class="text-xs font-bold text-slate-700">Tanggal</span><input type="date" class="block h-11 w-full max-w-full min-w-0 rounded-xl border border-slate-300 bg-slate-50 px-3 py-2 text-sm font-medium text-slate-900 outline-none transition focus:border-brand-700 focus:bg-white"></label><label class="col-span-1 grid min-w-0 gap-1 lg:col-span-3"><span class="text-xs font-bold text-slate-700">Penumpang</span><input type="number" min="1" placeholder="Jumlah" class="block h-11 w-full max-w-full min-w-0 rounded-xl border border-slate-300 bg-slate-50 px-3 py-2 text-sm font-medium text-slate-900 outline-none transition focus:border-brand-700 focus:bg-white"></label><label class="col-span-2 grid min-w-0 gap-1 sm:col-span-1 lg:col-span-5"><span class="text-xs font-bold text-slate-700">Titik Jemput / Tujuan</span><input type="text" placeholder="Contoh: Singosari ke Juanda / Bromo" class="block h-11 w-full max-w-full min-w-0 rounded-xl border border-slate-300 bg-slate-50 px-3 py-2 text-sm font-medium text-slate-900 outline-none transition focus:border-brand-700 focus:bg-white"></label><button class="cta-glow col-span-2 flex h-11 w-full items-center justify-center gap-2 self-end rounded-xl bg-brand-500 px-5 py-2.5 text-sm font-extrabold text-ink-900 transition hover:bg-ink-900 hover:text-white sm:col-span-1 lg:col-span-4" type="submit"><svg class="svg-inline--fa fa-whatsapp text-base" data-prefix="fab" data-icon="whatsapp" role="img" viewBox="0 0 448 512" aria-hidden="true"><path class="" fill="currentColor" d="M380.9 97.1c-41.9-42-97.7-65.1-157-65.1-122.4 0-222 99.6-222 222 0 39.1 10.2 77.3 29.6 111L0 480 117.7 449.1c32.4 17.7 68.9 27 106.1 27l.1 0c122.3 0 224.1-99.6 224.1-222 0-59.3-25.2-115-67.1-157zm-157 341.6c-33.2 0-65.7-8.9-94-25.7l-6.7-4-69.8 18.3 18.6-68.1-4.4-7c-18.5-29.4-28.2-63.3-28.2-98.2 0-101.7 82.8-184.5 184.6-184.5 49.3 0 95.6 19.2 130.4 54.1s56.2 81.2 56.1 130.5c0 101.8-84.9 184.6-186.6 184.6zM325.1 300.5c-5.5-2.8-32.8-16.2-37.9-18-5.1-1.9-8.8-2.8-12.5 2.8s-14.3 18-17.6 21.8c-3.2 3.7-6.5 4.2-12 1.4-32.6-16.3-54-29.1-75.5-66-5.7-9.8 5.7-9.1 16.3-30.3 1.8-3.7 .9-6.9-.5-9.7s-12.5-30.1-17.1-41.2c-4.5-10.8-9.1-9.3-12.5-9.5-3.2-.2-6.9-.2-10.6-.2s-9.7 1.4-14.8 6.9c-5.1 5.6-19.4 19-19.4 46.3s19.9 53.7 22.6 57.4c2.8 3.7 39.1 59.7 94.8 83.8 35.2 15.2 49 16.5 66.6 13.9 10.7-1.6 32.8-13.4 37.4-26.4s4.6-24.1 3.2-26.4c-1.3-2.5-5-3.9-10.5-6.6z"></path></svg><span>Cek via WhatsApp</span></button></form></div></div></section><section id="layanan" class="px-4 py-10 lg:px-6 lg:py-16"><div class="mx-auto max-w-7xl"><div class="text-center sm:flex sm:items-end sm:justify-between sm:text-left"><div class="mx-auto max-w-xl sm:mx-0"><p class="text-xs font-extrabold uppercase tracking-[0.16em] text-brand-700">Hierarki Layanan Utama</p><h2 class="mt-1.5 text-xl font-black tracking-tight text-slate-950 sm:text-3xl">Fokus utama: Travel Malang–Juanda, Surabaya &amp; Sewa Mobil</h2></div><p class="mt-2 hidden max-w-md text-sm leading-6 text-slate-600 sm:mt-0 sm:block">Layanan inti kami adalah antar jemput bandara, travel antar kota &amp; sewa mobil di Malang; paket wisata tersedia sebagai layanan pelengkap di bawah.</p></div><div class="mt-6 grid gap-3.5 sm:mt-8 sm:grid-cols-2 lg:grid-cols-4"><a href="/travel-malang-juanda/" class="group flex flex-col items-center rounded-2xl border p-5 text-center transition hover:-translate-y-0.5 hover:border-brand-400 hover:shadow-soft sm:items-start sm:text-left border-brand-300 bg-brand-50/35"><div class="mb-3 flex w-full items-center justify-center gap-2 sm:justify-between"><div class="flex h-11 w-11 items-center justify-center rounded-xl bg-brand-50 text-lg text-brand-800 ring-1 ring-brand-200"><svg class="svg-inline--fa fa-plane-departure" data-prefix="fas" data-icon="plane-departure" role="img" viewBox="0 0 576 512" aria-hidden="true"><path class="" fill="currentColor" d="M372 143.9L172.7 40.2c-8-4.1-17.3-4.8-25.7-1.7l-41.1 15c-10.3 3.7-13.8 16.4-7.1 25L200.3 206.4 100.1 242.8 40 206.2c-6.2-3.8-13.8-4.5-20.7-2.1L3 210.1c-9.4 3.4-13.4 14.5-8.3 23.1l53.6 91.8c15.6 26.7 48.1 38.4 77.1 27.8l12.9-4.7 0 0 398.4-145c29.1-10.6 44-42.7 33.5-71.8s-42.7-44-71.8-33.5L372 143.9zM32.2 448c-17.7 0-32 14.3-32 32s14.3 32 32 32l512 0c17.7 0 32-14.3 32-32s-14.3-32-32-32l-512 0z"></path></svg></div><span class="rounded-xl px-2.5 py-1 text-[11px] font-extrabold bg-brand-500 text-ink-900">Prioritas #1</span></div><h3 class="text-base font-black text-slate-950 group-hover:text-brand-800 sm:text-lg">Travel Malang Juanda 24 Jam</h3><p class="mt-1.5 flex-1 text-sm leading-6 text-slate-600">Jemput langsung di rumah, hotel, atau stasiun via tol sesuai jadwal takeoff/landing pesawat Anda.</p><div class="mt-4 inline-flex items-center gap-1.5 text-sm font-extrabold text-brand-800"><span>Cek jadwal bandara</span><svg class="svg-inline--fa fa-arrow-right text-xs transition group-hover:translate-x-0.5" data-prefix="fas" data-icon="arrow-right" role="img" viewBox="0 0 512 512" aria-hidden="true"><path class="" fill="currentColor" d="M502.6 278.6c12.5-12.5 12.5-32.8 0-45.3l-160-160c-12.5-12.5-32.8-12.5-45.3 0s-12.5 32.8 0 45.3L402.7 224 32 224c-17.7 0-32 14.3-32 32s14.3 32 32 32l370.7 0-105.4 105.4c-12.5 12.5-12.5 32.8 0 45.3s32.8 12.5 45.3 0l160-160z"></path></svg></div></a><a href="/travel-malang-surabaya/" class="group flex flex-col items-center rounded-2xl border p-5 text-center transition hover:-translate-y-0.5 hover:border-brand-400 hover:shadow-soft sm:items-start sm:text-left border-brand-300 bg-brand-50/35"><div class="mb-3 flex w-full items-center justify-center gap-2 sm:justify-between"><div class="flex h-11 w-11 items-center justify-center rounded-xl bg-brand-50 text-lg text-brand-800 ring-1 ring-brand-200"><svg class="svg-inline--fa fa-city" data-prefix="fas" data-icon="city" role="img" viewBox="0 0 576 512" aria-hidden="true"><path class="" fill="currentColor" d="M320 0c-35.3 0-64 28.7-64 64l0 32-48 0 0-72c0-13.3-10.7-24-24-24s-24 10.7-24 24l0 72-64 0 0-72C96 10.7 85.3 0 72 0S48 10.7 48 24l0 74c-27.6 7.1-48 32.2-48 62L0 448c0 35.3 28.7 64 64 64l448 0c35.3 0 64-28.7 64-64l0-192c0-35.3-28.7-64-64-64l-64 0 0-128c0-35.3-28.7-64-64-64L320 0zm64 112l0 32c0 8.8-7.2 16-16 16l-32 0c-8.8 0-16-7.2-16-16l0-32c0-8.8 7.2-16 16-16l32 0c8.8 0 16 7.2 16 16zm-16 80c8.8 0 16 7.2 16 16l0 32c0 8.8-7.2 16-16 16l-32 0c-8.8 0-16-7.2-16-16l0-32c0-8.8 7.2-16 16-16l32 0zm16 112l0 32c0 8.8-7.2 16-16 16l-32 0c-8.8 0-16-7.2-16-16l0-32c0-8.8 7.2-16 16-16l32 0c8.8 0 16 7.2 16 16zm112-16c8.8 0 16 7.2 16 16l0 32c0 8.8-7.2 16-16 16l-32 0c-8.8 0-16-7.2-16-16l0-32c0-8.8 7.2-16 16-16l32 0zM256 304l0 32c0 8.8-7.2 16-16 16l-32 0c-8.8 0-16-7.2-16-16l0-32c0-8.8 7.2-16 16-16l32 0c8.8 0 16 7.2 16 16zM240 192c8.8 0 16 7.2 16 16l0 32c0 8.8-7.2 16-16 16l-32 0c-8.8 0-16-7.2-16-16l0-32c0-8.8 7.2-16 16-16l32 0zM128 304l0 32c0 8.8-7.2 16-16 16l-32 0c-8.8 0-16-7.2-16-16l0-32c0-8.8 7.2-16 16-16l32 0c8.8 0 16 7.2 16 16zM112 192c8.8 0 16 7.2 16 16l0 32c0 8.8-7.2 16-16 16l-32 0c-8.8 0-16-7.2-16-16l0-32c0-8.8 7.2-16 16-16l32 0z"></path></svg></div><span class="rounded-xl px-2.5 py-1 text-[11px] font-extrabold bg-brand-500 text-ink-900">Prioritas #1</span></div><h3 class="text-base font-black text-slate-950 group-hover:text-brand-800 sm:text-lg">Travel Malang Surabaya</h3><p class="mt-1.5 flex-1 text-sm leading-6 text-slate-600">Antar jemput alamat harian via tol untuk kerja, keluarga, stasiun, dan bisnis mulai Rp150.000.</p><div class="mt-4 inline-flex items-center gap-1.5 text-sm font-extrabold text-brand-800"><span>Lihat rute Surabaya</span><svg class="svg-inline--fa fa-arrow-right text-xs transition group-hover:translate-x-0.5" data-prefix="fas" data-icon="arrow-right" role="img" viewBox="0 0 512 512" aria-hidden="true"><path class="" fill="currentColor" d="M502.6 278.6c12.5-12.5 12.5-32.8 0-45.3l-160-160c-12.5-12.5-32.8-12.5-45.3 0s-12.5 32.8 0 45.3L402.7 224 32 224c-17.7 0-32 14.3-32 32s14.3 32 32 32l370.7 0-105.4 105.4c-12.5 12.5-12.5 32.8 0 45.3s32.8 12.5 45.3 0l160-160z"></path></svg></div></a><a href="/sewa-mobil-malang/" class="group flex flex-col items-center rounded-2xl border p-5 text-center transition hover:-translate-y-0.5 hover:border-brand-400 hover:shadow-soft sm:items-start sm:text-left border-slate-200 bg-white"><div class="mb-3 flex w-full items-center justify-center gap-2 sm:justify-between"><div class="flex h-11 w-11 items-center justify-center rounded-xl bg-brand-50 text-lg text-brand-800 ring-1 ring-brand-200"><svg class="svg-inline--fa fa-car-side" data-prefix="fas" data-icon="car-side" role="img" viewBox="0 0 640 512" aria-hidden="true"><path class="" fill="currentColor" d="M147 106.7l-29.8 85.3 122.9 0 0-96-77.9 0c-6.8 0-12.9 4.3-15.1 10.7zM48.6 193.9L86.5 85.6C97.8 53.5 128.1 32 162.1 32L360 32c25.2 0 48.9 11.9 64 32l96.2 128.3C587.1 196.5 640 252.1 640 320l0 16c0 35.3-28.7 64-64 64l-16.4 0c-4 44.9-41.7 80-87.6 80s-83.6-35.1-87.6-80l-144.7 0c-4 44.9-41.7 80-87.6 80s-83.6-35.1-87.6-80l-.4 0c-35.3 0-64-28.7-64-64l0-80c0-30.1 20.7-55.3 48.6-62.1zM440 192l-67.2-89.6c-3-4-7.8-6.4-12.8-6.4l-72 0 0 96 152 0zM152 432a40 40 0 1 0 0-80 40 40 0 1 0 0 80zm360-40a40 40 0 1 0 -80 0 40 40 0 1 0 80 0z"></path></svg></div><span class="rounded-xl px-2.5 py-1 text-[11px] font-extrabold bg-slate-100 text-slate-700">Rental Mobil</span></div><h3 class="text-base font-black text-slate-950 group-hover:text-brand-800 sm:text-lg">Sewa Mobil Malang</h3><p class="mt-1.5 flex-1 text-sm leading-6 text-slate-600">Brio &amp; Ayla mulai 300 ribuan (lepas kunci) hingga Avanza, Innova &amp; Alphard dengan driver.</p><div class="mt-4 inline-flex items-center gap-1.5 text-sm font-extrabold text-brand-800"><span>Pilih armada</span><svg class="svg-inline--fa fa-arrow-right text-xs transition group-hover:translate-x-0.5" data-prefix="fas" data-icon="arrow-right" role="img" viewBox="0 0 512 512" aria-hidden="true"><path class="" fill="currentColor" d="M502.6 278.6c12.5-12.5 12.5-32.8 0-45.3l-160-160c-12.5-12.5-32.8-12.5-45.3 0s-12.5 32.8 0 45.3L402.7 224 32 224c-17.7 0-32 14.3-32 32s14.3 32 32 32l370.7 0-105.4 105.4c-12.5 12.5-12.5 32.8 0 45.3s32.8 12.5 45.3 0l160-160z"></path></svg></div></a><a href="/sewa-hiace-malang/" class="group flex flex-col items-center rounded-2xl border p-5 text-center transition hover:-translate-y-0.5 hover:border-brand-400 hover:shadow-soft sm:items-start sm:text-left border-slate-200 bg-white"><div class="mb-3 flex w-full items-center justify-center gap-2 sm:justify-between"><div class="flex h-11 w-11 items-center justify-center rounded-xl bg-brand-50 text-lg text-brand-800 ring-1 ring-brand-200"><svg class="svg-inline--fa fa-van-shuttle" data-prefix="fas" data-icon="van-shuttle" role="img" viewBox="0 0 576 512" aria-hidden="true"><path class="" fill="currentColor" d="M64 64C28.7 64 0 92.7 0 128L0 336c0 35.3 28.7 64 64 64l.4 0c4 44.9 41.7 80 87.6 80s83.6-35.1 87.6-80l104.7 0c4 44.9 41.7 80 87.6 80 46.1 0 83.9-35.4 87.7-80.5 31.7-3.8 56.3-30.8 56.3-63.5l0-101.3c0-13.8-4.5-27.3-12.8-38.4l-80-106.7C471.1 73.5 452.1 64 432 64L64 64zM504 224l-120 0 0-96 48 0 72 96zM64 224l0-96 96 0 0 96-96 0zm160 0l0-96 96 0 0 96-96 0zM392 392a40 40 0 1 1 80 0 40 40 0 1 1 -80 0zM152 352a40 40 0 1 1 0 80 40 40 0 1 1 0-80z"></path></svg></div><span class="rounded-xl px-2.5 py-1 text-[11px] font-extrabold bg-slate-100 text-slate-700">Rombongan</span></div><h3 class="text-base font-black text-slate-950 group-hover:text-brand-800 sm:text-lg">Hiace &amp; Elf Rombongan</h3><p class="mt-1.5 flex-1 text-sm leading-6 text-slate-600">Solusi perjalanan 10–18 penumpang untuk keluarga besar, kantor, dan wisata luar kota.</p><div class="mt-4 inline-flex items-center gap-1.5 text-sm font-extrabold text-brand-800"><span>Lihat kapasitas</span><svg class="svg-inline--fa fa-arrow-right text-xs transition group-hover:translate-x-0.5" data-prefix="fas" data-icon="arrow-right" role="img" viewBox="0 0 512 512" aria-hidden="true"><path class="" fill="currentColor" d="M502.6 278.6c12.5-12.5 12.5-32.8 0-45.3l-160-160c-12.5-12.5-32.8-12.5-45.3 0s-12.5 32.8 0 45.3L402.7 224 32 224c-17.7 0-32 14.3-32 32s14.3 32 32 32l370.7 0-105.4 105.4c-12.5 12.5-12.5 32.8 0 45.3s32.8 12.5 45.3 0l160-160z"></path></svg></div></a></div></div></section><section id="wisata" class="border-y border-slate-100 bg-white py-10 lg:py-16"><div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8"><div class="flex flex-col gap-3 md:flex-row md:items-end md:justify-between"><div><p class="text-xs font-extrabold uppercase tracking-[0.16em] text-brand-700">Paket Wisata Unggulan</p><h2 class="mt-1.5 text-xl font-black tracking-tight text-slate-950 sm:text-3xl lg:text-4xl">Bromo, Tumpak Sewu, Kawah Ijen &amp; Keliling Jawa</h2></div><div class="flex flex-col gap-2 sm:flex-row sm:items-center"><a href="/paket-wisata/" class="inline-flex min-h-[44px] w-full items-center justify-center gap-2 rounded-xl bg-brand-500 px-4 py-2.5 text-center text-sm font-extrabold text-ink-900 transition hover:bg-ink-900 hover:text-white sm:w-auto">Filter Semua Wisata</a><a href="/paket-wisata-bromo/" class="inline-flex min-h-[44px] w-full items-center justify-center gap-2 rounded-xl border border-slate-300 bg-white px-4 py-2.5 text-center text-sm font-extrabold text-slate-900 transition hover:border-ink-900 hover:bg-ink-900 hover:text-white sm:w-auto">Paket Bromo</a></div></div><div class="mt-6 overflow-hidden rounded-2xl border border-slate-200 bg-ink-900 text-white shadow-soft"><div class="grid lg:grid-cols-[1fr_1.15fr]"><div class="relative h-48 overflow-hidden bg-slate-800 sm:h-64 lg:h-auto lg:min-h-[300px]"><img src="/bromo.webp" alt="Private Overland Tour Jawa Bali Lombok - Gunz Travel" width="720" height="480" loading="lazy" decoding="async" class="h-full w-full object-cover"><div class="absolute inset-0 bg-gradient-to-t from-ink-900/75 via-transparent to-transparent lg:bg-gradient-to-r lg:from-transparent lg:to-ink-900/40"></div><span class="absolute left-3.5 top-3.5 inline-flex items-center gap-1.5 rounded-xl bg-brand-500 px-3 py-1 text-xs font-extrabold text-ink-900"><svg class="svg-inline--fa fa-globe" data-prefix="fas" data-icon="globe" role="img" viewBox="0 0 512 512" aria-hidden="true"><path class="" fill="currentColor" d="M351.9 280l-190.9 0c2.9 64.5 17.2 123.9 37.5 167.4 11.4 24.5 23.7 41.8 35.1 52.4 11.2 10.5 18.9 12.2 22.9 12.2s11.7-1.7 22.9-12.2c11.4-10.6 23.7-28 35.1-52.4 20.3-43.5 34.6-102.9 37.5-167.4zM160.9 232l190.9 0C349 167.5 334.7 108.1 314.4 64.6 303 40.2 290.7 22.8 279.3 12.2 268.1 1.7 260.4 0 256.4 0s-11.7 1.7-22.9 12.2c-11.4 10.6-23.7 28-35.1 52.4-20.3 43.5-34.6 102.9-37.5 167.4zm-48 0C116.4 146.4 138.5 66.9 170.8 14.7 78.7 47.3 10.9 131.2 1.5 232l111.4 0zM1.5 280c9.4 100.8 77.2 184.7 169.3 217.3-32.3-52.2-54.4-131.7-57.9-217.3L1.5 280zm398.4 0c-3.5 85.6-25.6 165.1-57.9 217.3 92.1-32.7 159.9-116.5 169.3-217.3l-111.4 0zm111.4-48C501.9 131.2 434.1 47.3 342 14.7 374.3 66.9 396.4 146.4 399.9 232l111.4 0z"></path></svg> Best Seller · Wisatawan Asing &amp; VIP</span></div><div class="flex flex-col justify-center p-5 sm:p-8 lg:p-10"><p class="text-xs font-extrabold uppercase tracking-[0.16em] text-brand-400">Private Custom Trip · Bahasa Inggris</p><h3 class="mt-1.5 text-xl font-black tracking-tight sm:text-3xl">Java Private Tour: Bromo, Ijen, Bali hingga Jakarta</h3><p class="mt-2.5 text-sm leading-6 text-slate-300">Private tour dengan driver berpengalaman melayani tamu internasional. Rute fleksibel mulai Surabaya atau Malang menuju Bromo, Tumpak Sewu, Kawah Ijen, Bali, hingga Yogyakarta &amp; Jakarta.</p><div class="mt-5 flex flex-col gap-2.5 sm:flex-row sm:flex-wrap sm:items-center"><a href="/paket-wisata-bromo-tumpak-sewu-ijen/" class="inline-flex min-h-[44px] w-full items-center justify-center gap-2 rounded-xl bg-brand-500 px-5 py-2.5 text-center text-sm font-extrabold text-ink-900 transition hover:bg-white sm:w-auto">Lihat Detail &amp; Rute <svg class="svg-inline--fa fa-arrow-right text-xs" data-prefix="fas" data-icon="arrow-right" role="img" viewBox="0 0 512 512" aria-hidden="true"><path class="" fill="currentColor" d="M502.6 278.6c12.5-12.5 12.5-32.8 0-45.3l-160-160c-12.5-12.5-32.8-12.5-45.3 0s-12.5 32.8 0 45.3L402.7 224 32 224c-17.7 0-32 14.3-32 32s14.3 32 32 32l370.7 0-105.4 105.4c-12.5 12.5-12.5 32.8 0 45.3s32.8 12.5 45.3 0l160-160z"></path></svg></a><a href="https://wa.me/6281805093192?text=Hello%20Gunz%20Travel%2C%20I%20would%20like%20to%20inquire%20about%20a%20Private%20East%20Java%20Overland%20Tour." target="_blank" rel="noopener" class="inline-flex min-h-[44px] w-full items-center justify-center rounded-xl border border-white/25 px-5 py-2.5 text-center text-sm font-bold text-white transition hover:bg-white hover:text-ink-900 sm:w-auto">Konsultasi Custom Trip</a></div></div></div></div><div class="mt-6 grid gap-4 md:grid-cols-3 md:gap-5"><a href="/paket-wisata-bromo/" class="group flex flex-col overflow-hidden rounded-2xl border border-slate-200 bg-white transition hover:-translate-y-0.5 hover:border-brand-300 hover:shadow-soft"><div class="relative h-40 w-full overflow-hidden bg-slate-100 sm:h-44"><img src="/bromo.webp" alt="Paket Wisata Bromo - Gunz Travel" width="480" height="270" loading="lazy" decoding="async" class="h-full w-full object-cover transition duration-500 group-hover:scale-105"><div class="absolute inset-0 bg-gradient-to-t from-ink-900/45 via-transparent to-transparent"></div><span class="absolute left-3.5 top-3.5 rounded-xl bg-brand-100 px-2.5 py-1 text-xs font-extrabold text-brand-800 shadow-sm">Favorit Bule &amp; Lokal</span></div><div class="flex flex-1 flex-col p-4 sm:p-6"><!----><h3 class="text-lg font-black text-slate-950 group-hover:text-brand-800 sm:text-xl">Paket Wisata Bromo</h3><p class="mt-2 flex-1 text-sm leading-6 text-slate-600 line-clamp-2 sm:line-clamp-none">Open trip &amp; private jeep Bromo dari Malang atau Surabaya. Penanjakan, Kawah, Pasir Berbisik &amp; Savana.</p><div class="mt-4 flex items-center justify-between border-t border-slate-100 pt-3"><span class="text-xs font-extrabold text-slate-700">Mulai Rp250.000/org</span><span class="inline-flex items-center gap-1.5 text-sm font-extrabold text-brand-800">Detail <svg class="svg-inline--fa fa-arrow-right text-xs transition group-hover:translate-x-0.5" data-prefix="fas" data-icon="arrow-right" role="img" viewBox="0 0 512 512" aria-hidden="true"><path class="" fill="currentColor" d="M502.6 278.6c12.5-12.5 12.5-32.8 0-45.3l-160-160c-12.5-12.5-32.8-12.5-45.3 0s-12.5 32.8 0 45.3L402.7 224 32 224c-17.7 0-32 14.3-32 32s14.3 32 32 32l370.7 0-105.4 105.4c-12.5 12.5-12.5 32.8 0 45.3s32.8 12.5 45.3 0l160-160z"></path></svg></span></div></div></a><a href="/paket-wisata-b29-lumajang/" class="group flex flex-col overflow-hidden rounded-2xl border border-slate-200 bg-white transition hover:-translate-y-0.5 hover:border-brand-300 hover:shadow-soft"><!----><div class="flex flex-1 flex-col p-4 sm:p-6"><div class="mb-3 flex items-center justify-between gap-3"><div class="flex h-10 w-10 items-center justify-center rounded-xl bg-brand-50 text-brand-700"><svg class="svg-inline--fa fa-cloud-sun" data-prefix="fas" data-icon="cloud-sun" role="img" viewBox="0 0 640 512" aria-hidden="true"><path class="" fill="currentColor" d="M208.3 192c43.1 0 80.5 24.4 99.2 60.1 14.7-17.2 36.4-28.1 60.8-28.1 44.2 0 80 35.8 80 80 0 5.5-.6 10.9-1.6 16 .5 0 1.1 0 1.6 0 53 0 96 43 96 96s-43 96-96 96l-320 0c-53 0-96-43-96-96 0-42.5 27.7-78.5 66-91.2-1.3-6.8-2-13.7-2-20.8 0-61.9 50.1-112 112-112zm192-223.8c5.3 0 10.3 2.7 13.3 7.1l47.3 70.4 83.3-16.3c5.2-1 10.6 .7 14.3 4.4 3.8 3.8 5.4 9.2 4.4 14.4l-16.3 83.3 70.4 47.3c4.4 3 7.1 8 7.1 13.3 0 5.3-2.6 10.3-7 13.2l-70.4 47.3 14.5 74.2c-17.2-21.7-40.4-38.4-67.2-47.3-2.5-12.7-6.9-24.6-12.8-35.7 9.6-14.9 15.2-32.7 15.2-51.7 0-53-43-96-96-96-47.9 0-87.6 35.1-94.8 80.9-20.9-16-45.9-27-73.1-31.1l21.5-14.5-16.3-83.2-.3-2c-.3-4.6 1.3-9.1 4.6-12.4 3.8-3.8 9.2-5.4 14.4-4.4l83.3 16.3 47.3-70.4 1.2-1.6c3-3.5 7.4-5.5 12.1-5.5zm0 175.8c26.5 0 48 21.5 48 48 0 3.8-.5 7.6-1.4 11.1-21.7-16.9-48.9-27.1-78.6-27.1-4.6 0-9.1 .2-13.5 .7 6.4-19 24.3-32.7 45.5-32.7z"></path></svg></div><span class="rounded-xl bg-brand-100 px-2.5 py-1 text-xs font-extrabold text-brand-800">Sunrise View</span></div><h3 class="text-lg font-black text-slate-950 group-hover:text-brand-800 sm:text-xl">Paket Wisata B29 Lumajang</h3><p class="mt-2 flex-1 text-sm leading-6 text-slate-600 line-clamp-2 sm:line-clamp-none">Nikmati Puncak B29 Negeri di Atas Awan 2.900 mdpl dengan akses nyaman via Tumpang - Malang.</p><div class="mt-4 flex items-center justify-between border-t border-slate-100 pt-3"><span class="text-xs font-extrabold text-slate-700">Mulai Rp1.500.000/grup</span><span class="inline-flex items-center gap-1.5 text-sm font-extrabold text-brand-800">Detail <svg class="svg-inline--fa fa-arrow-right text-xs transition group-hover:translate-x-0.5" data-prefix="fas" data-icon="arrow-right" role="img" viewBox="0 0 512 512" aria-hidden="true"><path class="" fill="currentColor" d="M502.6 278.6c12.5-12.5 12.5-32.8 0-45.3l-160-160c-12.5-12.5-32.8-12.5-45.3 0s-12.5 32.8 0 45.3L402.7 224 32 224c-17.7 0-32 14.3-32 32s14.3 32 32 32l370.7 0-105.4 105.4c-12.5 12.5-12.5 32.8 0 45.3s32.8 12.5 45.3 0l160-160z"></path></svg></span></div></div></a><a href="/paket-wisata-tumpak-sewu/" class="group flex flex-col overflow-hidden rounded-2xl border border-slate-200 bg-white transition hover:-translate-y-0.5 hover:border-brand-300 hover:shadow-soft"><!----><div class="flex flex-1 flex-col p-4 sm:p-6"><div class="mb-3 flex items-center justify-between gap-3"><div class="flex h-10 w-10 items-center justify-center rounded-xl bg-brand-50 text-brand-700"><svg class="svg-inline--fa fa-water" data-prefix="fas" data-icon="water" role="img" viewBox="0 0 512 512" aria-hidden="true"><path class="" fill="currentColor" d="M410.6 124.1c20.7 15.6 46 30.7 74.2 34.5 13.1 1.8 25.2-7.5 27-20.6s-7.5-25.2-20.6-27c-15.9-2.1-33.2-11.3-51.7-25.2-38.4-29-90.5-29-129 0-24 18.1-40.7 26.3-54.5 26.3s-30.5-8.2-54.5-26.3c-38.4-29-90.5-29-129 0-18.5 13.9-35.8 23.1-51.7 25.2-13.1 1.8-22.4 13.8-20.6 27s13.8 22.4 27 20.6c28.2-3.8 53.6-18.9 74.2-34.5 21.3-16.1 49.9-16.1 71.2 0 24.2 18.3 52.3 35.9 83.4 35.9s59.1-17.7 83.4-35.9c21.3-16.1 49.9-16.1 71.2 0zm0 144c20.7 15.6 46 30.7 74.2 34.5 13.1 1.8 25.2-7.5 27-20.6s-7.5-25.2-20.6-27c-15.9-2.1-33.2-11.3-51.7-25.2-38.4-29-90.5-29-129 0-24 18.1-40.7 26.3-54.5 26.3s-30.5-8.2-54.5-26.3c-38.4-29-90.5-29-129 0-18.5 13.9-35.8 23.1-51.7 25.2-13.1 1.7-22.4 13.8-20.6 27s13.8 22.4 27 20.6c28.2-3.8 53.6-18.9 74.2-34.5 21.3-16.1 49.9-16.1 71.2 0 24.2 18.3 52.3 35.9 83.4 35.9s59.1-17.7 83.4-35.9c21.3-16.1 49.9-16.1 71.2 0zm-71.2 144c21.3-16.1 49.9-16.1 71.2 0 20.7 15.6 46 30.7 74.2 34.5 13.1 1.8 25.2-7.5 27-20.6s-7.5-25.2-20.6-27c-15.9-2.1-33.2-11.3-51.7-25.2-38.4-29-90.5-29-129 0-24 18.1-40.7 26.3-54.5 26.3s-30.5-8.2-54.5-26.3c-38.4-29-90.5-29-129 0-18.5 13.9-35.8 23.1-51.7 25.2-13.1 1.8-22.4 13.8-20.6 27s13.8 22.4 27 20.6c28.2-3.8 53.6-18.9 74.2-34.5 21.3-16.1 49.9-16.1 71.2 0 24.2 18.3 52.3 35.9 83.4 35.9s59.1-17.7 83.4-35.9z"></path></svg></div><span class="rounded-xl bg-brand-100 px-2.5 py-1 text-xs font-extrabold text-brand-800">Air Terjun Ikonik</span></div><h3 class="text-lg font-black text-slate-950 group-hover:text-brand-800 sm:text-xl">Paket Wisata Tumpak Sewu</h3><p class="mt-2 flex-1 text-sm leading-6 text-slate-600 line-clamp-2 sm:line-clamp-none">Panorama Viewpoint, trekking dasar lembah air terjun, Telaga Biru, dan Goa Tetes dalam satu hari.</p><div class="mt-4 flex items-center justify-between border-t border-slate-100 pt-3"><span class="text-xs font-extrabold text-slate-700">Mulai Rp850.000/grup</span><span class="inline-flex items-center gap-1.5 text-sm font-extrabold text-brand-800">Detail <svg class="svg-inline--fa fa-arrow-right text-xs transition group-hover:translate-x-0.5" data-prefix="fas" data-icon="arrow-right" role="img" viewBox="0 0 512 512" aria-hidden="true"><path class="" fill="currentColor" d="M502.6 278.6c12.5-12.5 12.5-32.8 0-45.3l-160-160c-12.5-12.5-32.8-12.5-45.3 0s-12.5 32.8 0 45.3L402.7 224 32 224c-17.7 0-32 14.3-32 32s14.3 32 32 32l370.7 0-105.4 105.4c-12.5 12.5-12.5 32.8 0 45.3s32.8 12.5 45.3 0l160-160z"></path></svg></span></div></div></a></div><div class="mt-6 rounded-2xl border border-slate-200 bg-slate-50/70 p-4 sm:p-6"><div class="flex flex-col gap-1 sm:flex-row sm:items-center sm:justify-between"><p class="text-xs font-extrabold uppercase tracking-[0.14em] text-brand-700">Pilihan Destinasi Lainnya</p><p class="text-xs text-slate-600">Private trip fleksibel berangkat dari Malang, Batu &amp; Surabaya</p></div><div class="mt-3.5 grid gap-2.5 sm:grid-cols-2 lg:grid-cols-3"><a href="/paket-fun-trail-savana-bromo/" class="group flex items-center justify-between gap-3 rounded-xl border border-slate-200 bg-white px-3.5 py-3 transition hover:border-brand-300 hover:shadow-sm"><div class="flex min-w-0 items-center gap-3"><div class="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-brand-50 text-brand-700"><svg class="svg-inline--fa fa-motorcycle" data-prefix="fas" data-icon="motorcycle" role="img" viewBox="0 0 640 512" aria-hidden="true"><path class="" fill="currentColor" d="M280 16c-13.3 0-24 10.7-24 24s10.7 24 24 24l56.6 0 22.5 48.7-95.1 71.3c-33.4-25.1-75-40-120-40l-56 0c-13.3 0-24 10.7-24 24s10.7 24 24 24l56 0c78.5 0 143.2 59.6 151.2 136l-25.4 0c-11.2-59.2-63.3-104-125.8-104-70.7 0-128 57.3-128 128S73.3 480 144 480c62.5 0 114.5-44.8 125.8-104l50.2 0c13.3 0 24-10.7 24-24l0-22.5c0-45.1 25.7-85.4 65.5-107.7l12.1 26.1c-32.4 23.2-53.5 61.2-53.5 104.1 0 70.7 57.3 128 128 128s128-57.3 128-128-57.3-128-128-128c-10.7 0-21 1.3-30.9 3.8L433.8 160 488 160c13.3 0 24-10.7 24-24l0-48c0-13.3-10.7-24-24-24l-53.3 0c-6.9 0-13.7 2.2-19.2 6.4l-17.1 12.8-24.6-53.3C369.9 21.4 361.4 16 352 16l-72 0zM445.8 300.4l28.4 61.6c5.6 12 19.8 17.3 31.8 11.7s17.3-19.8 11.7-31.8l-28.5-61.6c2.2-.2 4.4-.3 6.7-.3 39.8 0 72 32.2 72 72s-32.2 72-72 72-72-32.2-72-72c0-20.2 8.3-38.5 21.8-51.6zM144 424c-39.8 0-72-32.2-72-72s32.2-72 72-72c31.3 0 58 20 67.9 48L144 328c-13.3 0-24 10.7-24 24s10.7 24 24 24l67.9 0c-9.9 28-36.6 48-67.9 48z"></path></svg></div><div class="min-w-0"><p class="truncate text-sm font-extrabold text-slate-950 group-hover:text-brand-800">Fun Trail Savana Bromo</p><p class="truncate text-xs text-slate-600">Motor trail CRF/KLX · Savana &amp; Jemplang</p></div></div><svg class="svg-inline--fa fa-arrow-right shrink-0 text-xs text-slate-500 transition group-hover:translate-x-0.5 group-hover:text-brand-800" data-prefix="fas" data-icon="arrow-right" role="img" viewBox="0 0 512 512" aria-hidden="true"><path class="" fill="currentColor" d="M502.6 278.6c12.5-12.5 12.5-32.8 0-45.3l-160-160c-12.5-12.5-32.8-12.5-45.3 0s-12.5 32.8 0 45.3L402.7 224 32 224c-17.7 0-32 14.3-32 32s14.3 32 32 32l370.7 0-105.4 105.4c-12.5 12.5-12.5 32.8 0 45.3s32.8 12.5 45.3 0l160-160z"></path></svg></a><a href="/paket-wisata-kawah-ijen/" class="group flex items-center justify-between gap-3 rounded-xl border border-slate-200 bg-white px-3.5 py-3 transition hover:border-brand-300 hover:shadow-sm"><div class="flex min-w-0 items-center gap-3"><div class="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-brand-50 text-brand-700"><svg class="svg-inline--fa fa-fire-flame-curved" data-prefix="fas" data-icon="fire-flame-curved" role="img" viewBox="0 0 384 512" aria-hidden="true"><path class="" fill="currentColor" d="M153.6 29.9l16-21.3C173.6 3.2 180 0 186.7 0 198.4 0 208 9.6 208 21.3l0 22.1c0 13.1 5.4 25.7 14.9 34.7L307.6 159C356.4 205.6 384 270.2 384 337.7 384 434 306 512 209.7 512L192 512C86 512 0 426 0 320l0-3.8c0-48.8 19.4-95.6 53.9-130.1l3.5-3.5c4.2-4.2 10-6.6 16-6.6 12.5 0 22.6 10.1 22.6 22.6L96 288c0 35.3 28.7 64 64 64s64-28.7 64-64l0-3.9c0-18-7.2-35.3-19.9-48l-38.6-38.6c-24-24-37.5-56.7-37.5-90.7 0-27.7 9-54.8 25.6-76.9z"></path></svg></div><div class="min-w-0"><p class="truncate text-sm font-extrabold text-slate-950 group-hover:text-brand-800">Paket Wisata Kawah Ijen</p><p class="truncate text-xs text-slate-600">Blue Fire Midnight · Berangkat Malang/SBY</p></div></div><svg class="svg-inline--fa fa-arrow-right shrink-0 text-xs text-slate-500 transition group-hover:translate-x-0.5 group-hover:text-brand-800" data-prefix="fas" data-icon="arrow-right" role="img" viewBox="0 0 512 512" aria-hidden="true"><path class="" fill="currentColor" d="M502.6 278.6c12.5-12.5 12.5-32.8 0-45.3l-160-160c-12.5-12.5-32.8-12.5-45.3 0s-12.5 32.8 0 45.3L402.7 224 32 224c-17.7 0-32 14.3-32 32s14.3 32 32 32l370.7 0-105.4 105.4c-12.5 12.5-12.5 32.8 0 45.3s32.8 12.5 45.3 0l160-160z"></path></svg></a><a href="/paket-wisata-bromo-tumpak-sewu-ijen/" class="group flex items-center justify-between gap-3 rounded-xl border border-slate-200 bg-white px-3.5 py-3 transition hover:border-brand-300 hover:shadow-sm"><div class="flex min-w-0 items-center gap-3"><div class="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-brand-50 text-brand-700"><svg class="svg-inline--fa fa-compass" data-prefix="fas" data-icon="compass" role="img" viewBox="0 0 512 512" aria-hidden="true"><path class="" fill="currentColor" d="M256 512a256 256 0 1 0 0-512 256 256 0 1 0 0 512zm50.7-186.9L162.4 380.6c-19.4 7.5-38.5-11.6-31-31l55.5-144.3c3.3-8.5 9.9-15.1 18.4-18.4l144.3-55.5c19.4-7.5 38.5 11.6 31 31L325.1 306.7c-3.2 8.5-9.9 15.1-18.4 18.4zM288 256a32 32 0 1 0 -64 0 32 32 0 1 0 64 0z"></path></svg></div><div class="min-w-0"><p class="truncate text-sm font-extrabold text-slate-950 group-hover:text-brand-800">Tour Bromo - Tumpak Sewu - Ijen</p><p class="truncate text-xs text-slate-600">Paket 3H2M lengkap untuk lokal &amp; mancanegara</p></div></div><svg class="svg-inline--fa fa-arrow-right shrink-0 text-xs text-slate-500 transition group-hover:translate-x-0.5 group-hover:text-brand-800" data-prefix="fas" data-icon="arrow-right" role="img" viewBox="0 0 512 512" aria-hidden="true"><path class="" fill="currentColor" d="M502.6 278.6c12.5-12.5 12.5-32.8 0-45.3l-160-160c-12.5-12.5-32.8-12.5-45.3 0s-12.5 32.8 0 45.3L402.7 224 32 224c-17.7 0-32 14.3-32 32s14.3 32 32 32l370.7 0-105.4 105.4c-12.5 12.5-12.5 32.8 0 45.3s32.8 12.5 45.3 0l160-160z"></path></svg></a><a href="/paket-wisata-pantai-selatan-malang/" class="group flex items-center justify-between gap-3 rounded-xl border border-slate-200 bg-white px-3.5 py-3 transition hover:border-brand-300 hover:shadow-sm"><div class="flex min-w-0 items-center gap-3"><div class="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-brand-50 text-brand-700"><svg class="svg-inline--fa fa-umbrella-beach" data-prefix="fas" data-icon="umbrella-beach" role="img" viewBox="0 0 512 512" aria-hidden="true"><path class="" fill="currentColor" d="M497.5 341.1c-5.9 16.7-25.3 23-41.1 15.1l-178.2-89.1-1.6 3.2-88.8 177.7 292.2 0c17.7 0 32 14.3 32 32s-14.3 32-32 32L32 512c-17.7 0-32-14.3-32-32s14.3-32 32-32l84.2 0 103.2-206.3 1.6-3.2-165.4-82.7c-15.8-7.9-22.4-27.3-12.5-42 45.9-68.6 124.1-113.8 212.9-113.8 141.4 0 256 114.6 256 256 0 29.8-5.1 58.5-14.5 85.1z"></path></svg></div><div class="min-w-0"><p class="truncate text-sm font-extrabold text-slate-950 group-hover:text-brand-800">Wisata Pantai Selatan Malang</p><p class="truncate text-xs text-slate-600">Balekambang, Teluk Asmara &amp; Goa Cina</p></div></div><svg class="svg-inline--fa fa-arrow-right shrink-0 text-xs text-slate-500 transition group-hover:translate-x-0.5 group-hover:text-brand-800" data-prefix="fas" data-icon="arrow-right" role="img" viewBox="0 0 512 512" aria-hidden="true"><path class="" fill="currentColor" d="M502.6 278.6c12.5-12.5 12.5-32.8 0-45.3l-160-160c-12.5-12.5-32.8-12.5-45.3 0s-12.5 32.8 0 45.3L402.7 224 32 224c-17.7 0-32 14.3-32 32s14.3 32 32 32l370.7 0-105.4 105.4c-12.5 12.5-12.5 32.8 0 45.3s32.8 12.5 45.3 0l160-160z"></path></svg></a><a href="/paket-wisata-ranu-regulo/" class="group flex items-center justify-between gap-3 rounded-xl border border-slate-200 bg-white px-3.5 py-3 transition hover:border-brand-300 hover:shadow-sm"><div class="flex min-w-0 items-center gap-3"><div class="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-brand-50 text-brand-700"><svg class="svg-inline--fa fa-tree" data-prefix="fas" data-icon="tree" role="img" viewBox="0 0 448 512" aria-hidden="true"><path class="" fill="currentColor" d="M224-32c7 0 13.7 3.1 18.3 8.5l136 160c6.1 7.1 7.4 17.1 3.5 25.6S369.4 176 360 176l-24.9 0 75.2 88.5c6.1 7.1 7.4 17.1 3.5 25.6S401.4 304 392 304l-38.5 0 88.8 104.5c6.1 7.1 7.4 17.1 3.5 25.6S433.4 448 424 448l-168 0 0 64c0 17.7-14.3 32-32 32s-32-14.3-32-32l0-64-168 0c-9.4 0-17.9-5.4-21.8-13.9s-2.6-18.5 3.5-25.6L94.5 304 56 304c-9.4 0-17.9-5.4-21.8-13.9s-2.6-18.5 3.5-25.6L112.9 176 88 176c-9.4 0-17.9-5.4-21.8-13.9s-2.6-18.5 3.5-25.6l136-160C210.3-28.9 217-32 224-32z"></path></svg></div><div class="min-w-0"><p class="truncate text-sm font-extrabold text-slate-950 group-hover:text-brand-800">Paket Wisata Ranu Regulo</p><p class="truncate text-xs text-slate-600">Kabut pagi &amp; danau asri kaki Gunung Semeru</p></div></div><svg class="svg-inline--fa fa-arrow-right shrink-0 text-xs text-slate-500 transition group-hover:translate-x-0.5 group-hover:text-brand-800" data-prefix="fas" data-icon="arrow-right" role="img" viewBox="0 0 512 512" aria-hidden="true"><path class="" fill="currentColor" d="M502.6 278.6c12.5-12.5 12.5-32.8 0-45.3l-160-160c-12.5-12.5-32.8-12.5-45.3 0s-12.5 32.8 0 45.3L402.7 224 32 224c-17.7 0-32 14.3-32 32s14.3 32 32 32l370.7 0-105.4 105.4c-12.5 12.5-12.5 32.8 0 45.3s32.8 12.5 45.3 0l160-160z"></path></svg></a><a href="/city-tour-malang-batu/" class="group flex items-center justify-between gap-3 rounded-xl border border-slate-200 bg-white px-3.5 py-3 transition hover:border-brand-300 hover:shadow-sm"><div class="flex min-w-0 items-center gap-3"><div class="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-brand-50 text-brand-700"><svg class="svg-inline--fa fa-city" data-prefix="fas" data-icon="city" role="img" viewBox="0 0 576 512" aria-hidden="true"><path class="" fill="currentColor" d="M320 0c-35.3 0-64 28.7-64 64l0 32-48 0 0-72c0-13.3-10.7-24-24-24s-24 10.7-24 24l0 72-64 0 0-72C96 10.7 85.3 0 72 0S48 10.7 48 24l0 74c-27.6 7.1-48 32.2-48 62L0 448c0 35.3 28.7 64 64 64l448 0c35.3 0 64-28.7 64-64l0-192c0-35.3-28.7-64-64-64l-64 0 0-128c0-35.3-28.7-64-64-64L320 0zm64 112l0 32c0 8.8-7.2 16-16 16l-32 0c-8.8 0-16-7.2-16-16l0-32c0-8.8 7.2-16 16-16l32 0c8.8 0 16 7.2 16 16zm-16 80c8.8 0 16 7.2 16 16l0 32c0 8.8-7.2 16-16 16l-32 0c-8.8 0-16-7.2-16-16l0-32c0-8.8 7.2-16 16-16l32 0zm16 112l0 32c0 8.8-7.2 16-16 16l-32 0c-8.8 0-16-7.2-16-16l0-32c0-8.8 7.2-16 16-16l32 0c8.8 0 16 7.2 16 16zm112-16c8.8 0 16 7.2 16 16l0 32c0 8.8-7.2 16-16 16l-32 0c-8.8 0-16-7.2-16-16l0-32c0-8.8 7.2-16 16-16l32 0zM256 304l0 32c0 8.8-7.2 16-16 16l-32 0c-8.8 0-16-7.2-16-16l0-32c0-8.8 7.2-16 16-16l32 0c8.8 0 16 7.2 16 16zM240 192c8.8 0 16 7.2 16 16l0 32c0 8.8-7.2 16-16 16l-32 0c-8.8 0-16-7.2-16-16l0-32c0-8.8 7.2-16 16-16l32 0zM128 304l0 32c0 8.8-7.2 16-16 16l-32 0c-8.8 0-16-7.2-16-16l0-32c0-8.8 7.2-16 16-16l32 0c8.8 0 16 7.2 16 16zM112 192c8.8 0 16 7.2 16 16l0 32c0 8.8-7.2 16-16 16l-32 0c-8.8 0-16-7.2-16-16l0-32c0-8.8 7.2-16 16-16l32 0z"></path></svg></div><div class="min-w-0"><p class="truncate text-sm font-extrabold text-slate-950 group-hover:text-brand-800">City Tour Malang Batu</p><p class="truncate text-xs text-slate-600">Jatim Park, Museum Angkut &amp; Coban Rondo</p></div></div><svg class="svg-inline--fa fa-arrow-right shrink-0 text-xs text-slate-500 transition group-hover:translate-x-0.5 group-hover:text-brand-800" data-prefix="fas" data-icon="arrow-right" role="img" viewBox="0 0 512 512" aria-hidden="true"><path class="" fill="currentColor" d="M502.6 278.6c12.5-12.5 12.5-32.8 0-45.3l-160-160c-12.5-12.5-32.8-12.5-45.3 0s-12.5 32.8 0 45.3L402.7 224 32 224c-17.7 0-32 14.3-32 32s14.3 32 32 32l370.7 0-105.4 105.4c-12.5 12.5-12.5 32.8 0 45.3s32.8 12.5 45.3 0l160-160z"></path></svg></a><a href="/wisata-religi-malang/" class="group flex items-center justify-between gap-3 rounded-xl border border-slate-200 bg-white px-3.5 py-3 transition hover:border-brand-300 hover:shadow-sm"><div class="flex min-w-0 items-center gap-3"><div class="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-brand-50 text-brand-700"><svg class="svg-inline--fa fa-mosque" data-prefix="fas" data-icon="mosque" role="img" viewBox="0 0 576 512" aria-hidden="true"><path class="" fill="currentColor" d="M174.8 224l226.4 0c43.5 0 78.8-35.3 78.8-78.8 0-25.5-12.3-49.4-33.1-64.2L297.3-25.4c-5.6-3.9-13-3.9-18.5 0L129.1 81C108.3 95.8 96 119.7 96 145.2 96 188.7 131.3 224 174.8 224zM512 512c35.3 0 64-28.7 64-64l0-224c0-17.7-14.3-32-32-32s-32 14.3-32 32l0 48-448 0 0-48c0-17.7-14.3-32-32-32S0 206.3 0 224L0 448c0 35.3 28.7 64 64 64l448 0zM240 384c0-26.5 21.5-48 48-48s48 21.5 48 48l0 80-96 0 0-80z"></path></svg></div><div class="min-w-0"><p class="truncate text-sm font-extrabold text-slate-950 group-hover:text-brand-800">Wisata Religi &amp; Ziarah Wali</p><p class="truncate text-xs text-slate-600">Rombongan Hiace &amp; Elf · Ziarah Jawa Timur</p></div></div><svg class="svg-inline--fa fa-arrow-right shrink-0 text-xs text-slate-500 transition group-hover:translate-x-0.5 group-hover:text-brand-800" data-prefix="fas" data-icon="arrow-right" role="img" viewBox="0 0 512 512" aria-hidden="true"><path class="" fill="currentColor" d="M502.6 278.6c12.5-12.5 12.5-32.8 0-45.3l-160-160c-12.5-12.5-32.8-12.5-45.3 0s-12.5 32.8 0 45.3L402.7 224 32 224c-17.7 0-32 14.3-32 32s14.3 32 32 32l370.7 0-105.4 105.4c-12.5 12.5-12.5 32.8 0 45.3s32.8 12.5 45.3 0l160-160z"></path></svg></a></div></div></div></section><section id="armada" class="py-10 lg:py-16"><div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8"><div class="flex flex-col gap-3 md:flex-row md:items-end md:justify-between"><div><p class="text-xs font-extrabold uppercase tracking-[0.16em] text-brand-700">Pilihan Armada</p><h2 class="mt-1.5 text-xl font-black tracking-tight text-slate-950 sm:text-3xl lg:text-4xl">Sewa Mobil Malang Lepas Kunci &amp; Dengan Driver</h2><p class="mt-1 text-xs text-slate-500 md:hidden">Geser ke samping untuk melihat armada lainnya →</p></div><a href="/sewa-mobil-malang/" class="inline-flex min-h-[44px] w-full items-center justify-center rounded-xl bg-ink-900 px-5 py-2.5 text-sm font-extrabold text-white transition hover:bg-brand-600 md:w-auto">Lihat Semua Armada</a></div><div class="-mx-4 mt-6 flex snap-x snap-mandatory gap-3.5 overflow-x-auto px-4 pb-2 md:mx-0 md:grid md:grid-cols-2 md:gap-5 md:overflow-visible md:px-0 md:pb-0 lg:grid-cols-3"><div class="group flex w-[82vw] max-w-[320px] shrink-0 snap-start flex-col overflow-hidden rounded-2xl border border-slate-200 bg-white transition hover:-translate-y-0.5 hover:border-brand-300 hover:shadow-soft md:w-auto md:max-w-none md:shrink"><div class="relative aspect-[16/9] w-full overflow-hidden bg-slate-100"><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/2/2c/2023_Honda_Brio_RS_%28Indonesia%29_front_view.jpg/1280px-2023_Honda_Brio_RS_%28Indonesia%29_front_view.jpg" alt="Sewa Honda Brio Malang Lepas Kunci Gunz Travel" width="480" height="270" loading="lazy" decoding="async" class="h-full w-full object-cover transition duration-500 group-hover:scale-105"><div class="absolute inset-0 bg-gradient-to-t from-ink-900/35 via-transparent to-transparent"></div><button type="button" aria-label="Foto sebelumnya" class="absolute left-2.5 top-1/2 flex h-9 w-9 -translate-y-1/2 items-center justify-center rounded-xl bg-ink-900/65 text-white backdrop-blur transition hover:bg-brand-500 hover:text-ink-900"><svg class="svg-inline--fa fa-chevron-left text-xs" data-prefix="fas" data-icon="chevron-left" role="img" viewBox="0 0 320 512" aria-hidden="true"><path class="" fill="currentColor" d="M9.4 233.4c-12.5 12.5-12.5 32.8 0 45.3l192 192c12.5 12.5 32.8 12.5 45.3 0s12.5-32.8 0-45.3L77.3 256 246.6 86.6c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0l-192 192z"></path></svg></button><button type="button" aria-label="Foto berikutnya" class="absolute right-2.5 top-1/2 flex h-9 w-9 -translate-y-1/2 items-center justify-center rounded-xl bg-ink-900/65 text-white backdrop-blur transition hover:bg-brand-500 hover:text-ink-900"><svg class="svg-inline--fa fa-chevron-right text-xs" data-prefix="fas" data-icon="chevron-right" role="img" viewBox="0 0 320 512" aria-hidden="true"><path class="" fill="currentColor" d="M311.1 233.4c12.5 12.5 12.5 32.8 0 45.3l-192 192c-12.5 12.5-32.8 12.5-45.3 0s-12.5-32.8 0-45.3L243.2 256 73.9 86.6c-12.5-12.5-12.5-32.8 0-45.3s32.8-12.5 45.3 0l192 192z"></path></svg></button><div class="absolute bottom-2.5 left-1/2 flex -translate-x-1/2 gap-1.5"><span class="h-1.5 rounded-full transition-all w-4 bg-white"></span><span class="h-1.5 rounded-full transition-all w-1.5 bg-white/55"></span></div><span class="absolute left-3 top-3 rounded-xl bg-white/95 px-2.5 py-1 text-xs font-extrabold text-slate-900 shadow-sm backdrop-blur">4 sampai 5 penumpang</span></div><div class="flex flex-1 flex-col p-4 sm:p-5"><h3 class="text-lg font-black text-slate-950 group-hover:text-brand-800">Brio / Ayla / City Car</h3><p class="mt-1.5 text-sm leading-6 text-slate-600 line-clamp-2 sm:line-clamp-none">Lincah dan hemat BBM untuk mobilitas dalam kota Malang dan Batu. Tersedia lepas kunci maupun dengan driver.</p><div class="mt-3 flex flex-wrap items-center gap-1.5"><span class="rounded-xl bg-slate-100 px-2.5 py-1 text-[11px] font-bold text-slate-700">Lepas kunci</span><span class="rounded-xl bg-slate-100 px-2.5 py-1 text-[11px] font-bold text-slate-700">Dengan driver</span><span class="rounded-xl bg-brand-100 px-2.5 py-1 text-[11px] font-extrabold text-brand-800">Mulai 300 ribuan (Call / WA)</span></div><div class="mt-auto pt-4"><a href="/sewa-brio-ayla-malang/" class="inline-flex min-h-[44px] w-full items-center justify-center rounded-xl bg-brand-50 px-4 py-2.5 text-sm font-extrabold text-brand-800 transition hover:bg-ink-900 hover:text-white">Detail &amp; Harga Brio / Ayla / City Car</a></div></div></div><div class="group flex w-[82vw] max-w-[320px] shrink-0 snap-start flex-col overflow-hidden rounded-2xl border border-slate-200 bg-white transition hover:-translate-y-0.5 hover:border-brand-300 hover:shadow-soft md:w-auto md:max-w-none md:shrink"><div class="relative aspect-[16/9] w-full overflow-hidden bg-slate-100"><img src="/avanza.webp" alt="Sewa Avanza Malang Gunz Travel" width="480" height="270" loading="lazy" decoding="async" class="h-full w-full object-cover transition duration-500 group-hover:scale-105"><div class="absolute inset-0 bg-gradient-to-t from-ink-900/35 via-transparent to-transparent"></div><button type="button" aria-label="Foto sebelumnya" class="absolute left-2.5 top-1/2 flex h-9 w-9 -translate-y-1/2 items-center justify-center rounded-xl bg-ink-900/65 text-white backdrop-blur transition hover:bg-brand-500 hover:text-ink-900"><svg class="svg-inline--fa fa-chevron-left text-xs" data-prefix="fas" data-icon="chevron-left" role="img" viewBox="0 0 320 512" aria-hidden="true"><path class="" fill="currentColor" d="M9.4 233.4c-12.5 12.5-12.5 32.8 0 45.3l192 192c12.5 12.5 32.8 12.5 45.3 0s12.5-32.8 0-45.3L77.3 256 246.6 86.6c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0l-192 192z"></path></svg></button><button type="button" aria-label="Foto berikutnya" class="absolute right-2.5 top-1/2 flex h-9 w-9 -translate-y-1/2 items-center justify-center rounded-xl bg-ink-900/65 text-white backdrop-blur transition hover:bg-brand-500 hover:text-ink-900"><svg class="svg-inline--fa fa-chevron-right text-xs" data-prefix="fas" data-icon="chevron-right" role="img" viewBox="0 0 320 512" aria-hidden="true"><path class="" fill="currentColor" d="M311.1 233.4c12.5 12.5 12.5 32.8 0 45.3l-192 192c-12.5 12.5-32.8 12.5-45.3 0s-12.5-32.8 0-45.3L243.2 256 73.9 86.6c-12.5-12.5-12.5-32.8 0-45.3s32.8-12.5 45.3 0l192 192z"></path></svg></button><div class="absolute bottom-2.5 left-1/2 flex -translate-x-1/2 gap-1.5"><span class="h-1.5 rounded-full transition-all w-4 bg-white"></span><span class="h-1.5 rounded-full transition-all w-1.5 bg-white/55"></span></div><span class="absolute left-3 top-3 rounded-xl bg-white/95 px-2.5 py-1 text-xs font-extrabold text-slate-900 shadow-sm backdrop-blur">4 sampai 6 penumpang</span></div><div class="flex flex-1 flex-col p-4 sm:p-5"><h3 class="text-lg font-black text-slate-950 group-hover:text-brand-800">Avanza / Mobilio</h3><p class="mt-1.5 text-sm leading-6 text-slate-600 line-clamp-2 sm:line-clamp-none">Pilihan hemat untuk keluarga kecil, shuttle, dan perjalanan dalam/luar kota. Bisa lepas kunci (S&amp;K) atau dengan driver.</p><div class="mt-3 flex flex-wrap items-center gap-1.5"><span class="rounded-xl bg-slate-100 px-2.5 py-1 text-[11px] font-bold text-slate-700">Lepas kunci</span><span class="rounded-xl bg-slate-100 px-2.5 py-1 text-[11px] font-bold text-slate-700">Dengan driver</span><span class="rounded-xl bg-brand-100 px-2.5 py-1 text-[11px] font-extrabold text-brand-800">Mulai 300 ribuan (Call / WA)</span></div><div class="mt-auto pt-4"><a href="/sewa-avanza-malang/" class="inline-flex min-h-[44px] w-full items-center justify-center rounded-xl bg-brand-50 px-4 py-2.5 text-sm font-extrabold text-brand-800 transition hover:bg-ink-900 hover:text-white">Detail &amp; Harga Avanza / Mobilio</a></div></div></div><div class="group flex w-[82vw] max-w-[320px] shrink-0 snap-start flex-col overflow-hidden rounded-2xl border border-slate-200 bg-white transition hover:-translate-y-0.5 hover:border-brand-300 hover:shadow-soft md:w-auto md:max-w-none md:shrink"><div class="relative aspect-[16/9] w-full overflow-hidden bg-slate-100"><img src="/innova.webp" alt="Sewa Innova Reborn Malang Gunz Travel" width="480" height="270" loading="lazy" decoding="async" class="h-full w-full object-cover transition duration-500 group-hover:scale-105"><div class="absolute inset-0 bg-gradient-to-t from-ink-900/35 via-transparent to-transparent"></div><!----><span class="absolute left-3 top-3 rounded-xl bg-white/95 px-2.5 py-1 text-xs font-extrabold text-slate-900 shadow-sm backdrop-blur">5 sampai 7 penumpang</span></div><div class="flex flex-1 flex-col p-4 sm:p-5"><h3 class="text-lg font-black text-slate-950 group-hover:text-brand-800">Innova Reborn</h3><p class="mt-1.5 text-sm leading-6 text-slate-600 line-clamp-2 sm:line-clamp-none">Nyaman untuk keluarga, tamu kantor, perjalanan luar kota, dan airport transfer. Bisa lepas kunci (S&amp;K) atau dengan driver.</p><div class="mt-3 flex flex-wrap items-center gap-1.5"><span class="rounded-xl bg-slate-100 px-2.5 py-1 text-[11px] font-bold text-slate-700">Lepas kunci</span><span class="rounded-xl bg-slate-100 px-2.5 py-1 text-[11px] font-bold text-slate-700">Dengan driver</span><span class="rounded-xl bg-brand-100 px-2.5 py-1 text-[11px] font-extrabold text-brand-800">Hubungi via Call / WA</span></div><div class="mt-auto pt-4"><a href="/sewa-innova-reborn-malang/" class="inline-flex min-h-[44px] w-full items-center justify-center rounded-xl bg-brand-50 px-4 py-2.5 text-sm font-extrabold text-brand-800 transition hover:bg-ink-900 hover:text-white">Detail &amp; Harga Innova Reborn</a></div></div></div><div class="group flex w-[82vw] max-w-[320px] shrink-0 snap-start flex-col overflow-hidden rounded-2xl border border-slate-200 bg-white transition hover:-translate-y-0.5 hover:border-brand-300 hover:shadow-soft md:w-auto md:max-w-none md:shrink"><div class="relative aspect-[16/9] w-full overflow-hidden bg-slate-100"><img src="/vellfire.webp" alt="Sewa Vellfire Malang Gunz Travel" width="480" height="270" loading="lazy" decoding="async" class="h-full w-full object-cover transition duration-500 group-hover:scale-105"><div class="absolute inset-0 bg-gradient-to-t from-ink-900/35 via-transparent to-transparent"></div><!----><span class="absolute left-3 top-3 rounded-xl bg-white/95 px-2.5 py-1 text-xs font-extrabold text-slate-900 shadow-sm backdrop-blur">4 sampai 6 penumpang</span></div><div class="flex flex-1 flex-col p-4 sm:p-5"><h3 class="text-lg font-black text-slate-950 group-hover:text-brand-800">Alphard / Vellfire</h3><p class="mt-1.5 text-sm leading-6 text-slate-600 line-clamp-2 sm:line-clamp-none">Unit premium untuk tamu VIP, wedding, bisnis, dan acara khusus. Tersedia dengan driver profesional.</p><div class="mt-3 flex flex-wrap items-center gap-1.5"><span class="rounded-xl bg-slate-100 px-2.5 py-1 text-[11px] font-bold text-slate-700">Dengan driver</span><span class="rounded-xl bg-brand-100 px-2.5 py-1 text-[11px] font-extrabold text-brand-800">Hubungi via Call / WA</span></div><div class="mt-auto pt-4"><a href="/sewa-alphard-vellfire-malang/" class="inline-flex min-h-[44px] w-full items-center justify-center rounded-xl bg-brand-50 px-4 py-2.5 text-sm font-extrabold text-brand-800 transition hover:bg-ink-900 hover:text-white">Detail &amp; Harga Alphard / Vellfire</a></div></div></div><div class="group flex w-[82vw] max-w-[320px] shrink-0 snap-start flex-col overflow-hidden rounded-2xl border border-slate-200 bg-white transition hover:-translate-y-0.5 hover:border-brand-300 hover:shadow-soft md:w-auto md:max-w-none md:shrink"><div class="relative aspect-[16/9] w-full overflow-hidden bg-slate-100"><img src="/pajero.webp" alt="Sewa Pajero Malang Gunz Travel" width="480" height="270" loading="lazy" decoding="async" class="h-full w-full object-cover transition duration-500 group-hover:scale-105"><div class="absolute inset-0 bg-gradient-to-t from-ink-900/35 via-transparent to-transparent"></div><button type="button" aria-label="Foto sebelumnya" class="absolute left-2.5 top-1/2 flex h-9 w-9 -translate-y-1/2 items-center justify-center rounded-xl bg-ink-900/65 text-white backdrop-blur transition hover:bg-brand-500 hover:text-ink-900"><svg class="svg-inline--fa fa-chevron-left text-xs" data-prefix="fas" data-icon="chevron-left" role="img" viewBox="0 0 320 512" aria-hidden="true"><path class="" fill="currentColor" d="M9.4 233.4c-12.5 12.5-12.5 32.8 0 45.3l192 192c12.5 12.5 32.8 12.5 45.3 0s12.5-32.8 0-45.3L77.3 256 246.6 86.6c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0l-192 192z"></path></svg></button><button type="button" aria-label="Foto berikutnya" class="absolute right-2.5 top-1/2 flex h-9 w-9 -translate-y-1/2 items-center justify-center rounded-xl bg-ink-900/65 text-white backdrop-blur transition hover:bg-brand-500 hover:text-ink-900"><svg class="svg-inline--fa fa-chevron-right text-xs" data-prefix="fas" data-icon="chevron-right" role="img" viewBox="0 0 320 512" aria-hidden="true"><path class="" fill="currentColor" d="M311.1 233.4c12.5 12.5 12.5 32.8 0 45.3l-192 192c-12.5 12.5-32.8 12.5-45.3 0s-12.5-32.8 0-45.3L243.2 256 73.9 86.6c-12.5-12.5-12.5-32.8 0-45.3s32.8-12.5 45.3 0l192 192z"></path></svg></button><div class="absolute bottom-2.5 left-1/2 flex -translate-x-1/2 gap-1.5"><span class="h-1.5 rounded-full transition-all w-4 bg-white"></span><span class="h-1.5 rounded-full transition-all w-1.5 bg-white/55"></span></div><span class="absolute left-3 top-3 rounded-xl bg-white/95 px-2.5 py-1 text-xs font-extrabold text-slate-900 shadow-sm backdrop-blur">5 sampai 7 penumpang</span></div><div class="flex flex-1 flex-col p-4 sm:p-5"><h3 class="text-lg font-black text-slate-950 group-hover:text-brand-800">Pajero / Fortuner VRZ</h3><p class="mt-1.5 text-sm leading-6 text-slate-600 line-clamp-2 sm:line-clamp-none">SUV untuk perjalanan jauh, medan wisata, dan kebutuhan eksekutif. Tersedia dengan driver.</p><div class="mt-3 flex flex-wrap items-center gap-1.5"><span class="rounded-xl bg-slate-100 px-2.5 py-1 text-[11px] font-bold text-slate-700">Dengan driver</span><span class="rounded-xl bg-brand-100 px-2.5 py-1 text-[11px] font-extrabold text-brand-800">Hubungi via Call / WA</span></div><div class="mt-auto pt-4"><a href="/sewa-pajero-fortuner-malang/" class="inline-flex min-h-[44px] w-full items-center justify-center rounded-xl bg-brand-50 px-4 py-2.5 text-sm font-extrabold text-brand-800 transition hover:bg-ink-900 hover:text-white">Detail &amp; Harga Pajero / Fortuner VRZ</a></div></div></div><div class="group flex w-[82vw] max-w-[320px] shrink-0 snap-start flex-col overflow-hidden rounded-2xl border border-slate-200 bg-white transition hover:-translate-y-0.5 hover:border-brand-300 hover:shadow-soft md:w-auto md:max-w-none md:shrink"><div class="relative aspect-[16/9] w-full overflow-hidden bg-slate-100"><img src="/hiace-commuter.webp" alt="Sewa Hiace Commuter Malang Gunz Travel" width="480" height="270" loading="lazy" decoding="async" class="h-full w-full object-cover transition duration-500 group-hover:scale-105"><div class="absolute inset-0 bg-gradient-to-t from-ink-900/35 via-transparent to-transparent"></div><button type="button" aria-label="Foto sebelumnya" class="absolute left-2.5 top-1/2 flex h-9 w-9 -translate-y-1/2 items-center justify-center rounded-xl bg-ink-900/65 text-white backdrop-blur transition hover:bg-brand-500 hover:text-ink-900"><svg class="svg-inline--fa fa-chevron-left text-xs" data-prefix="fas" data-icon="chevron-left" role="img" viewBox="0 0 320 512" aria-hidden="true"><path class="" fill="currentColor" d="M9.4 233.4c-12.5 12.5-12.5 32.8 0 45.3l192 192c12.5 12.5 32.8 12.5 45.3 0s12.5-32.8 0-45.3L77.3 256 246.6 86.6c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0l-192 192z"></path></svg></button><button type="button" aria-label="Foto berikutnya" class="absolute right-2.5 top-1/2 flex h-9 w-9 -translate-y-1/2 items-center justify-center rounded-xl bg-ink-900/65 text-white backdrop-blur transition hover:bg-brand-500 hover:text-ink-900"><svg class="svg-inline--fa fa-chevron-right text-xs" data-prefix="fas" data-icon="chevron-right" role="img" viewBox="0 0 320 512" aria-hidden="true"><path class="" fill="currentColor" d="M311.1 233.4c12.5 12.5 12.5 32.8 0 45.3l-192 192c-12.5 12.5-32.8 12.5-45.3 0s-12.5-32.8 0-45.3L243.2 256 73.9 86.6c-12.5-12.5-12.5-32.8 0-45.3s32.8-12.5 45.3 0l192 192z"></path></svg></button><div class="absolute bottom-2.5 left-1/2 flex -translate-x-1/2 gap-1.5"><span class="h-1.5 rounded-full transition-all w-4 bg-white"></span><span class="h-1.5 rounded-full transition-all w-1.5 bg-white/55"></span></div><span class="absolute left-3 top-3 rounded-xl bg-white/95 px-2.5 py-1 text-xs font-extrabold text-slate-900 shadow-sm backdrop-blur">10 sampai 14 penumpang</span></div><div class="flex flex-1 flex-col p-4 sm:p-5"><h3 class="text-lg font-black text-slate-950 group-hover:text-brand-800">Hiace Commuter / Premio</h3><p class="mt-1.5 text-sm leading-6 text-slate-600 line-clamp-2 sm:line-clamp-none">Cocok untuk rombongan keluarga, kantor, wisata Bromo, Batu, Bali, dan Jogja. Dengan driver.</p><div class="mt-3 flex flex-wrap items-center gap-1.5"><span class="rounded-xl bg-slate-100 px-2.5 py-1 text-[11px] font-bold text-slate-700">Dengan driver</span><span class="rounded-xl bg-brand-100 px-2.5 py-1 text-[11px] font-extrabold text-brand-800">Hubungi via Call / WA</span></div><div class="mt-auto pt-4"><a href="/sewa-hiace-malang/" class="inline-flex min-h-[44px] w-full items-center justify-center rounded-xl bg-brand-50 px-4 py-2.5 text-sm font-extrabold text-brand-800 transition hover:bg-ink-900 hover:text-white">Detail &amp; Harga Hiace Commuter / Premio</a></div></div></div><div class="group flex w-[82vw] max-w-[320px] shrink-0 snap-start flex-col overflow-hidden rounded-2xl border border-slate-200 bg-white transition hover:-translate-y-0.5 hover:border-brand-300 hover:shadow-soft md:w-auto md:max-w-none md:shrink"><div class="relative aspect-[16/9] w-full overflow-hidden bg-slate-100"><img src="/elf-18-seat.webp" alt="Sewa Elf Long 18 Seat Malang Gunz Travel" width="480" height="270" loading="lazy" decoding="async" class="h-full w-full object-cover transition duration-500 group-hover:scale-105"><div class="absolute inset-0 bg-gradient-to-t from-ink-900/35 via-transparent to-transparent"></div><button type="button" aria-label="Foto sebelumnya" class="absolute left-2.5 top-1/2 flex h-9 w-9 -translate-y-1/2 items-center justify-center rounded-xl bg-ink-900/65 text-white backdrop-blur transition hover:bg-brand-500 hover:text-ink-900"><svg class="svg-inline--fa fa-chevron-left text-xs" data-prefix="fas" data-icon="chevron-left" role="img" viewBox="0 0 320 512" aria-hidden="true"><path class="" fill="currentColor" d="M9.4 233.4c-12.5 12.5-12.5 32.8 0 45.3l192 192c12.5 12.5 32.8 12.5 45.3 0s12.5-32.8 0-45.3L77.3 256 246.6 86.6c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0l-192 192z"></path></svg></button><button type="button" aria-label="Foto berikutnya" class="absolute right-2.5 top-1/2 flex h-9 w-9 -translate-y-1/2 items-center justify-center rounded-xl bg-ink-900/65 text-white backdrop-blur transition hover:bg-brand-500 hover:text-ink-900"><svg class="svg-inline--fa fa-chevron-right text-xs" data-prefix="fas" data-icon="chevron-right" role="img" viewBox="0 0 320 512" aria-hidden="true"><path class="" fill="currentColor" d="M311.1 233.4c12.5 12.5 12.5 32.8 0 45.3l-192 192c-12.5 12.5-32.8 12.5-45.3 0s-12.5-32.8 0-45.3L243.2 256 73.9 86.6c-12.5-12.5-12.5-32.8 0-45.3s32.8-12.5 45.3 0l192 192z"></path></svg></button><div class="absolute bottom-2.5 left-1/2 flex -translate-x-1/2 gap-1.5"><span class="h-1.5 rounded-full transition-all w-4 bg-white"></span><span class="h-1.5 rounded-full transition-all w-1.5 bg-white/55"></span></div><span class="absolute left-3 top-3 rounded-xl bg-white/95 px-2.5 py-1 text-xs font-extrabold text-slate-900 shadow-sm backdrop-blur">14 sampai 18 penumpang</span></div><div class="flex flex-1 flex-col p-4 sm:p-5"><h3 class="text-lg font-black text-slate-950 group-hover:text-brand-800">Elf Long 18 Seat / 14 Seat</h3><p class="mt-1.5 text-sm leading-6 text-slate-600 line-clamp-2 sm:line-clamp-none">Pilihan rombongan besar untuk ziarah, study tour, outing, dan wisata luar kota. Dengan driver.</p><div class="mt-3 flex flex-wrap items-center gap-1.5"><span class="rounded-xl bg-slate-100 px-2.5 py-1 text-[11px] font-bold text-slate-700">Dengan driver</span><span class="rounded-xl bg-brand-100 px-2.5 py-1 text-[11px] font-extrabold text-brand-800">Hubungi via Call / WA</span></div><div class="mt-auto pt-4"><a href="/sewa-elf-malang/" class="inline-flex min-h-[44px] w-full items-center justify-center rounded-xl bg-brand-50 px-4 py-2.5 text-sm font-extrabold text-brand-800 transition hover:bg-ink-900 hover:text-white">Detail &amp; Harga Elf Long 18 Seat / 14 Seat</a></div></div></div></div></div></section><section id="harga" class="py-10 lg:py-16"><div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8"><div class="grid gap-6 lg:grid-cols-[0.82fr_1.18fr] lg:items-start lg:gap-8"><div><p class="text-xs font-extrabold uppercase tracking-[0.16em] text-brand-700">Estimasi Harga</p><h2 class="mt-1.5 text-xl font-black tracking-tight text-slate-950 sm:text-3xl lg:text-4xl">Tarif transparan untuk travel reguler, carter &amp; wisata</h2><p class="mt-3 text-sm leading-6 text-slate-600 sm:text-base sm:leading-7">Harga sewa mobil dan paket wisata menyesuaikan tanggal, lokasi penjemputan, serta jenis armada yang dipilih.</p><a href="https://wa.me/6281805093192?text=Halo%20Gunz%20Travel%2C%20saya%20ingin%20menanyakan%20jadwal%2C%20tarif%2C%20dan%20ketersediaan%20armada." target="_blank" rel="noopener" class="cta-glow mt-5 inline-flex min-h-[44px] w-full items-center justify-center rounded-xl bg-brand-500 px-6 py-3 text-sm font-extrabold text-ink-900 transition hover:bg-ink-900 hover:text-white sm:w-auto">Cek Harga Sesuai Jadwal Anda</a></div><div class="overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-soft"><div class="hidden grid-cols-3 bg-slate-50 px-5 py-3.5 text-xs font-extrabold uppercase tracking-wide text-slate-700 sm:grid"><span>Layanan</span><span>Tarif Mulai</span><span>Cocok Untuk</span></div><div class="flex flex-col gap-1 border-t border-slate-100 px-4 py-3.5 text-sm first:border-t-0 transition hover:bg-slate-50/70 sm:grid sm:grid-cols-3 sm:items-center sm:gap-2 sm:px-5 sm:first:border-t"><div class="flex items-start justify-between gap-3 sm:block"><p class="min-w-0 font-bold text-slate-950"><a href="/travel-malang-juanda/" class="hover:text-brand-800 hover:underline">Travel Malang Juanda</a></p><p class="shrink-0 font-extrabold text-brand-800 sm:hidden">Rp150.000/orang</p></div><p class="hidden min-w-0 break-words font-extrabold text-brand-800 sm:block">Rp150.000/orang</p><p class="min-w-0 break-words text-xs text-slate-600 sm:text-sm">Penumpang bandara</p></div><div class="flex flex-col gap-1 border-t border-slate-100 px-4 py-3.5 text-sm first:border-t-0 transition hover:bg-slate-50/70 sm:grid sm:grid-cols-3 sm:items-center sm:gap-2 sm:px-5 sm:first:border-t"><div class="flex items-start justify-between gap-3 sm:block"><p class="min-w-0 font-bold text-slate-950"><a href="/travel-malang-surabaya/" class="hover:text-brand-800 hover:underline">Travel Malang Surabaya</a></p><p class="shrink-0 font-extrabold text-brand-800 sm:hidden">Rp150.000/orang</p></div><p class="hidden min-w-0 break-words font-extrabold text-brand-800 sm:block">Rp150.000/orang</p><p class="min-w-0 break-words text-xs text-slate-600 sm:text-sm">Perjalanan reguler</p></div><div class="flex flex-col gap-1 border-t border-slate-100 px-4 py-3.5 text-sm first:border-t-0 transition hover:bg-slate-50/70 sm:grid sm:grid-cols-3 sm:items-center sm:gap-2 sm:px-5 sm:first:border-t"><div class="flex items-start justify-between gap-3 sm:block"><p class="min-w-0 font-bold text-slate-950"><a href="/sewa-brio-ayla-malang/" class="hover:text-brand-800 hover:underline">Sewa Mobil Lepas Kunci (Brio / Ayla)</a></p><p class="shrink-0 font-extrabold text-brand-800 sm:hidden">Mulai 300 ribuan</p></div><p class="hidden min-w-0 break-words font-extrabold text-brand-800 sm:block">Mulai 300 ribuan</p><p class="min-w-0 break-words text-xs text-slate-600 sm:text-sm">Call / WA untuk detail</p></div><div class="flex flex-col gap-1 border-t border-slate-100 px-4 py-3.5 text-sm first:border-t-0 transition hover:bg-slate-50/70 sm:grid sm:grid-cols-3 sm:items-center sm:gap-2 sm:px-5 sm:first:border-t"><div class="flex items-start justify-between gap-3 sm:block"><p class="min-w-0 font-bold text-slate-950"><a href="/sewa-mobil-malang/" class="hover:text-brand-800 hover:underline">Sewa Innova / Hiace / Elf Long</a></p><p class="shrink-0 font-extrabold text-brand-800 sm:hidden">Hubungi Call / WA</p></div><p class="hidden min-w-0 break-words font-extrabold text-brand-800 sm:block">Hubungi Call / WA</p><p class="min-w-0 break-words text-xs text-slate-600 sm:text-sm">Keluarga &amp; rombongan</p></div><div class="flex flex-col gap-1 border-t border-slate-100 px-4 py-3.5 text-sm first:border-t-0 transition hover:bg-slate-50/70 sm:grid sm:grid-cols-3 sm:items-center sm:gap-2 sm:px-5 sm:first:border-t"><div class="flex items-start justify-between gap-3 sm:block"><p class="min-w-0 font-bold text-slate-950"><a href="/paket-wisata-bromo/" class="hover:text-brand-800 hover:underline">Open Trip Bromo Sunrise</a></p><p class="shrink-0 font-extrabold text-brand-800 sm:hidden">Mulai Rp250.000/orang</p></div><p class="hidden min-w-0 break-words font-extrabold text-brand-800 sm:block">Mulai Rp250.000/orang</p><p class="min-w-0 break-words text-xs text-slate-600 sm:text-sm">Wisata Bromo</p></div><div class="flex flex-col gap-1 border-t border-slate-100 px-4 py-3.5 text-sm first:border-t-0 transition hover:bg-slate-50/70 sm:grid sm:grid-cols-3 sm:items-center sm:gap-2 sm:px-5 sm:first:border-t"><div class="flex items-start justify-between gap-3 sm:block"><p class="min-w-0 font-bold text-slate-950"><a href="/paket-wisata-tumpak-sewu/" class="hover:text-brand-800 hover:underline">Private Trip Tumpak Sewu</a></p><p class="shrink-0 font-extrabold text-brand-800 sm:hidden">Mulai Rp850.000/grup</p></div><p class="hidden min-w-0 break-words font-extrabold text-brand-800 sm:block">Mulai Rp850.000/grup</p><p class="min-w-0 break-words text-xs text-slate-600 sm:text-sm">Air terjun &amp; Goa Tetes</p></div><div class="flex flex-col gap-1 border-t border-slate-100 px-4 py-3.5 text-sm first:border-t-0 transition hover:bg-slate-50/70 sm:grid sm:grid-cols-3 sm:items-center sm:gap-2 sm:px-5 sm:first:border-t"><div class="flex items-start justify-between gap-3 sm:block"><p class="min-w-0 font-bold text-slate-950"><a href="/paket-wisata-b29-lumajang/" class="hover:text-brand-800 hover:underline">Private Trip Puncak B29</a></p><p class="shrink-0 font-extrabold text-brand-800 sm:hidden">Mulai Rp1.500.000/grup</p></div><p class="hidden min-w-0 break-words font-extrabold text-brand-800 sm:block">Mulai Rp1.500.000/grup</p><p class="min-w-0 break-words text-xs text-slate-600 sm:text-sm">Negeri di Atas Awan</p></div></div></div></div></section><section class="relative overflow-hidden bg-ink-900 py-12 text-white lg:py-18"><div class="pointer-events-none absolute inset-0 overflow-hidden"><div class="h-full w-full bg-cover bg-center bg-no-repeat transition-transform duration-100 ease-out will-change-transform"></div><div class="absolute inset-0 bg-gradient-to-b from-ink-900/80 via-ink-900/75 to-ink-900/90"></div></div><div class="relative z-10 mx-auto max-w-7xl px-4 sm:px-6 lg:px-8"><div class="mx-auto max-w-2xl text-center"><p class="text-xs font-extrabold uppercase tracking-[0.16em] text-brand-400">Area Layanan &amp; Rute Favorit</p><h2 class="mt-1.5 text-xl font-black tracking-tight text-white sm:text-3xl lg:text-4xl">Jemput langsung di Malang Raya hingga perjalanan luar kota</h2><p class="mt-2.5 text-sm leading-6 text-slate-300">Area layanan meliputi penjemputan dalam kota hingga bandara dan destinasi wisata Jawa Timur.</p></div><div class="mt-6 flex flex-wrap justify-center gap-2 sm:gap-2.5"><span class="rounded-xl border border-white/25 bg-ink-900/65 px-3.5 py-2 text-center text-xs font-extrabold text-white backdrop-blur-sm sm:px-4 sm:text-sm">Kota Malang</span><span class="rounded-xl border border-white/25 bg-ink-900/65 px-3.5 py-2 text-center text-xs font-extrabold text-white backdrop-blur-sm sm:px-4 sm:text-sm">Kota Batu</span><span class="rounded-xl border border-white/25 bg-ink-900/65 px-3.5 py-2 text-center text-xs font-extrabold text-white backdrop-blur-sm sm:px-4 sm:text-sm">Bandara Juanda</span><span class="rounded-xl border border-white/25 bg-ink-900/65 px-3.5 py-2 text-center text-xs font-extrabold text-white backdrop-blur-sm sm:px-4 sm:text-sm">Surabaya</span><span class="rounded-xl border border-white/25 bg-ink-900/65 px-3.5 py-2 text-center text-xs font-extrabold text-white backdrop-blur-sm sm:px-4 sm:text-sm">Gunung Bromo</span><span class="rounded-xl border border-white/25 bg-ink-900/65 px-3.5 py-2 text-center text-xs font-extrabold text-white backdrop-blur-sm sm:px-4 sm:text-sm">Puncak B29</span><span class="rounded-xl border border-white/25 bg-ink-900/65 px-3.5 py-2 text-center text-xs font-extrabold text-white backdrop-blur-sm sm:px-4 sm:text-sm">Tumpak Sewu</span><span class="rounded-xl border border-white/25 bg-ink-900/65 px-3.5 py-2 text-center text-xs font-extrabold text-white backdrop-blur-sm sm:px-4 sm:text-sm">Kawah Ijen</span><span class="rounded-xl border border-white/25 bg-ink-900/65 px-3.5 py-2 text-center text-xs font-extrabold text-white backdrop-blur-sm sm:px-4 sm:text-sm">Pelabuhan Ketapang</span><span class="rounded-xl border border-white/25 bg-ink-900/65 px-3.5 py-2 text-center text-xs font-extrabold text-white backdrop-blur-sm sm:px-4 sm:text-sm">Yogyakarta</span></div></div></section><section class="border-y border-slate-100 bg-white py-10 lg:py-16"><div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8"><div class="mx-auto max-w-2xl text-center"><p class="text-xs font-extrabold uppercase tracking-[0.16em] text-brand-700">Cara Pemesanan</p><h2 class="mt-1.5 text-xl font-black tracking-tight text-slate-950 sm:text-3xl lg:text-4xl">Pesan cepat tanpa ribet</h2></div><div class="mt-6 grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-4"><div class="flex flex-col justify-between rounded-2xl border border-slate-200 bg-[#fffdf7] p-4 transition hover:-translate-y-0.5 hover:border-brand-300 hover:shadow-soft sm:p-5"><div><div class="flex items-center justify-between gap-2"><div class="flex h-10 w-10 items-center justify-center rounded-xl bg-brand-100 text-brand-800 sm:h-11 sm:w-11"><svg class="svg-inline--fa fa-calendar-check text-base sm:text-lg" data-prefix="fas" data-icon="calendar-check" role="img" viewBox="0 0 448 512" aria-hidden="true"><path class="" fill="currentColor" d="M320 0c17.7 0 32 14.3 32 32l0 32 32 0c35.3 0 64 28.7 64 64l0 288c0 35.3-28.7 64-64 64L64 480c-35.3 0-64-28.7-64-64L0 128C0 92.7 28.7 64 64 64l32 0 0-32c0-17.7 14.3-32 32-32s32 14.3 32 32l0 32 128 0 0-32c0-17.7 14.3-32 32-32zm22 161.7c-10.7-7.8-25.7-5.4-33.5 5.3L189.1 331.2 137 279.1c-9.4-9.4-24.6-9.4-33.9 0s-9.4 24.6 0 33.9l72 72c5 5 11.9 7.5 18.8 7s13.4-4.1 17.5-9.8L347.3 195.2c7.8-10.7 5.4-25.7-5.3-33.5z"></path></svg></div><span class="flex h-6 w-6 items-center justify-center rounded-full bg-brand-500 text-xs font-extrabold text-ink-900">1</span></div><h3 class="mt-3 text-sm font-black text-slate-950 sm:text-lg">Pilih Jadwal</h3><p class="mt-1 text-xs leading-5 text-slate-600 sm:text-sm sm:leading-6">Tentukan tanggal, jam, dan titik jemput.</p></div></div><div class="flex flex-col justify-between rounded-2xl border border-slate-200 bg-[#fffdf7] p-4 transition hover:-translate-y-0.5 hover:border-brand-300 hover:shadow-soft sm:p-5"><div><div class="flex items-center justify-between gap-2"><div class="flex h-10 w-10 items-center justify-center rounded-xl bg-brand-100 text-brand-800 sm:h-11 sm:w-11"><svg class="svg-inline--fa fa-comments text-base sm:text-lg" data-prefix="fas" data-icon="comments" role="img" viewBox="0 0 576 512" aria-hidden="true"><path class="" fill="currentColor" d="M384 144c0 97.2-86 176-192 176-26.7 0-52.1-5-75.2-14L35.2 349.2c-9.3 4.9-20.7 3.2-28.2-4.2s-9.2-18.9-4.2-28.2l35.6-67.2C14.3 220.2 0 183.6 0 144 0 46.8 86-32 192-32S384 46.8 384 144zm0 368c-94.1 0-172.4-62.1-188.8-144 120-1.5 224.3-86.9 235.8-202.7 83.3 19.2 145 88.3 145 170.7 0 39.6-14.3 76.2-38.4 105.6l35.6 67.2c4.9 9.3 3.2 20.7-4.2 28.2s-18.9 9.2-28.2 4.2L459.2 498c-23.1 9-48.5 14-75.2 14z"></path></svg></div><span class="flex h-6 w-6 items-center justify-center rounded-full bg-brand-500 text-xs font-extrabold text-ink-900">2</span></div><h3 class="mt-3 text-sm font-black text-slate-950 sm:text-lg">Chat Admin</h3><p class="mt-1 text-xs leading-5 text-slate-600 sm:text-sm sm:leading-6">Konfirmasi ketersediaan unit via WhatsApp.</p></div></div><div class="flex flex-col justify-between rounded-2xl border border-slate-200 bg-[#fffdf7] p-4 transition hover:-translate-y-0.5 hover:border-brand-300 hover:shadow-soft sm:p-5"><div><div class="flex items-center justify-between gap-2"><div class="flex h-10 w-10 items-center justify-center rounded-xl bg-brand-100 text-brand-800 sm:h-11 sm:w-11"><svg class="svg-inline--fa fa-circle-check text-base sm:text-lg" data-prefix="fas" data-icon="circle-check" role="img" viewBox="0 0 512 512" aria-hidden="true"><path class="" fill="currentColor" d="M256 512a256 256 0 1 1 0-512 256 256 0 1 1 0 512zM374 145.7c-10.7-7.8-25.7-5.4-33.5 5.3L221.1 315.2 169 263.1c-9.4-9.4-24.6-9.4-33.9 0s-9.4 24.6 0 33.9l72 72c5 5 11.8 7.5 18.8 7s13.4-4.1 17.5-9.8L379.3 179.2c7.8-10.7 5.4-25.7-5.3-33.5z"></path></svg></div><span class="flex h-6 w-6 items-center justify-center rounded-full bg-brand-500 text-xs font-extrabold text-ink-900">3</span></div><h3 class="mt-3 text-sm font-black text-slate-950 sm:text-lg">Konfirmasi</h3><p class="mt-1 text-xs leading-5 text-slate-600 sm:text-sm sm:leading-6">Kirim data penumpang &amp; detail penjemputan.</p></div></div><div class="flex flex-col justify-between rounded-2xl border border-slate-200 bg-[#fffdf7] p-4 transition hover:-translate-y-0.5 hover:border-brand-300 hover:shadow-soft sm:p-5"><div><div class="flex items-center justify-between gap-2"><div class="flex h-10 w-10 items-center justify-center rounded-xl bg-brand-100 text-brand-800 sm:h-11 sm:w-11"><svg class="svg-inline--fa fa-car-side text-base sm:text-lg" data-prefix="fas" data-icon="car-side" role="img" viewBox="0 0 640 512" aria-hidden="true"><path class="" fill="currentColor" d="M147 106.7l-29.8 85.3 122.9 0 0-96-77.9 0c-6.8 0-12.9 4.3-15.1 10.7zM48.6 193.9L86.5 85.6C97.8 53.5 128.1 32 162.1 32L360 32c25.2 0 48.9 11.9 64 32l96.2 128.3C587.1 196.5 640 252.1 640 320l0 16c0 35.3-28.7 64-64 64l-16.4 0c-4 44.9-41.7 80-87.6 80s-83.6-35.1-87.6-80l-144.7 0c-4 44.9-41.7 80-87.6 80s-83.6-35.1-87.6-80l-.4 0c-35.3 0-64-28.7-64-64l0-80c0-30.1 20.7-55.3 48.6-62.1zM440 192l-67.2-89.6c-3-4-7.8-6.4-12.8-6.4l-72 0 0 96 152 0zM152 432a40 40 0 1 0 0-80 40 40 0 1 0 0 80zm360-40a40 40 0 1 0 -80 0 40 40 0 1 0 80 0z"></path></svg></div><span class="flex h-6 w-6 items-center justify-center rounded-full bg-brand-500 text-xs font-extrabold text-ink-900">4</span></div><h3 class="mt-3 text-sm font-black text-slate-950 sm:text-lg">Berangkat</h3><p class="mt-1 text-xs leading-5 text-slate-600 sm:text-sm sm:leading-6">Driver jemput tepat waktu sesuai titik.</p></div></div></div></div></section><section class="py-10 lg:py-16"><div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8"><div class="rounded-2xl border border-slate-200 bg-white p-5 shadow-soft sm:p-8 lg:p-10"><div class="grid gap-6 lg:grid-cols-[1.15fr_0.85fr] lg:items-start lg:gap-8"><div><p class="text-xs font-extrabold uppercase tracking-[0.16em] text-brand-700">Panduan Memilih Layanan</p><h2 class="mt-1.5 text-xl font-black tracking-tight text-slate-950 sm:text-3xl">Pilih sesuai jumlah penumpang &amp; jadwal Anda</h2><dl class="mt-4 space-y-3 text-sm leading-6 text-slate-600"><div class="rounded-xl border border-slate-100 bg-slate-50/70 p-3.5"><dt class="font-black text-slate-950">1. Berangkat 1–2 orang ke Bandara Juanda atau Surabaya?</dt><dd class="mt-1">Pilih Travel Reguler mulai Rp150.000/kursi. Praktis dijemput langsung dari rumah atau hotel tanpa perlu ganti kendaraan.</dd></div><div class="rounded-xl border border-slate-100 bg-slate-50/70 p-3.5"><dt class="font-black text-slate-950">2. Rombongan 3–6 orang, banyak koper, atau jam terbang mepet?</dt><dd class="mt-1">Lebih efisien memakai Carter Drop Private (1 mobil khusus tanpa gabung penumpang lain) sehingga jam berangkat 100% mengikuti Anda.</dd></div><div class="rounded-xl border border-slate-100 bg-slate-50/70 p-3.5"><dt class="font-black text-slate-950">3. Mobilitas harian di Malang–Batu atau wisata Jawa Timur?</dt><dd class="mt-1">Tersedia Sewa Mobil Lepas Kunci (Brio/Ayla/Avanza mulai 300 ribuan, S&amp;K berlaku) atau sewa mobil plus driver untuk rute wisata.</dd></div></dl></div><div class="rounded-2xl border border-brand-100 bg-brand-50/45 p-5 sm:p-6"><p class="text-xs font-extrabold uppercase tracking-wider text-brand-800">Transparansi &amp; Ulasan Asli</p><h3 class="mt-1.5 text-base font-black text-slate-950 sm:text-lg">Cek Ulasan Asli Penumpang di Google Maps</h3><p class="mt-2 text-sm leading-6 text-slate-600">Kami tidak memasang testimoni anonim buatan. Anda dapat langsung melihat ulasan penumpang asli, foto armada, dan lokasi pool resmi kami (Jl. Cokroaminoto No.43, Klojen, Malang) di Google Business Profile.</p><div class="mt-4 flex flex-col gap-2.5"><a href="https://share.google/XVfAGbT1kTYnMESGD" target="_blank" rel="noopener" class="inline-flex min-h-[44px] w-full items-center justify-center rounded-xl border border-slate-300 bg-white px-4 py-2.5 text-sm font-extrabold text-slate-900 transition hover:border-brand-700 hover:text-brand-800">Buka Profil &amp; Ulasan Google Maps →</a><a href="/tentang-kami/" class="inline-flex min-h-[44px] w-full items-center justify-center rounded-xl border border-slate-200 bg-white/80 px-4 py-2.5 text-xs font-extrabold text-slate-700 transition hover:border-brand-300 hover:text-brand-800">Baca Profil Usaha, Kebijakan Booking &amp; Privasi</a><a href="https://wa.me/6281805093192?text=Halo%20Gunz%20Travel%2C%20saya%20ingin%20menanyakan%20jadwal%2C%20tarif%2C%20dan%20ketersediaan%20armada." target="_blank" rel="noopener" class="inline-flex min-h-[44px] w-full items-center justify-center gap-2 rounded-xl bg-brand-500 px-5 py-2.5 text-sm font-extrabold text-ink-900 transition hover:bg-ink-900 hover:text-white"><svg class="svg-inline--fa fa-whatsapp" data-prefix="fab" data-icon="whatsapp" role="img" viewBox="0 0 448 512" aria-hidden="true"><path class="" fill="currentColor" d="M380.9 97.1c-41.9-42-97.7-65.1-157-65.1-122.4 0-222 99.6-222 222 0 39.1 10.2 77.3 29.6 111L0 480 117.7 449.1c32.4 17.7 68.9 27 106.1 27l.1 0c122.3 0 224.1-99.6 224.1-222 0-59.3-25.2-115-67.1-157zm-157 341.6c-33.2 0-65.7-8.9-94-25.7l-6.7-4-69.8 18.3 18.6-68.1-4.4-7c-18.5-29.4-28.2-63.3-28.2-98.2 0-101.7 82.8-184.5 184.6-184.5 49.3 0 95.6 19.2 130.4 54.1s56.2 81.2 56.1 130.5c0 101.8-84.9 184.6-186.6 184.6zM325.1 300.5c-5.5-2.8-32.8-16.2-37.9-18-5.1-1.9-8.8-2.8-12.5 2.8s-14.3 18-17.6 21.8c-3.2 3.7-6.5 4.2-12 1.4-32.6-16.3-54-29.1-75.5-66-5.7-9.8 5.7-9.1 16.3-30.3 1.8-3.7 .9-6.9-.5-9.7s-12.5-30.1-17.1-41.2c-4.5-10.8-9.1-9.3-12.5-9.5-3.2-.2-6.9-.2-10.6-.2s-9.7 1.4-14.8 6.9c-5.1 5.6-19.4 19-19.4 46.3s19.9 53.7 22.6 57.4c2.8 3.7 39.1 59.7 94.8 83.8 35.2 15.2 49 16.5 66.6 13.9 10.7-1.6 32.8-13.4 37.4-26.4s4.6-24.1 3.2-26.4c-1.3-2.5-5-3.9-10.5-6.6z"></path></svg> Tanya Jadwal &amp; Tarif via WhatsApp</a></div></div></div></div></div></section><section id="faq" class="py-10 lg:py-16"><div class="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8"><div class="text-center"><p class="text-xs font-extrabold uppercase tracking-[0.16em] text-brand-700">FAQ</p><h2 class="mt-1.5 text-xl font-black tracking-tight text-slate-950 sm:text-3xl lg:text-4xl">Pertanyaan yang sering ditanyakan</h2></div><div class="mt-6 divide-y divide-slate-200 overflow-hidden rounded-2xl border border-slate-200 bg-white"><details class="group p-4 open:bg-slate-50/80 sm:p-6"><summary class="flex cursor-pointer list-none items-center justify-between gap-4 text-sm font-extrabold text-slate-950 sm:text-base"><span>Apakah Gunz Travel melayani travel Malang Juanda 24 jam?</span><span class="flex h-7 w-7 shrink-0 items-center justify-center rounded-xl bg-slate-100 text-slate-700 transition group-open:rotate-45">+</span></summary><p class="mt-2.5 text-sm leading-6 text-slate-600 sm:leading-7">Ya. Penjemputan menyesuaikan jam penerbangan Anda, langsung dijemput dari rumah, hotel, atau stasiun 24 jam by reservation.</p></details><details class="group p-4 open:bg-slate-50/80 sm:p-6"><summary class="flex cursor-pointer list-none items-center justify-between gap-4 text-sm font-extrabold text-slate-950 sm:text-base"><span>Apakah tersedia sewa mobil lepas kunci di Malang?</span><span class="flex h-7 w-7 shrink-0 items-center justify-center rounded-xl bg-slate-100 text-slate-700 transition group-open:rotate-45">+</span></summary><p class="mt-2.5 text-sm leading-6 text-slate-600 sm:leading-7">Ya, tersedia Honda Brio, Daihatsu Ayla, Avanza, dan Innova untuk sewa lepas kunci (S&amp;K verifikasi KTP/SIM berlaku) maupun dengan driver. Tarif mulai 300 ribuan, silakan langsung Call atau WhatsApp untuk detail.</p></details><details class="group p-4 open:bg-slate-50/80 sm:p-6"><summary class="flex cursor-pointer list-none items-center justify-between gap-4 text-sm font-extrabold text-slate-950 sm:text-base"><span>Apakah bisa pesan paket wisata Bromo, B29, Tumpak Sewu, dan Kawah Ijen sekaligus?</span><span class="flex h-7 w-7 shrink-0 items-center justify-center rounded-xl bg-slate-100 text-slate-700 transition group-open:rotate-45">+</span></summary><p class="mt-2.5 text-sm leading-6 text-slate-600 sm:leading-7">Bisa. Tersedia paket one-day maupun kombinasi 2H1M–3H2M dengan driver berpengalaman, pilihan antar-jemput Malang atau Surabaya, hingga drop Pelabuhan Ketapang / Bali.</p></details><details class="group p-4 open:bg-slate-50/80 sm:p-6"><summary class="flex cursor-pointer list-none items-center justify-between gap-4 text-sm font-extrabold text-slate-950 sm:text-base"><span>Bagaimana cara pemesanan paling cepat?</span><span class="flex h-7 w-7 shrink-0 items-center justify-center rounded-xl bg-slate-100 text-slate-700 transition group-open:rotate-45">+</span></summary><p class="mt-2.5 text-sm leading-6 text-slate-600 sm:leading-7">Isi form cek ketersediaan di atas atau klik tombol WhatsApp. Kirim tanggal, titik jemput, tujuan, dan jumlah penumpang — admin segera mengonfirmasi jadwal &amp; tarif.</p></details></div></div></section><section class="pb-12 pt-4 lg:pb-16"><div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8"><div class="rounded-2xl bg-gradient-to-br from-brand-500 via-brand-400 to-brand-300 px-5 py-8 shadow-soft sm:px-10 sm:py-11"><div class="flex flex-col gap-5 lg:flex-row lg:items-center lg:justify-between"><div class="max-w-2xl"><p class="text-xs font-extrabold uppercase tracking-[0.16em] text-ink-900">Siap Berangkat?</p><h2 class="mt-1.5 text-xl font-black tracking-tight text-ink-900 sm:text-3xl lg:text-4xl">Butuh travel, sewa mobil atau paket wisata hari ini?</h2><p class="mt-2 text-sm leading-6 text-ink-900/90 sm:text-base">Tim Gunz Travel siap bantu cek armada, jadwal jemput, dan estimasi biaya dalam satu chat WhatsApp.</p></div><div class="flex flex-col gap-2.5 sm:flex-row sm:items-center"><a href="https://wa.me/6281805093192?text=Halo%20Gunz%20Travel%2C%20saya%20ingin%20menanyakan%20jadwal%2C%20tarif%2C%20dan%20ketersediaan%20armada." target="_blank" rel="noopener" class="inline-flex min-h-[46px] w-full shrink-0 items-center justify-center gap-2 rounded-xl bg-ink-900 px-6 py-3 text-sm font-extrabold text-white transition hover:bg-slate-800 sm:w-auto"><svg class="svg-inline--fa fa-whatsapp" data-prefix="fab" data-icon="whatsapp" role="img" viewBox="0 0 448 512" aria-hidden="true"><path class="" fill="currentColor" d="M380.9 97.1c-41.9-42-97.7-65.1-157-65.1-122.4 0-222 99.6-222 222 0 39.1 10.2 77.3 29.6 111L0 480 117.7 449.1c32.4 17.7 68.9 27 106.1 27l.1 0c122.3 0 224.1-99.6 224.1-222 0-59.3-25.2-115-67.1-157zm-157 341.6c-33.2 0-65.7-8.9-94-25.7l-6.7-4-69.8 18.3 18.6-68.1-4.4-7c-18.5-29.4-28.2-63.3-28.2-98.2 0-101.7 82.8-184.5 184.6-184.5 49.3 0 95.6 19.2 130.4 54.1s56.2 81.2 56.1 130.5c0 101.8-84.9 184.6-186.6 184.6zM325.1 300.5c-5.5-2.8-32.8-16.2-37.9-18-5.1-1.9-8.8-2.8-12.5 2.8s-14.3 18-17.6 21.8c-3.2 3.7-6.5 4.2-12 1.4-32.6-16.3-54-29.1-75.5-66-5.7-9.8 5.7-9.1 16.3-30.3 1.8-3.7 .9-6.9-.5-9.7s-12.5-30.1-17.1-41.2c-4.5-10.8-9.1-9.3-12.5-9.5-3.2-.2-6.9-.2-10.6-.2s-9.7 1.4-14.8 6.9c-5.1 5.6-19.4 19-19.4 46.3s19.9 53.7 22.6 57.4c2.8 3.7 39.1 59.7 94.8 83.8 35.2 15.2 49 16.5 66.6 13.9 10.7-1.6 32.8-13.4 37.4-26.4s4.6-24.1 3.2-26.4c-1.3-2.5-5-3.9-10.5-6.6z"></path></svg> Chat Admin Sekarang</a><a href="tel:+6281805093192" class="inline-flex min-h-[46px] w-full shrink-0 items-center justify-center gap-2 rounded-xl border border-ink-900/25 bg-white/85 px-5 py-3 text-sm font-extrabold text-ink-900 transition hover:bg-white sm:w-auto"><svg class="svg-inline--fa fa-phone" data-prefix="fas" data-icon="phone" role="img" viewBox="0 0 512 512" aria-hidden="true"><path class="" fill="currentColor" d="M160.2 25C152.3 6.1 131.7-3.9 112.1 1.4l-5.5 1.5c-64.6 17.6-119.8 80.2-103.7 156.4 37.1 175 174.8 312.7 349.8 349.8 76.3 16.2 138.8-39.1 156.4-103.7l1.5-5.5c5.4-19.7-4.7-40.3-23.5-48.1l-97.3-40.5c-16.5-6.9-35.6-2.1-47 11.8l-38.6 47.2C233.9 335.4 177.3 277 144.8 205.3L189 169.3c13.9-11.3 18.6-30.4 11.8-47L160.2 25z"></path></svg> Telepon 0818-0509-3192</a></div></div></div></div></section></main><div><footer class="border-t border-slate-200 bg-white px-4 py-10 lg:px-6 lg:py-12"><div class="mx-auto grid max-w-7xl gap-8 md:grid-cols-2 lg:grid-cols-5"><div class="lg:col-span-2"><div class="flex items-center gap-3"><div class="flex h-10 w-10 items-center justify-center overflow-hidden rounded-xl bg-white ring-2 ring-brand-300"><img src="/logo-gunz-travel.webp" alt="Logo Gunz Travel" class="h-full w-full object-contain p-1" width="40" height="40" loading="lazy" decoding="async"></div><div><p class="font-black text-slate-950">Gunz Travel</p><p class="text-xs font-semibold text-slate-600">Travel · Rental · Tour</p></div></div><p class="mt-4 max-w-md text-sm leading-6 text-slate-600">Melayani travel Malang Juanda 24 jam, travel Malang Surabaya, sewa mobil Malang (lepas kunci &amp; driver), serta paket wisata Bromo, B29 Lumajang, Tumpak Sewu, Kawah Ijen, Pantai Selatan Malang, dan Ranu Regulo.</p><div class="mt-4 grid gap-1.5 text-sm text-slate-700"><p class="font-bold text-slate-950">Kontak &amp; Alamat</p><a class="font-semibold hover:text-brand-800 hover:underline" href="tel:+6281805093192">Telepon: 0818-0509-3192</a><a class="font-semibold hover:text-brand-800 hover:underline" href="https://wa.me/6281805093192?text=Halo%20Gunz%20Travel%2C%20saya%20ingin%20bertanya%20tentang%20layanan%20travel%2C%20sewa%20mobil%2C%20atau%20paket%20wisata." target="_blank" rel="noopener">Chat WhatsApp Admin (24 Jam)</a><a class="text-slate-600 hover:text-brand-800 hover:underline" href="https://share.google/XVfAGbT1kTYnMESGD" target="_blank" rel="noopener"> Jl. Cokroaminoto No.43, Klojen, Malang (Lihat di Google Maps) </a></div></div><div><p class="font-black text-slate-950">Layanan Travel</p><nav class="mt-3 grid gap-2 text-sm text-slate-600" aria-label="Layanan Travel"><a href="/travel-malang-juanda/" class="hover:text-brand-800 hover:underline">Travel Malang Juanda</a><a href="/travel-malang-surabaya/" class="hover:text-brand-800 hover:underline">Travel Malang Surabaya</a><a href="/travel-juanda-malang/" class="hover:text-brand-800 hover:underline">Travel Juanda Malang</a><a href="/travel-batu-juanda/" class="hover:text-brand-800 hover:underline">Travel Batu Juanda</a><a href="/sewa-mobil-malang/" class="hover:text-brand-800 hover:underline">Sewa Mobil Malang</a><a href="/blog/" class="hover:text-brand-800 hover:underline">Blog &amp; Panduan</a><a href="/tentang-kami/" class="hover:text-brand-800 hover:underline">Tentang Kami &amp; Kebijakan</a><a href="/contact/" class="hover:text-brand-800 hover:underline">Hubungi Kami</a></nav></div><div><p class="font-black text-slate-950">Sewa Kendaraan</p><nav class="mt-3 grid gap-2 text-sm text-slate-600" aria-label="Sewa Kendaraan"><a href="/sewa-brio-ayla-malang/" class="hover:text-brand-800 hover:underline">Sewa Brio / Ayla Malang</a><a href="/sewa-avanza-malang/" class="hover:text-brand-800 hover:underline">Sewa Avanza Malang</a><a href="/sewa-innova-reborn-malang/" class="hover:text-brand-800 hover:underline">Sewa Innova Malang</a><a href="/sewa-alphard-vellfire-malang/" class="hover:text-brand-800 hover:underline">Sewa Alphard Malang</a><a href="/sewa-pajero-fortuner-malang/" class="hover:text-brand-800 hover:underline">Sewa Pajero Malang</a><a href="/sewa-hiace-malang/" class="hover:text-brand-800 hover:underline">Sewa Hiace Malang</a><a href="/sewa-elf-malang/" class="hover:text-brand-800 hover:underline">Sewa Elf Malang</a></nav></div><div><p class="font-black text-slate-950">Paket Wisata</p><nav class="mt-3 grid gap-2 text-sm text-slate-600" aria-label="Paket Wisata"><a href="/paket-wisata/" class="font-bold text-brand-800 hover:underline">Semua Paket Wisata (Filter)</a><a href="/paket-wisata-bromo/" class="hover:text-brand-800 hover:underline">Paket Wisata Bromo</a><a href="/paket-fun-trail-savana-bromo/" class="hover:text-brand-800 hover:underline">Fun Trail Savana Bromo</a><a href="/paket-wisata-b29-lumajang/" class="hover:text-brand-800 hover:underline">Paket Wisata B29 Lumajang</a><a href="/paket-wisata-tumpak-sewu/" class="hover:text-brand-800 hover:underline">Paket Wisata Tumpak Sewu</a><a href="/paket-wisata-kawah-ijen/" class="hover:text-brand-800 hover:underline">Paket Wisata Kawah Ijen</a><a href="/paket-wisata-bromo-tumpak-sewu-ijen/" class="hover:text-brand-800 hover:underline">Tour Bromo - Sewu - Ijen</a><a href="/paket-wisata-pantai-selatan-malang/" class="hover:text-brand-800 hover:underline">Wisata Pantai Selatan Malang</a><a href="/paket-wisata-ranu-regulo/" class="hover:text-brand-800 hover:underline">Ranu Regulo Semeru</a></nav></div></div><div class="mx-auto mt-8 max-w-7xl border-t border-slate-200 pt-5 text-xs text-slate-600 sm:text-sm"><p>© <span>2026</span> Gunz Travel. All rights reserved.</p></div></footer><div class="fixed inset-x-0 bottom-0 z-50 border-t border-slate-200 bg-white/95 px-3 py-2.5 shadow-2xl backdrop-blur-sm md:hidden"><div class="mx-auto flex max-w-md items-center gap-2"><a href="https://wa.me/6281805093192?text=Halo%20Gunz%20Travel%2C%20saya%20ingin%20bertanya%20tentang%20layanan%20travel%2C%20sewa%20mobil%2C%20atau%20paket%20wisata." target="_blank" rel="noopener" class="cta-glow flex min-h-[44px] flex-1 items-center justify-center gap-2 rounded-xl bg-brand-500 px-4 py-2.5 text-sm font-black text-ink-900 transition hover:bg-ink-900 hover:text-white"><svg class="svg-inline--fa fa-whatsapp text-lg" data-prefix="fab" data-icon="whatsapp" role="img" viewBox="0 0 448 512" aria-hidden="true"><path class="" fill="currentColor" d="M380.9 97.1c-41.9-42-97.7-65.1-157-65.1-122.4 0-222 99.6-222 222 0 39.1 10.2 77.3 29.6 111L0 480 117.7 449.1c32.4 17.7 68.9 27 106.1 27l.1 0c122.3 0 224.1-99.6 224.1-222 0-59.3-25.2-115-67.1-157zm-157 341.6c-33.2 0-65.7-8.9-94-25.7l-6.7-4-69.8 18.3 18.6-68.1-4.4-7c-18.5-29.4-28.2-63.3-28.2-98.2 0-101.7 82.8-184.5 184.6-184.5 49.3 0 95.6 19.2 130.4 54.1s56.2 81.2 56.1 130.5c0 101.8-84.9 184.6-186.6 184.6zM325.1 300.5c-5.5-2.8-32.8-16.2-37.9-18-5.1-1.9-8.8-2.8-12.5 2.8s-14.3 18-17.6 21.8c-3.2 3.7-6.5 4.2-12 1.4-32.6-16.3-54-29.1-75.5-66-5.7-9.8 5.7-9.1 16.3-30.3 1.8-3.7 .9-6.9-.5-9.7s-12.5-30.1-17.1-41.2c-4.5-10.8-9.1-9.3-12.5-9.5-3.2-.2-6.9-.2-10.6-.2s-9.7 1.4-14.8 6.9c-5.1 5.6-19.4 19-19.4 46.3s19.9 53.7 22.6 57.4c2.8 3.7 39.1 59.7 94.8 83.8 35.2 15.2 49 16.5 66.6 13.9 10.7-1.6 32.8-13.4 37.4-26.4s4.6-24.1 3.2-26.4c-1.3-2.5-5-3.9-10.5-6.6z"></path></svg><span>Chat WhatsApp</span></a><a href="tel:+6281805093192" class="flex min-h-[44px] shrink-0 items-center justify-center gap-1.5 rounded-xl border border-slate-300 bg-white px-4 py-2.5 text-sm font-extrabold text-slate-900 transition hover:bg-slate-100"><svg class="svg-inline--fa fa-phone text-xs text-brand-800" data-prefix="fas" data-icon="phone" role="img" viewBox="0 0 512 512" aria-hidden="true"><path class="" fill="currentColor" d="M160.2 25C152.3 6.1 131.7-3.9 112.1 1.4l-5.5 1.5c-64.6 17.6-119.8 80.2-103.7 156.4 37.1 175 174.8 312.7 349.8 349.8 76.3 16.2 138.8-39.1 156.4-103.7l1.5-5.5c5.4-19.7-4.7-40.3-23.5-48.1l-97.3-40.5c-16.5-6.9-35.6-2.1-47 11.8l-38.6 47.2C233.9 335.4 177.3 277 144.8 205.3L189 169.3c13.9-11.3 18.6-30.4 11.8-47L160.2 25z"></path></svg><span>Telepon</span></a></div></div></div></div></div>
+  
+
+</body></html>
