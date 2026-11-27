@@ -20,7 +20,7 @@ export const blogPosts = [
         heading: 'Estimasi Waktu Tempuh Malang ke Bandara Juanda',
         paragraphs: [
           'Lewat Tol Malang-Pandaan dan Tol Gempol-Waru, waktu tempuh normal dari pusat Kota Malang menuju Bandara Internasional Juanda berkisar 1,5 hingga 2,5 jam. Namun pada jam berangkat kerja (06.30-09.00 WIB), akhir pekan, atau musim hujan, kepadatan di pintu keluar tol Waru dan area Aloha bisa menambah waktu tempuh 30 hingga 60 menit.',
-          'Jika Anda menggunakan layanan travel door to door reguler, perhitungkan pula waktu penjemputan penumpang lain sekitar 30 hingga 45 menit sebelum mobil masuk gerbang tol.',
+          'Jika Anda menggunakan layanan travel reguler (jemput di alamat masing-masing penumpang), perhitungkan pula waktu penjemputan sekitar 30 hingga 45 menit sebelum mobil masuk gerbang tol.',
         ],
       },
       {

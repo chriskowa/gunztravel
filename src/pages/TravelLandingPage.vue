@@ -82,7 +82,7 @@ const resolvedPricingOptions = computed(() => {
   return [
     {
       tag: t('Reguler Per Kursi', 'Shared Shuttle'),
-      name: t('Travel Reguler Door to Door', 'Door-to-Door Shared Shuttle'),
+      name: t('Travel Reguler (Antar Jemput Alamat)', 'Direct Shared Shuttle'),
       price: props.priceFrom,
       desc: t(
         'Dijemput di alamat Malang/Batu/Singosari dan diantar langsung ke titik tujuan.',
@@ -141,7 +141,7 @@ const faqs = computed(() => {
   return [
     {
       q: 'Apakah ini travel reguler atau private?',
-      a: 'Tersedia keduanya. Reguler dihitung per kursi (door to door), sedangkan private (carter drop) satu mobil khusus Anda dengan jam berangkat fleksibel.',
+      a: 'Tersedia keduanya. Reguler dihitung per kursi (dijemput langsung di alamat), sedangkan private (carter drop) satu mobil khusus Anda dengan jam berangkat bebas.',
     },
     {
       q: 'Apakah bisa jemput di Malang, Batu, atau Singosari?',
@@ -323,7 +323,7 @@ onUnmounted(() => {
             <div class="absolute inset-0 bg-gradient-to-t from-ink-900/75 via-ink-900/15 to-transparent" />
             <div class="absolute inset-x-0 bottom-0 p-4 text-white sm:p-6">
               <span class="inline-block rounded-xl bg-brand-500 px-3 py-1 text-xs font-extrabold text-ink-900">
-                {{ t('Via Tol · Door to Door', 'Toll Road · Door to Door') }}
+                {{ t('Via Tol · Jemput Alamat', 'Via Toll Road · Direct Pickup') }}
               </span>
               <p class="mt-2 text-lg font-black leading-snug sm:text-2xl">{{ routeLabel }}</p>
               <p class="mt-0.5 text-xs text-slate-200 sm:text-sm">{{ t('Mulai', 'From') }} {{ priceFrom }}</p>
@@ -333,7 +333,7 @@ onUnmounted(() => {
           <div v-else class="relative w-full overflow-hidden rounded-2xl border border-slate-200 bg-ink-900 p-6 text-white shadow-soft sm:p-8">
             <span class="inline-flex items-center gap-2 rounded-xl bg-brand-500 px-3 py-1 text-xs font-extrabold text-ink-900">
               <font-awesome-icon :icon="faVanShuttle" />
-              {{ t('Layanan Travel Door to Door', 'Door-to-Door Travel') }}
+              {{ t('Travel Antar Jemput Alamat', 'Direct Shuttle Transfer') }}
             </span>
             <h2 class="mt-4 text-xl font-black leading-snug sm:text-3xl">{{ routeLabel }}</h2>
             <p class="mt-2.5 text-sm leading-6 text-slate-300">

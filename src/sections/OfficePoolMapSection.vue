@@ -28,8 +28,8 @@ const resolvedSubtitle = computed(
   () =>
     props.subtitle ||
     t(
-      'Berlokasi di pusat Kota Malang (Klojen), dekat Stasiun Malang Kota Baru. Siap jemput door to door di Malang, Batu, dan Singosari.',
-      'Centrally located in Klojen, Malang near Malang Kota Baru Station. Door-to-door pickup across Malang, Batu, and Singosari.',
+      'Berlokasi di pusat Kota Malang (Klojen), dekat Stasiun Malang Kota Baru. Siap jemput langsung ke rumah, hotel, atau stasiun di Malang, Batu, dan Singosari.',
+      'Centrally located in Klojen, Malang near Malang Kota Baru Station. Direct hotel, station, and home pickup across Malang, Batu, and Singosari.',
     ),
 )
 

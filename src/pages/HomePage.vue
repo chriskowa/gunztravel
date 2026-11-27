@@ -67,7 +67,7 @@ const services = computed(() => [
     tier: t('Prioritas #1', 'Core #1'),
     primary: true,
     title: t('Travel Malang Juanda 24 Jam', 'Malang – Juanda Airport 24h'),
-    desc: t('Antar jemput bandara door to door via tol sesuai jadwal takeoff/landing pesawat Anda.', 'Door-to-door airport shuttle via toll road synced to your flight schedule.'),
+    desc: t('Jemput langsung di rumah, hotel, atau stasiun via tol sesuai jadwal takeoff/landing pesawat Anda.', 'Direct airport shuttle via toll road synced to your flight schedule.'),
     cta: t('Cek jadwal bandara', 'Airport schedule'),
     url: '/travel-malang-juanda/',
   },
@@ -76,7 +76,7 @@ const services = computed(() => [
     tier: t('Prioritas #1', 'Core #1'),
     primary: true,
     title: t('Travel Malang Surabaya', 'Malang – Surabaya Shuttle'),
-    desc: t('Perjalanan harian door to door untuk kerja, keluarga, stasiun, dan bisnis mulai Rp150.000.', 'Daily door-to-door intercity shuttle for work, train stations, or business.'),
+    desc: t('Antar jemput alamat harian via tol untuk kerja, keluarga, stasiun, dan bisnis mulai Rp150.000.', 'Daily intercity direct shuttle for work, train stations, or business.'),
     cta: t('Lihat rute Surabaya', 'Surabaya route'),
     url: '/travel-malang-surabaya/',
   },
@@ -200,7 +200,7 @@ const faqs = computed(() =>
         { q: 'How do I book?', a: 'Use the Quick Booking form above or tap Chat WhatsApp. Share your travel date, pickup point, destination, and group size — our admin responds quickly.' },
       ]
     : [
-        { q: 'Apakah Gunz Travel melayani travel Malang Juanda 24 jam?', a: 'Ya. Penjemputan menyesuaikan jam penerbangan Anda dengan layanan antar jemput door to door 24 jam by reservation.' },
+        { q: 'Apakah Gunz Travel melayani travel Malang Juanda 24 jam?', a: 'Ya. Penjemputan menyesuaikan jam penerbangan Anda, langsung dijemput dari rumah, hotel, atau stasiun 24 jam by reservation.' },
         { q: 'Apakah tersedia sewa mobil lepas kunci di Malang?', a: 'Ya, tersedia Honda Brio, Daihatsu Ayla, Avanza, dan Innova untuk sewa lepas kunci (S&K verifikasi KTP/SIM berlaku) maupun dengan driver. Tarif mulai 300 ribuan, silakan langsung Call atau WhatsApp untuk detail.' },
         { q: 'Apakah bisa pesan paket wisata Bromo, B29, Tumpak Sewu, dan Kawah Ijen sekaligus?', a: 'Bisa. Tersedia paket one-day maupun kombinasi 2H1M–3H2M dengan driver berpengalaman, pilihan antar-jemput Malang atau Surabaya, hingga drop Pelabuhan Ketapang / Bali.' },
         { q: 'Bagaimana cara pemesanan paling cepat?', a: 'Isi form cek ketersediaan di atas atau klik tombol WhatsApp. Kirim tanggal, titik jemput, tujuan, dan jumlah penumpang — admin segera mengonfirmasi jadwal & tarif.' },
@@ -259,8 +259,8 @@ onMounted(() => {
       '@type': 'OfferCatalog',
       name: 'Travel, Sewa Mobil & Paket Wisata Jawa Timur',
       itemListElement: [
-        { '@type': 'OfferCatalog', name: 'Travel Malang Juanda 24 Jam', itemListElement: [{ '@type': 'Offer', itemOffered: { '@type': 'Service', name: 'Travel Malang Juanda', description: 'Antar jemput Malang ke Bandara Juanda 24 jam door to door' } }] },
-        { '@type': 'OfferCatalog', name: 'Travel Malang Surabaya', itemListElement: [{ '@type': 'Offer', itemOffered: { '@type': 'Service', name: 'Travel Malang Surabaya', description: 'Travel Malang Surabaya door to door mulai Rp150.000' } }] },
+        { '@type': 'OfferCatalog', name: 'Travel Malang Juanda 24 Jam', itemListElement: [{ '@type': 'Offer', itemOffered: { '@type': 'Service', name: 'Travel Malang Juanda', description: 'Antar jemput langsung dari rumah, hotel, atau stasiun Malang ke Bandara Juanda 24 jam via tol' } }] },
+        { '@type': 'OfferCatalog', name: 'Travel Malang Surabaya', itemListElement: [{ '@type': 'Offer', itemOffered: { '@type': 'Service', name: 'Travel Malang Surabaya', description: 'Travel Malang Surabaya jemput langsung di alamat mulai Rp150.000 via tol' } }] },
         { '@type': 'OfferCatalog', name: 'Sewa Mobil Malang', itemListElement: [{ '@type': 'Offer', itemOffered: { '@type': 'Service', name: 'Sewa Mobil Malang', description: 'Rental mobil Malang lepas kunci & dengan driver: Brio, Ayla, Avanza, Innova, Alphard, Hiace, Elf' } }] },
         { '@type': 'OfferCatalog', name: 'Paket Wisata Bromo, B29, Tumpak Sewu & Kawah Ijen', itemListElement: [{ '@type': 'Offer', itemOffered: { '@type': 'Service', name: 'East Java Tour Package', description: 'Paket wisata Bromo, Puncak B29 Lumajang, Tumpak Sewu, Kawah Ijen Blue Fire, Pantai Selatan Malang, dan Ranu Regulo' } }] },
       ],
@@ -306,8 +306,8 @@ onUnmounted(() => {
                   <dd class="mt-1">
                     {{
                       t(
-                        'Pilih Travel Reguler door to door mulai Rp150.000/kursi. Praktis dijemput dari rumah/hotel tanpa perlu ganti kendaraan.',
-                        'Book our Door-to-Door Shared Shuttle from IDR 150k/seat — convenient pickup directly from your hotel or home.',
+                        'Pilih Travel Reguler mulai Rp150.000/kursi. Praktis dijemput langsung dari rumah atau hotel tanpa perlu ganti kendaraan.',
+                        'Book our Shared Shuttle from IDR 150k/seat — convenient pickup directly from your hotel or home.',
                       )
                     }}
                   </dd>

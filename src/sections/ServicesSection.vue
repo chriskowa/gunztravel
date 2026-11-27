@@ -25,7 +25,7 @@ defineProps({
           </h2>
         </div>
         <p class="mt-2 hidden max-w-md text-sm leading-6 text-slate-600 sm:mt-0 sm:block">
-          {{ t('Layanan inti kami adalah transportasi door to door & rental armada dari Malang; paket wisata tersedia sebagai layanan pelengkap di bawah.', 'Our core business is Malang door-to-door shuttle & car rental, complemented by East Java tour packages below.') }}
+          {{ t('Layanan inti kami adalah antar jemput bandara, travel antar kota & sewa mobil di Malang; paket wisata tersedia sebagai layanan pelengkap di bawah.', 'Our core business is airport transfers, intercity shuttles & Malang car rental, complemented by East Java tour packages below.') }}
         </p>
       </div>
 

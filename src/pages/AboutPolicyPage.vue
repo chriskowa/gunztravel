@@ -36,7 +36,7 @@ onMounted(() => {
           url: canonicalUrl,
           name: 'Tentang Gunz Travel Malang, Kebijakan Pemesanan & Privasi',
           description:
-            'Informasi resmi Gunz Travel Malang: profil layanan travel door to door Malang-Juanda, sewa mobil, kebijakan pemesanan & penjadwalan ulang, serta kebijakan privasi pelanggan.',
+            'Informasi resmi Gunz Travel Malang: profil layanan travel antar jemput Malang-Juanda, sewa mobil, kebijakan pemesanan & penjadwalan ulang, serta kebijakan privasi pelanggan.',
           breadcrumbId,
         }),
         '@type': 'AboutPage',
@@ -76,7 +76,7 @@ onUnmounted(() => {
         <p class="mt-3 max-w-3xl text-sm leading-6 text-slate-600 sm:mt-4 sm:text-lg sm:leading-7">
           {{
             t(
-              'Gunz Travel adalah penyedia jasa transportasi darat dari Kota Malang yang melayani travel door to door Malang – Bandara Juanda & Surabaya, sewa mobil lepas kunci maupun dengan driver, serta perjalanan wisata Jawa Timur.',
+              'Gunz Travel adalah penyedia jasa transportasi darat dari Kota Malang yang melayani travel antar jemput alamat Malang – Bandara Juanda & Surabaya, sewa mobil lepas kunci maupun dengan driver, serta perjalanan wisata Jawa Timur.',
               'Gunz Travel is a Malang-based ground transport operator providing 24/7 Malang – Juanda Airport & Surabaya shuttles, self-drive or chauffeur car rentals, and custom East Java tour transport.',
             )
           }}

@@ -270,7 +270,7 @@ export const toursData = {
       includes: [
         'Transportasi PP ber-AC dengan driver berpengalaman',
         'BBM, tol, dan parkir selama perjalanan',
-        'Penjemputan door to door Malang / Batu / Surabaya',
+        'Penjemputan langsung di alamat / hotel Malang, Batu, atau Surabaya',
         'Koordinasi ojek lokal atau Jeep resmi Desa Argosari',
         'Rekomendasi jadwal terbaik sesuai kondisi cuaca',
       ],
