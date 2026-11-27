@@ -3,81 +3,161 @@ import { computed, onUnmounted, ref, watchEffect } from 'vue'
 import { useRoute } from 'vue-router'
 import { faWhatsapp } from '@fortawesome/free-brands-svg-icons'
 import {
-  faBolt,
   faBus,
   faCircleCheck,
   faClock,
   faHeadset,
   faLocationDot,
-  faShieldHalved,
   faTicket,
   faUserGroup,
   faVanShuttle,
 } from '@fortawesome/free-solid-svg-icons'
+import { fleets } from '../data/fleets'
+import { useLang } from '../composables/useLang'
+import FleetSection from '../sections/FleetSection.vue'
+import OfficePoolMapSection from '../sections/OfficePoolMapSection.vue'
 import QuickBookingSection from '../sections/QuickBookingSection.vue'
 import StepsSection from '../sections/StepsSection.vue'
+
+const { isEn, t } = useLang()
 
 const props = defineProps({
   title: { type: String, required: true },
   subtitle: { type: String, required: true },
   routeLabel: { type: String, required: true },
+  bookingService: { type: String, default: 'Travel Malang Juanda' },
   priceFrom: { type: String, required: true },
+  pricingOptions: { type: Array, default: () => [] },
   pickupAreas: { type: Array, required: true },
   dropAreas: { type: Array, required: true },
   schedule: { type: Array, required: true },
   notes: { type: Array, default: () => [] },
   heroImage: { type: String, default: '' },
+  gallery: { type: Array, default: () => [] },
   faqs: { type: Array, default: () => [] },
 })
 
 const phone = '6281805093192'
 const heroImageOk = ref(true)
-
 const showHeroImage = computed(() => Boolean(props.heroImage) && heroImageOk.value)
 
 const waHref = computed(() => {
-  const text = `Halo Gunz Travel, saya ingin booking ${props.routeLabel}.`
+  const text = isEn.value
+    ? `Hello Gunz Travel, I would like to check seat availability and rates for ${props.routeLabel}.`
+    : `Halo Gunz Travel, saya ingin cek ketersediaan kursi & booking ${props.routeLabel}.`
   return `https://wa.me/${phone}?text=${encodeURIComponent(text)}`
 })
 
+function waOption(optName) {
+  const text = isEn.value
+    ? `Hello Gunz Travel, I would like to inquire about rates & schedule for ${optName} (${props.routeLabel}).`
+    : `Halo Gunz Travel, saya ingin tanya harga & jadwal ${optName} (${props.routeLabel}).`
+  return `https://wa.me/${phone}?text=${encodeURIComponent(text)}`
+}
+
 function sendBooking(booking) {
-  const message = [
-    `Halo Gunz Travel, saya ingin cek harga untuk ${props.routeLabel}.`,
-    `Layanan: ${booking.service}`,
-    `Armada: ${booking.car}`,
-    `Tanggal: ${booking.date || '-'}`,
-    `Jumlah penumpang: ${booking.passengers || '-'}`,
-    `Tujuan: ${booking.destination || '-'}`,
-    'Titik jemput: ',
-    'Jam jemput: ',
-  ].join('\n')
+  const message = isEn.value
+    ? [
+        `Hello Gunz Travel, I would like to book ${props.routeLabel}.`,
+        `Service: ${booking.service}`,
+        `Pickup point: ${booking.pickup || '-'}`,
+        `Destination: ${booking.destination || '-'}`,
+        `Date: ${booking.date || '-'}`,
+        `Passengers: ${booking.passengers || '-'} pax`,
+      ].join('\n')
+    : [
+        `Halo Gunz Travel, saya ingin cek ketersediaan & harga untuk ${props.routeLabel}.`,
+        `Layanan: ${booking.service}`,
+        `Jemput: ${booking.pickup || '-'}`,
+        `Tujuan: ${booking.destination || '-'}`,
+        `Tanggal: ${booking.date || '-'}`,
+        `Penumpang: ${booking.passengers || '-'} orang`,
+      ].join('\n')
 
   window.open(`https://wa.me/${phone}?text=${encodeURIComponent(message)}`, '_blank', 'noopener')
 }
 
-const faqs = computed(() => {
-  if (props.faqs && props.faqs.length > 0) return props.faqs
+const resolvedPricingOptions = computed(() => {
+  if (props.pricingOptions?.length) return props.pricingOptions
   return [
     {
-      q: 'Apakah ini travel reguler atau private?',
-      a: 'Bisa keduanya. Untuk reguler menyesuaikan jadwal dan ketersediaan seat. Untuk private (charter) bisa lebih fleksibel.',
+      tag: t('Reguler Per Kursi', 'Shared Shuttle'),
+      name: t('Travel Reguler Door to Door', 'Door-to-Door Shared Shuttle'),
+      price: props.priceFrom,
+      desc: t(
+        'Dijemput di alamat Malang/Batu/Singosari dan diantar langsung ke titik tujuan.',
+        'Doorstep pickup in Malang/Batu/Singosari directly to your drop point via toll road.',
+      ),
+      features: isEn.value
+        ? ['Toll road included', 'Experienced driver', 'Scheduled departure slots']
+        : ['Via jalan tol', 'Driver berpengalaman', 'Berangkat sesuai slot jadwal'],
     },
     {
-      q: 'Jemputnya di mana?',
-      a: 'Jemput bisa di rumah, hotel, stasiun, terminal, atau titik lain sesuai kesepakatan dan rute.',
-    },
-    {
-      q: 'Bagasi boleh bawa berapa?',
-      a: 'Menyesuaikan unit dan jumlah penumpang. Chat admin untuk konfirmasi bagasi (koper, box, dll).',
-    },
-    {
-      q: 'Cara booking?',
-      a: 'Klik tombol WhatsApp, kirim tanggal, jam, titik jemput, tujuan, dan jumlah penumpang. Admin akan konfirmasi ketersediaan & harga.',
+      tag: t('Private / Rombongan', 'Private Charter'),
+      name: t('Carter Drop Private Mobil', 'Private Car Drop-off Charter'),
+      price: t('Mulai Rp450.000/mobil', 'From IDR 450k / car'),
+      desc: t(
+        'Satu unit khusus untuk keluarga atau tamu dinas. Bebas atur jam jemput tanpa gabung penumpang lain.',
+        'Dedicated private vehicle for families or business guests with custom departure time.',
+      ),
+      features: isEn.value
+        ? ['Choose your pickup time', 'All-in driver + fuel + toll', 'Avanza, Innova, Hiace options']
+        : ['Bebas pilih jam berangkat', 'Include driver, BBM & tol', 'Pilihan Avanza, Innova, Hiace'],
     },
   ]
 })
 
-/* ── SEO: JSON-LD structured data ── */
+const resolvedGallery = computed(() => {
+  if (props.gallery?.length) return props.gallery
+  return [
+    { src: '/innova.webp', alt: `${props.title} - Armada Innova Reborn`, caption: t('Toyota Innova Reborn Nyaman & Bersih', 'Clean & Comfortable Toyota Innova Reborn') },
+    { src: '/hiace-premio.webp', alt: `${props.title} - Armada Hiace Premio`, caption: t('Hiace Premio untuk Rombongan & Keluarga', 'Hiace Premio for Groups & Families') },
+    { src: '/images/hero/juanda-airport.webp', alt: t('Layanan Antar Jemput Bandara Juanda', 'Juanda Airport Shuttle Service'), caption: t('Antar Jemput Bandara Juanda Terminal 1 & 2', 'Juanda Airport Terminal 1 & 2 Transfers') },
+  ]
+})
+
+const faqs = computed(() => {
+  if (props.faqs && props.faqs.length > 0 && !isEn.value) return props.faqs
+  if (isEn.value) {
+    return [
+      {
+        q: 'Are both shared shuttle and private charter available?',
+        a: 'Yes. Shared travel charges per seat (door to door), while Private Charter reserves one whole vehicle with flexible departure timing.',
+      },
+      {
+        q: 'Do you pick up from hotels, train stations, Malang, Batu & Singosari?',
+        a: 'Yes. Door-to-door pickup covers Malang city center, Batu, Singosari, Lawang, hotels, and Malang train stations.',
+      },
+      {
+        q: 'How much luggage is allowed?',
+        a: 'Standard cabin luggage + medium suitcase per seat is fine. Let our WhatsApp admin know if you bring oversized bags so we assign a larger trunk.',
+      },
+      {
+        q: 'How do I check seat availability and book?',
+        a: 'Message us on WhatsApp or submit the Quick Booking form with your date, flight/train time, pickup address, and number of passengers.',
+      },
+    ]
+  }
+  return [
+    {
+      q: 'Apakah ini travel reguler atau private?',
+      a: 'Tersedia keduanya. Reguler dihitung per kursi (door to door), sedangkan private (carter drop) satu mobil khusus Anda dengan jam berangkat fleksibel.',
+    },
+    {
+      q: 'Apakah bisa jemput di Malang, Batu, atau Singosari?',
+      a: 'Bisa. Penjemputan melayani area Malang Kota, Singosari, Lawang, Karangploso, Batu, hotel, stasiun, atau titik lain sesuai kesepakatan.',
+    },
+    {
+      q: 'Berapa kapasitas bagasi yang diperbolehkan?',
+      a: 'Menyesuaikan unit dan jumlah penumpang. Jika membawa banyak koper besar, informasikan ke admin via WhatsApp agar unit disesuaikan.',
+    },
+    {
+      q: 'Bagaimana cara cek ketersediaan kursi dan booking?',
+      a: 'Klik tombol WhatsApp, kirim tanggal, jam pesawat/kereta, titik jemput, dan jumlah penumpang. Admin akan konfirmasi ketersediaan dan tarif final.',
+    },
+  ]
+})
+
 const route = useRoute()
 
 function setJsonLd(id, data) {
@@ -97,44 +177,50 @@ function removeJsonLd(id) {
 
 watchEffect(() => {
   const baseUrl = 'https://gunztravel.com'
+  const cleanPath = route.path === '/' ? '/' : route.path.endsWith('/') ? route.path : `${route.path}/`
+  const canonicalUrl = `${baseUrl}${cleanPath}`
 
   setJsonLd('ld-service', {
     '@context': 'https://schema.org',
     '@type': 'Service',
-    serviceType: props.title,
     name: props.title,
     description: props.subtitle,
-    provider: { '@type': 'TravelAgency', name: 'Gunz Travel' },
+    serviceType: props.routeLabel,
+    provider: { '@id': 'https://gunztravel.com/#organization' },
+    mainEntityOfPage: {
+      '@type': 'WebPage',
+      '@id': `${canonicalUrl}#webpage`,
+      url: canonicalUrl,
+      isPartOf: { '@id': 'https://gunztravel.com/#website' },
+    },
     areaServed: [...props.pickupAreas, ...props.dropAreas],
     offers: {
       '@type': 'Offer',
-      price: '150000',
+      price: props.priceFrom.replace(/[^0-9]/g, '') || '150000',
       priceCurrency: 'IDR',
-      priceSpecification: {
-        '@type': 'UnitPriceSpecification',
-        price: '150000',
-        priceCurrency: 'IDR',
-        unitText: 'orang',
-      },
+      availability: 'https://schema.org/InStock',
+      url: canonicalUrl,
     },
   })
 
-  setJsonLd('ld-faq', {
-    '@context': 'https://schema.org',
-    '@type': 'FAQPage',
-    mainEntity: faqs.value.map((f) => ({
-      '@type': 'Question',
-      name: f.q,
-      acceptedAnswer: { '@type': 'Answer', text: f.a },
-    })),
-  })
+  if (faqs.value.length > 0) {
+    setJsonLd('ld-faq', {
+      '@context': 'https://schema.org',
+      '@type': 'FAQPage',
+      mainEntity: faqs.value.map((f) => ({
+        '@type': 'Question',
+        name: f.q,
+        acceptedAnswer: { '@type': 'Answer', text: f.a },
+      })),
+    })
+  }
 
   setJsonLd('ld-breadcrumb', {
     '@context': 'https://schema.org',
     '@type': 'BreadcrumbList',
     itemListElement: [
       { '@type': 'ListItem', position: 1, name: 'Home', item: baseUrl + '/' },
-      { '@type': 'ListItem', position: 2, name: props.title, item: baseUrl + route.path },
+      { '@type': 'ListItem', position: 2, name: props.title, item: canonicalUrl },
     ],
   })
 })
@@ -147,114 +233,120 @@ onUnmounted(() => {
 </script>
 
 <template>
-  <main id="home">
+  <main id="home" class="overflow-x-hidden">
+    <!-- Hero Section -->
     <section class="hero-grid overflow-hidden bg-white">
-      <div class="mx-auto grid max-w-7xl gap-10 px-4 py-12 lg:grid-cols-[1.05fr_0.95fr] lg:px-6 lg:py-20">
+      <div class="mx-auto grid max-w-7xl gap-8 px-4 py-8 sm:px-6 lg:grid-cols-[1.08fr_0.92fr] lg:px-8 lg:py-16">
         <div class="flex flex-col justify-center">
-          <div class="mb-6 flex flex-wrap items-center gap-2">
-            <span class="inline-flex items-center gap-2 rounded-full bg-brand-50 px-4 py-2 text-xs font-extrabold text-brand-800">
-              <font-awesome-icon :icon="faBolt" />
-              Respon cepat
-            </span>
-            <span class="inline-flex items-center gap-2 rounded-full bg-amber-50 px-4 py-2 text-xs font-extrabold text-amber-800">
-              <font-awesome-icon :icon="faClock" />
-              24 jam by reservation
-            </span>
-            <span class="inline-flex items-center gap-2 rounded-full bg-slate-100 px-4 py-2 text-xs font-extrabold text-slate-700">
-              <font-awesome-icon :icon="faShieldHalved" />
-              Driver berpengalaman
-            </span>
-          </div>
+          <p class="text-xs font-extrabold uppercase tracking-[0.16em] text-brand-700">
+            {{ routeLabel }} · {{ t('Mulai', 'From') }} {{ priceFrom }}
+          </p>
 
-          <h1 class="max-w-3xl text-4xl font-black leading-tight tracking-tight text-slate-950 sm:text-5xl lg:text-6xl">
+          <h1 class="mt-2 max-w-3xl text-2xl font-black leading-tight tracking-tight text-slate-950 sm:text-4xl lg:text-5xl">
             {{ title }}
           </h1>
 
-          <p class="mt-5 max-w-2xl text-base leading-8 text-slate-600 sm:text-lg">
+          <p class="mt-3 max-w-2xl text-sm leading-6 text-slate-600 sm:mt-4 sm:text-lg sm:leading-7">
             {{ subtitle }}
           </p>
 
-          <div class="mt-7 flex flex-wrap gap-3">
-            <div class="rounded-full border border-slate-200 bg-white px-5 py-3 text-sm font-extrabold text-slate-800">
-              Rute: {{ routeLabel }}
-            </div>
-            <div class="rounded-full border border-slate-200 bg-white px-5 py-3 text-sm font-extrabold text-slate-800">
-              Mulai {{ priceFrom }}
-            </div>
-            <div class="rounded-full border border-slate-200 bg-white px-5 py-3 text-sm font-extrabold text-slate-800">
-              Door to door (sesuai kesepakatan)
-            </div>
-          </div>
-
-          <div class="mt-9 flex flex-col gap-3 sm:flex-row sm:items-center">
+          <div class="mt-6 flex flex-col gap-2.5 sm:flex-row sm:items-center">
+            <!-- Desktop primary WA CTA -->
             <a
               :href="waHref"
               target="_blank"
               rel="noopener"
-              class="cta-glow inline-flex items-center justify-center rounded-full bg-brand-500 px-7 py-4 text-base font-extrabold text-ink-900 transition hover:bg-ink-900 hover:text-white"
+              class="cta-glow hidden min-h-[48px] items-center justify-center gap-2 rounded-xl bg-brand-500 px-6 py-3 text-sm font-extrabold text-ink-900 transition hover:bg-ink-900 hover:text-white md:inline-flex"
             >
-              Booking via WhatsApp
+              <font-awesome-icon :icon="faWhatsapp" class="text-lg" />
+              {{ t('Cek Kursi via WhatsApp', 'Check Seats on WhatsApp') }}
             </a>
+            <!-- Mobile quick scroll action (avoids duplicate WA button alongside bottom sticky bar) -->
             <a
               href="#cek-harga"
-              class="inline-flex items-center justify-center rounded-full border border-slate-300 bg-white px-7 py-4 text-base font-extrabold text-slate-800 transition hover:border-brand-700 hover:bg-brand-50 hover:text-brand-800"
+              class="inline-flex min-h-[46px] items-center justify-center rounded-xl bg-brand-500 px-6 py-3 text-sm font-extrabold text-ink-900 transition hover:bg-ink-900 hover:text-white md:hidden"
             >
-              Cek harga cepat
+              {{ t('Cek Jadwal & Kursi', 'Check Schedule & Seats') }}
+            </a>
+            <a
+              href="#harga-travel"
+              class="inline-flex min-h-[46px] items-center justify-center rounded-xl border border-slate-300 bg-white px-5 py-3 text-sm font-extrabold text-slate-900 transition hover:bg-slate-50"
+            >
+              {{ t('Lihat Pilihan Tarif', 'View Rates & Charter') }}
             </a>
           </div>
 
-          <div class="mt-10 grid gap-3 sm:grid-cols-3">
-            <div class="rounded-3xl border border-slate-200 bg-white p-4 shadow-sm">
-              <div class="flex items-center gap-2 text-sm font-extrabold text-slate-900">
+          <div class="mt-6 grid grid-cols-3 gap-2.5 sm:gap-3">
+            <div class="rounded-2xl border border-slate-200 bg-white p-3 sm:p-4">
+              <div class="flex items-center gap-1.5 text-xs font-extrabold text-slate-900 sm:text-sm">
                 <font-awesome-icon class="text-brand-700" :icon="faTicket" />
-                Harga transparan
+                <span class="truncate">{{ t('Transparan', 'Clear Rates') }}</span>
               </div>
-              <p class="mt-2 text-xs leading-6 text-slate-600">Admin jelaskan biaya sesuai rute & titik jemput.</p>
+              <p class="mt-1 hidden text-xs leading-5 text-slate-600 sm:block">
+                {{ t('Tanpa biaya tersembunyi sesuai titik jemput.', 'Clear fare matched to your pickup zone.') }}
+              </p>
             </div>
-            <div class="rounded-3xl border border-slate-200 bg-white p-4 shadow-sm">
-              <div class="flex items-center gap-2 text-sm font-extrabold text-slate-900">
-                <font-awesome-icon class="text-slate-700" :icon="faUserGroup" />
-                Seat tersedia
+            <div class="rounded-2xl border border-slate-200 bg-white p-3 sm:p-4">
+              <div class="flex items-center gap-1.5 text-xs font-extrabold text-slate-900 sm:text-sm">
+                <font-awesome-icon class="text-brand-700" :icon="faVanShuttle" />
+                <span class="truncate">{{ t('Nyaman', 'Comfortable') }}</span>
               </div>
-              <p class="mt-2 text-xs leading-6 text-slate-600">Bisa reguler atau private sesuai kebutuhan.</p>
+              <p class="mt-1 hidden text-xs leading-5 text-slate-600 sm:block">
+                {{ t('Unit bersih & terawat (Avanza, Innova, Hiace).', 'Clean well-maintained MPV & Hiace fleet.') }}
+              </p>
             </div>
-            <div class="rounded-3xl border border-slate-200 bg-white p-4 shadow-sm">
-              <div class="flex items-center gap-2 text-sm font-extrabold text-slate-900">
-                <font-awesome-icon class="text-amber-500" :icon="faHeadset" />
-                Dibantu admin
+            <div class="rounded-2xl border border-slate-200 bg-white p-3 sm:p-4">
+              <div class="flex items-center gap-1.5 text-xs font-extrabold text-slate-900 sm:text-sm">
+                <font-awesome-icon class="text-brand-700" :icon="faHeadset" />
+                <span class="truncate">{{ t('Respon Cepat', 'Fast Admin') }}</span>
               </div>
-              <p class="mt-2 text-xs leading-6 text-slate-600">Rekomendasi jam berangkat & titik jemput.</p>
+              <p class="mt-1 hidden text-xs leading-5 text-slate-600 sm:block">
+                {{ t('Admin standby 24 jam bantu jadwal penerbangan.', '24/7 WhatsApp support for flight schedules.') }}
+              </p>
             </div>
           </div>
         </div>
 
-        <div class="relative flex items-center justify-center">
-          <div class="absolute -right-12 -top-10 h-56 w-56 rounded-full bg-brand-100 blur-3xl"></div>
-          <div class="absolute -bottom-10 -left-10 h-52 w-52 rounded-full bg-amber-100 blur-3xl"></div>
-          
-          <!-- Full-view Image wrapper (no card style) -->
-          <div v-if="showHeroImage" class="relative w-full overflow-hidden rounded-[2rem] shadow-lg transition-all duration-300 hover:scale-[1.01]">
+        <div class="flex items-center">
+          <div v-if="showHeroImage" class="relative w-full overflow-hidden rounded-2xl shadow-soft">
             <img
               :src="$asset(heroImage)"
-              :alt="`Armada ${title} - Gunz Travel Malang`"
-              class="w-full h-auto object-contain block"
+              :alt="`${title} - Gunz Travel Malang`"
+              width="800"
+              height="600"
+              class="block h-[220px] w-full object-cover sm:h-[360px] lg:h-[420px]"
               loading="eager"
+              fetchpriority="high"
               decoding="async"
               @error="heroImageOk = false"
             />
+            <div class="absolute inset-0 bg-gradient-to-t from-ink-900/75 via-ink-900/15 to-transparent" />
+            <div class="absolute inset-x-0 bottom-0 p-4 text-white sm:p-6">
+              <span class="inline-block rounded-xl bg-brand-500 px-3 py-1 text-xs font-extrabold text-ink-900">
+                {{ t('Via Tol · Door to Door', 'Toll Road · Door to Door') }}
+              </span>
+              <p class="mt-2 text-lg font-black leading-snug sm:text-2xl">{{ routeLabel }}</p>
+              <p class="mt-0.5 text-xs text-slate-200 sm:text-sm">{{ t('Mulai', 'From') }} {{ priceFrom }}</p>
+            </div>
           </div>
 
-          <!-- Fallback Card wrapper -->
-          <div v-else class="relative w-full overflow-hidden rounded-[2rem] border border-slate-200 bg-white p-4 shadow-soft">
-            <div class="overflow-hidden rounded-[1.5rem] bg-gradient-to-br from-white via-brand-50 to-amber-50">
-              <div class="flex h-[440px] items-center justify-center">
-                <div class="text-center">
-                  <div class="mx-auto inline-flex h-16 w-16 items-center justify-center rounded-3xl bg-white text-3xl text-brand-700 ring-1 ring-slate-200">
-                    <font-awesome-icon :icon="faVanShuttle" />
-                  </div>
-                  <p class="mt-3 text-sm font-extrabold text-slate-700">Foto rute/armada bisa ditambahkan</p>
-                  <p class="mt-1 text-xs font-semibold text-slate-500">Tanya admin untuk foto terbaru</p>
-                </div>
+          <div v-else class="relative w-full overflow-hidden rounded-2xl border border-slate-200 bg-ink-900 p-6 text-white shadow-soft sm:p-8">
+            <span class="inline-flex items-center gap-2 rounded-xl bg-brand-500 px-3 py-1 text-xs font-extrabold text-ink-900">
+              <font-awesome-icon :icon="faVanShuttle" />
+              {{ t('Layanan Travel Door to Door', 'Door-to-Door Travel') }}
+            </span>
+            <h2 class="mt-4 text-xl font-black leading-snug sm:text-3xl">{{ routeLabel }}</h2>
+            <p class="mt-2.5 text-sm leading-6 text-slate-300">
+              {{ t('Jemput langsung dari Malang, Batu, & Singosari via jalan tol.', 'Direct pickup across Malang, Batu & Singosari via expressway.') }}
+            </p>
+            <div class="mt-6 grid grid-cols-2 gap-3">
+              <div class="rounded-xl border border-white/15 bg-white/5 p-3.5">
+                <p class="text-[11px] font-extrabold uppercase tracking-wide text-brand-200">{{ t('Tarif Mulai', 'Starting From') }}</p>
+                <p class="mt-1 text-sm font-black text-white">{{ priceFrom }}</p>
+              </div>
+              <div class="rounded-xl border border-white/15 bg-white/5 p-3.5">
+                <p class="text-[11px] font-extrabold uppercase tracking-wide text-brand-200">{{ t('Operasional', 'Hours') }}</p>
+                <p class="mt-1 text-sm font-black text-white">24 Hours</p>
               </div>
             </div>
           </div>
@@ -262,37 +354,159 @@ onUnmounted(() => {
       </div>
     </section>
 
-    <QuickBookingSection @submit="sendBooking" />
+    <QuickBookingSection :default-service="bookingService" @submit="sendBooking" />
 
-    <section class="bg-white px-4 py-20 lg:px-6 lg:py-28">
-      <div class="mx-auto max-w-7xl">
-        <div class="grid gap-10 lg:grid-cols-[0.95fr_1.05fr] lg:items-start">
+    <!-- Answer-First Quick Facts (AIO / GEO Extractable Summary) -->
+    <section aria-labelledby="ringkasan-cepat" class="pt-8 lg:pt-12">
+      <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <div class="rounded-2xl border border-brand-200/80 bg-brand-50/45 p-5 sm:p-6">
+          <p id="ringkasan-cepat" class="text-xs font-extrabold uppercase tracking-[0.16em] text-brand-800">
+            {{ t(`Ringkasan Cepat ${routeLabel}`, `Quick Facts: ${routeLabel}`) }}
+          </p>
+          <dl class="mt-3 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+            <div class="rounded-xl border border-slate-200/80 bg-white p-3.5">
+              <dt class="text-[11px] font-bold uppercase tracking-wider text-slate-500">
+                {{ t('Tarif Mulai', 'Starting Rate') }}
+              </dt>
+              <dd class="mt-1 text-sm font-black text-slate-950">
+                {{ priceFrom }} {{ t('(reguler per kursi)', '(shared seat)') }}
+              </dd>
+            </div>
+            <div class="rounded-xl border border-slate-200/80 bg-white p-3.5">
+              <dt class="text-[11px] font-bold uppercase tracking-wider text-slate-500">
+                {{ t('Estimasi Tempuh', 'Est. Duration') }}
+              </dt>
+              <dd class="mt-1 text-sm font-black text-slate-950">
+                {{ schedule[0]?.eta || t('2 - 3 jam via tol', '2 - 3 hrs via toll') }}
+              </dd>
+            </div>
+            <div class="rounded-xl border border-slate-200/80 bg-white p-3.5">
+              <dt class="text-[11px] font-bold uppercase tracking-wider text-slate-500">
+                {{ t('Jam Layanan', 'Operating Hours') }}
+              </dt>
+              <dd class="mt-1 text-sm font-black text-slate-950">
+                {{ t('24 Jam by reservation', '24/7 by reservation') }}
+              </dd>
+            </div>
+            <div class="rounded-xl border border-slate-200/80 bg-white p-3.5">
+              <dt class="text-[11px] font-bold uppercase tracking-wider text-slate-500">
+                {{ t('Cakupan Jemput', 'Pickup Coverage') }}
+              </dt>
+              <dd class="mt-1 text-sm font-black text-slate-950">
+                {{ pickupAreas.slice(0, 3).join(', ') }}
+              </dd>
+            </div>
+          </dl>
+        </div>
+      </div>
+    </section>
+
+    <!-- Harga & Pilihan Layanan -->
+    <section id="harga-travel" class="py-10 lg:py-16">
+      <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <div class="flex flex-col gap-3 md:flex-row md:items-end md:justify-between">
           <div>
-            <p class="text-sm font-extrabold uppercase tracking-wide text-brand-700">Info Rute</p>
-            <h2 class="mt-3 text-3xl font-black tracking-tight text-slate-950 sm:text-4xl">Jemput–antar jelas, rute aman</h2>
-            <p class="mt-4 text-base leading-7 text-slate-600">
-              Kamu bisa mulai dari area-area berikut. Jika titik jemputmu tidak ada di list, chat admin untuk cek coverage.
+            <p class="text-xs font-extrabold uppercase tracking-[0.16em] text-brand-700">
+              {{ t('Tarif Travel', 'Shuttle & Charter Rates') }}
             </p>
+            <h2 class="mt-1.5 text-xl font-black tracking-tight text-slate-950 sm:text-3xl">
+              {{ t(`Pilihan Tarif ${routeLabel}`, `Rate Options: ${routeLabel}`) }}
+            </h2>
           </div>
+          <a
+            :href="waHref"
+            target="_blank"
+            rel="noopener"
+            class="inline-flex min-h-[44px] w-full items-center justify-center gap-2 rounded-xl bg-brand-500 px-5 py-2.5 text-sm font-extrabold text-ink-900 transition hover:bg-ink-900 hover:text-white sm:w-auto"
+          >
+            <font-awesome-icon :icon="faWhatsapp" />
+            {{ t('Tanya Tarif Pasti via WA', 'Get Exact Quote on WA') }}
+          </a>
+        </div>
+
+        <div class="mt-6 grid gap-4 md:grid-cols-2 md:gap-5">
+          <div
+            v-for="opt in resolvedPricingOptions"
+            :key="opt.name"
+            class="flex flex-col rounded-2xl border border-slate-200 bg-white p-5 sm:p-7"
+          >
+            <div>
+              <span class="inline-block rounded-xl bg-brand-50 px-3 py-1 text-xs font-extrabold text-brand-800 ring-1 ring-brand-200">
+                {{ opt.tag }}
+              </span>
+              <h3 class="mt-3 text-lg font-black text-slate-950 sm:text-xl">{{ opt.name }}</h3>
+              <p class="mt-1.5 text-xl font-black text-brand-800 sm:text-2xl">{{ opt.price }}</p>
+              <p class="mt-2 text-sm leading-6 text-slate-600">{{ opt.desc }}</p>
+              <ul v-if="opt.features?.length" class="mt-4 space-y-2 border-t border-slate-100 pt-4">
+                <li v-for="feat in opt.features" :key="feat" class="flex items-start gap-2 text-sm text-slate-700">
+                  <font-awesome-icon :icon="faCircleCheck" class="mt-1 shrink-0 text-brand-700" />
+                  <span>{{ feat }}</span>
+                </li>
+              </ul>
+            </div>
+            <a
+              :href="waOption(opt.name)"
+              target="_blank"
+              rel="noopener"
+              class="mt-6 inline-flex min-h-[44px] items-center justify-center gap-2 rounded-xl bg-ink-900 px-5 py-2.5 text-sm font-extrabold text-white transition hover:bg-brand-500 hover:text-ink-900"
+            >
+              <font-awesome-icon :icon="faWhatsapp" class="text-base" />
+              {{ t(`Pesan ${opt.tag}`, `Book ${opt.tag}`) }}
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Area Jemput, Drop & Jadwal -->
+    <section class="border-y border-slate-200/70 bg-white py-10 lg:py-16">
+      <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <div class="grid gap-6 lg:grid-cols-[0.9fr_1.1fr] lg:items-start lg:gap-8">
+          <div>
+            <p class="text-xs font-extrabold uppercase tracking-[0.16em] text-brand-700">
+              {{ t('Cakupan Area & Jadwal', 'Coverage & Departure Slots') }}
+            </p>
+            <h2 class="mt-1.5 text-xl font-black tracking-tight text-slate-950 sm:text-3xl">
+              {{ t('Penjemputan Malang, Batu & Singosari dengan jadwal fleksibel', 'Door-to-door pickup in Malang, Batu & Singosari') }}
+            </h2>
+            <p class="mt-2.5 text-sm leading-6 text-slate-600 sm:text-base">
+              {{
+                t(
+                  'Kami menyesuaikan jam berangkat Anda, terutama untuk penerbangan pagi di Bandara Juanda atau kedatangan malam.',
+                  'Schedules align with your flight or train timing, including early-morning Juanda departures and late arrivals.',
+                )
+              }}
+            </p>
+            <a
+              :href="waHref"
+              target="_blank"
+              rel="noopener"
+              class="cta-glow mt-5 inline-flex min-h-[44px] w-full items-center justify-center gap-2 rounded-xl bg-brand-500 px-6 py-3 text-sm font-extrabold text-ink-900 transition hover:bg-ink-900 hover:text-white sm:w-auto"
+            >
+              <font-awesome-icon :icon="faWhatsapp" />
+              {{ t('Konfirmasi Titik Jemput via WA', 'Confirm Pickup on WhatsApp') }}
+            </a>
+          </div>
+
           <div class="grid gap-4 sm:grid-cols-2">
-            <div class="rounded-[1.75rem] border border-slate-200 bg-white p-6 shadow-sm">
-              <div class="mb-4 inline-flex h-12 w-12 items-center justify-center rounded-2xl bg-brand-50 text-xl text-brand-700">
+            <div class="rounded-2xl border border-slate-200 bg-slate-50/70 p-4 sm:p-5">
+              <div class="mb-3 inline-flex h-10 w-10 items-center justify-center rounded-xl bg-white text-base text-brand-700 ring-1 ring-slate-200">
                 <font-awesome-icon :icon="faLocationDot" />
               </div>
-              <p class="font-black text-slate-950">Area jemput</p>
-              <div class="mt-4 flex flex-wrap gap-2">
-                <span v-for="a in pickupAreas" :key="a" class="rounded-full bg-slate-100 px-4 py-2 text-xs font-extrabold text-slate-700">
+              <h3 class="font-black text-slate-950">{{ t('Area Penjemputan', 'Pickup Areas') }}</h3>
+              <div class="mt-3 flex flex-wrap gap-1.5">
+                <span v-for="a in pickupAreas" :key="a" class="rounded-xl bg-white px-3 py-1.5 text-xs font-bold text-slate-800 ring-1 ring-slate-200">
                   {{ a }}
                 </span>
               </div>
             </div>
-            <div class="rounded-[1.75rem] border border-slate-200 bg-white p-6 shadow-sm">
-              <div class="mb-4 inline-flex h-12 w-12 items-center justify-center rounded-2xl bg-brand-50 text-xl text-brand-700">
+            <div class="rounded-2xl border border-slate-200 bg-slate-50/70 p-4 sm:p-5">
+              <div class="mb-3 inline-flex h-10 w-10 items-center justify-center rounded-xl bg-white text-base text-brand-700 ring-1 ring-slate-200">
                 <font-awesome-icon :icon="faBus" />
               </div>
-              <p class="font-black text-slate-950">Area tujuan</p>
-              <div class="mt-4 flex flex-wrap gap-2">
-                <span v-for="a in dropAreas" :key="a" class="rounded-full bg-slate-100 px-4 py-2 text-xs font-extrabold text-slate-700">
+              <h3 class="font-black text-slate-950">{{ t('Area Pengantaran', 'Drop-off Areas') }}</h3>
+              <div class="mt-3 flex flex-wrap gap-1.5">
+                <span v-for="a in dropAreas" :key="a" class="rounded-xl bg-white px-3 py-1.5 text-xs font-bold text-slate-800 ring-1 ring-slate-200">
                   {{ a }}
                 </span>
               </div>
@@ -300,125 +514,178 @@ onUnmounted(() => {
           </div>
         </div>
 
-        <div class="mt-10 overflow-hidden rounded-[1.75rem] border border-slate-200 bg-white shadow-sm">
-          <div class="grid grid-cols-3 bg-gradient-to-r from-slate-50 via-white to-brand-50 px-5 py-4 text-sm font-black text-slate-700">
-            <p>Jadwal</p>
-            <p>Estimasi</p>
-            <p>Catatan</p>
+        <div class="mt-8 overflow-hidden rounded-2xl border border-slate-200 bg-white">
+          <div class="hidden grid-cols-3 bg-slate-50 px-5 py-3.5 text-xs font-extrabold uppercase tracking-wide text-slate-700 sm:grid">
+            <p>{{ t('Jadwal Keberangkatan', 'Departure Window') }}</p>
+            <p>{{ t('Estimasi Tempuh', 'Est. Travel Time') }}</p>
+            <p>{{ t('Keterangan', 'Notes') }}</p>
           </div>
-          <div v-for="row in schedule" :key="row.time" class="grid grid-cols-3 gap-2 border-t border-slate-100 px-5 py-4 text-sm transition hover:bg-slate-50">
-            <p class="font-bold text-slate-950">{{ row.time }}</p>
-            <p class="font-extrabold text-brand-700">{{ row.eta }}</p>
-            <p class="text-slate-600">{{ row.note }}</p>
-          </div>
-        </div>
-
-        <div v-if="notes.length" class="mt-6 grid gap-3 sm:grid-cols-2">
           <div
-            v-for="n in notes"
-            :key="n"
-            class="rounded-3xl border border-slate-200 bg-slate-50 p-4 text-sm font-semibold leading-7 text-slate-700"
+            v-for="row in schedule"
+            :key="row.time"
+            class="flex flex-col gap-1 border-t border-slate-100 px-4 py-3.5 text-sm first:border-t-0 transition hover:bg-slate-50/70 sm:grid sm:grid-cols-3 sm:gap-2 sm:px-5 sm:first:border-t"
           >
-            <span class="mr-2 text-brand-700">•</span>{{ n }}
+            <p class="font-extrabold text-slate-950">{{ row.time }}</p>
+            <p class="font-bold text-brand-800">{{ row.eta }}</p>
+            <p class="text-xs leading-5 text-slate-600 sm:text-sm">{{ row.note }}</p>
           </div>
+        </div>
+
+        <div v-if="notes && notes.length" class="mt-6 rounded-2xl border border-slate-200 bg-[#fffdf7] p-5 sm:p-6">
+          <div class="mb-3 flex items-center gap-2 text-sm font-black text-slate-950">
+            <font-awesome-icon class="text-brand-700" :icon="faUserGroup" />
+            {{ t('Catatan Penting Perjalanan', 'Helpful Travel Tips') }}
+          </div>
+          <ul class="grid gap-2.5 text-sm leading-6 text-slate-600 md:grid-cols-2">
+            <li v-for="n in notes" :key="n" class="flex items-start gap-2">
+              <font-awesome-icon class="mt-1 shrink-0 text-xs text-brand-700" :icon="faClock" />
+              <span>{{ n }}</span>
+            </li>
+          </ul>
         </div>
       </div>
     </section>
 
-    <section class="px-4 py-16 lg:px-6 lg:py-24">
-      <div class="mx-auto max-w-4xl">
-        <article class="rounded-[2rem] border border-slate-200 bg-white p-8 shadow-sm lg:p-12">
-          <h2 class="text-2xl font-black tracking-tight text-slate-950 sm:text-3xl">
-            {{ title }} – Layanan Door to Door Terpercaya
-          </h2>
-          <div class="mt-6 space-y-4 text-sm leading-7 text-slate-600">
-            <p>
-              Mencari layanan travel yang terpercaya? <strong>Gunz Travel</strong> menyediakan layanan <strong>{{ title }}</strong>
-              dengan sistem door to door. Kami siap menjemput Anda di
-              <strong>{{ pickupAreas.join(', ') }}</strong> dan mengantar langsung ke tujuan di <strong>{{ dropAreas.join(', ') }}</strong>.
+    <!-- Fleet Showcase -->
+    <FleetSection :fleets="fleets" />
+
+    <!-- Photo Gallery -->
+    <section v-if="resolvedGallery.length" class="border-t border-slate-200/70 bg-white py-10 lg:py-16">
+      <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <div class="flex flex-col gap-3 md:flex-row md:items-end md:justify-between">
+          <div>
+            <p class="text-xs font-extrabold uppercase tracking-[0.16em] text-brand-700">
+              {{ t('Galeri Armada', 'Fleet Gallery') }}
             </p>
-            <p>
-              Layanan kami mencakup <strong>Travel Malang Juanda</strong> 24 jam serta rute <strong>Travel Malang Surabaya</strong> yang dirancang untuk kenyamanan ekstra. Dengan harga mulai <strong>{{ priceFrom }}</strong>, layanan ini sangat cocok untuk perjalanan dinas, keluarga, airport transfer, maupun kebutuhan harian lainnya. Bersama driver berpengalaman, kami pastikan setiap rute perjalanan ditempuh dengan aman dan nyaman.
-            </p>
+            <h2 class="mt-1.5 text-xl font-black tracking-tight text-slate-950 sm:text-3xl">
+              {{ t('Armada bersih & siap mengantar perjalanan Anda', 'Clean vehicles ready for your transfer') }}
+            </h2>
           </div>
-        </article>
+          <a
+            :href="waHref"
+            target="_blank"
+            rel="noopener"
+            class="inline-flex min-h-[44px] w-full items-center justify-center gap-2 rounded-xl border border-slate-300 bg-white px-5 py-2.5 text-sm font-extrabold text-slate-900 transition hover:bg-slate-50 sm:w-auto"
+          >
+            <font-awesome-icon :icon="faWhatsapp" />
+            {{ t('Cek Unit Tersedia', 'Check Available Cars') }}
+          </a>
+        </div>
+
+        <div class="-mx-4 mt-6 flex snap-x snap-mandatory gap-3.5 overflow-x-auto px-4 pb-2 md:mx-0 md:grid md:grid-cols-3 md:gap-5 md:overflow-visible md:px-0 md:pb-0">
+          <figure
+            v-for="img in resolvedGallery"
+            :key="img.src"
+            class="w-[80vw] max-w-[320px] shrink-0 snap-start overflow-hidden rounded-2xl border border-slate-200 bg-slate-100 md:w-auto md:max-w-none md:shrink"
+          >
+            <img
+              :src="$asset(img.src)"
+              :alt="img.alt"
+              width="480"
+              height="320"
+              loading="lazy"
+              decoding="async"
+              class="h-44 w-full object-cover sm:h-52"
+            />
+            <figcaption class="bg-white px-4 py-3 text-xs font-bold text-slate-700">
+              {{ img.caption }}
+            </figcaption>
+          </figure>
+        </div>
       </div>
     </section>
 
-    <section class="px-4 py-6 lg:px-6">
-      <div class="mx-auto max-w-4xl">
-        <p class="text-sm font-extrabold uppercase tracking-wide text-brand-700">Rute & Layanan Lainnya</p>
-        <div class="mt-4 flex flex-wrap gap-2">
-          <router-link to="/travel-malang-juanda/" class="rounded-full bg-brand-50 px-4 py-2 text-xs font-extrabold text-brand-800 transition hover:bg-brand-100">
-            Travel Malang Juanda
-          </router-link>
-          <router-link to="/travel-malang-surabaya/" class="rounded-full bg-brand-50 px-4 py-2 text-xs font-extrabold text-brand-800 transition hover:bg-brand-100">
-            Travel Malang Surabaya
-          </router-link>
-          <router-link to="/travel-juanda-malang/" class="rounded-full bg-brand-50 px-4 py-2 text-xs font-extrabold text-brand-800 transition hover:bg-brand-100">
-            Travel Juanda Malang
-          </router-link>
-          <router-link to="/travel-batu-juanda/" class="rounded-full bg-brand-50 px-4 py-2 text-xs font-extrabold text-brand-800 transition hover:bg-brand-100">
-            Travel Batu Juanda
-          </router-link>
-          <router-link to="/sewa-mobil-malang/" class="rounded-full bg-slate-100 px-4 py-2 text-xs font-extrabold text-slate-700 transition hover:bg-slate-200">
-            Sewa Mobil Malang
-          </router-link>
-          <router-link to="/paket-wisata-bromo/" class="rounded-full bg-slate-100 px-4 py-2 text-xs font-extrabold text-slate-700 transition hover:bg-slate-200">
-            Paket Wisata Bromo
-          </router-link>
-          <router-link to="/paket-wisata-tumpak-sewu/" class="rounded-full bg-slate-100 px-4 py-2 text-xs font-extrabold text-slate-700 transition hover:bg-slate-200">
-            Paket Wisata Tumpak Sewu
-          </router-link>
-          <router-link to="/paket-wisata-b29-lumajang/" class="rounded-full bg-slate-100 px-4 py-2 text-xs font-extrabold text-slate-700 transition hover:bg-slate-200">
-            Paket Wisata B29 Lumajang
-          </router-link>
-          <router-link to="/paket-wisata-bromo-tumpak-sewu-ijen/" class="rounded-full bg-slate-100 px-4 py-2 text-xs font-extrabold text-slate-700 transition hover:bg-slate-200">
-            Tour Bromo - Tumpak Sewu - Ijen
-          </router-link>
+    <!-- Kantor & Peta Google Maps -->
+    <OfficePoolMapSection :wa-href="waHref" />
+
+    <!-- Internal Cross-Linking -->
+    <section class="py-8 lg:py-10">
+      <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <div class="rounded-2xl border border-slate-200 bg-white p-5 sm:p-7">
+          <p class="text-xs font-extrabold uppercase tracking-[0.16em] text-brand-700">
+            {{ t('Rute Travel & Paket Wisata Lainnya', 'Other Routes & Tour Packages') }}
+          </p>
+          <div class="mt-3.5 flex flex-wrap gap-2">
+            <router-link to="/travel-malang-juanda/" class="rounded-xl bg-brand-50 px-3.5 py-2 text-xs font-extrabold text-brand-800 ring-1 ring-brand-200 transition hover:bg-brand-100">
+              Travel Malang Juanda
+            </router-link>
+            <router-link to="/travel-malang-surabaya/" class="rounded-xl bg-brand-50 px-3.5 py-2 text-xs font-extrabold text-brand-800 ring-1 ring-brand-200 transition hover:bg-brand-100">
+              Travel Malang Surabaya
+            </router-link>
+            <router-link to="/travel-juanda-malang/" class="rounded-xl bg-brand-50 px-3.5 py-2 text-xs font-extrabold text-brand-800 ring-1 ring-brand-200 transition hover:bg-brand-100">
+              Travel Juanda Malang
+            </router-link>
+            <router-link to="/travel-batu-juanda/" class="rounded-xl bg-brand-50 px-3.5 py-2 text-xs font-extrabold text-brand-800 ring-1 ring-brand-200 transition hover:bg-brand-100">
+              Travel Batu Juanda
+            </router-link>
+            <router-link to="/sewa-mobil-malang/" class="rounded-xl bg-slate-100 px-3.5 py-2 text-xs font-extrabold text-slate-800 transition hover:bg-slate-200">
+              {{ t('Sewa Mobil Malang', 'Malang Car Rental') }}
+            </router-link>
+            <router-link to="/paket-wisata/" class="rounded-xl bg-slate-100 px-3.5 py-2 text-xs font-extrabold text-slate-800 transition hover:bg-slate-200">
+              {{ t('Semua Paket Wisata', 'All Tour Packages') }}
+            </router-link>
+            <router-link to="/paket-wisata-bromo/" class="rounded-xl bg-slate-100 px-3.5 py-2 text-xs font-extrabold text-slate-800 transition hover:bg-slate-200">
+              {{ t('Paket Wisata Bromo', 'Bromo Sunrise Tour') }}
+            </router-link>
+            <router-link to="/paket-wisata-tumpak-sewu/" class="rounded-xl bg-slate-100 px-3.5 py-2 text-xs font-extrabold text-slate-800 transition hover:bg-slate-200">
+              Tumpak Sewu
+            </router-link>
+          </div>
         </div>
       </div>
     </section>
 
     <StepsSection />
 
-    <section class="bg-white px-4 py-20 lg:px-6 lg:py-28">
-      <div class="mx-auto max-w-4xl">
+    <!-- FAQ -->
+    <section class="bg-white py-10 lg:py-16">
+      <div class="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8">
         <div class="text-center">
-          <p class="text-sm font-extrabold uppercase tracking-wide text-brand-700">FAQ</p>
-          <h2 class="mt-3 text-3xl font-black tracking-tight text-slate-950 sm:text-4xl">Pertanyaan yang sering ditanyakan</h2>
-          <p class="mt-4 text-base leading-7 text-slate-600">Jika masih ragu, chat admin dan kami bantu.</p>
+          <p class="text-xs font-extrabold uppercase tracking-[0.16em] text-brand-700">FAQ</p>
+          <h2 class="mt-1.5 text-xl font-black tracking-tight text-slate-950 sm:text-3xl">
+            {{ t(`Pertanyaan Umum: ${routeLabel}`, `FAQ: ${routeLabel}`) }}
+          </h2>
         </div>
-        <div class="mt-10 divide-y divide-slate-200 rounded-[1.75rem] border border-slate-200 bg-white shadow-sm">
-          <details v-for="faq in faqs" :key="faq.q" class="group p-6 open:bg-slate-50">
-            <summary class="flex cursor-pointer list-none items-center justify-between gap-4 text-base font-black text-slate-950">
-              {{ faq.q }}
-              <span class="text-brand-700 transition group-open:rotate-45">+</span>
+        <div class="mt-6 divide-y divide-slate-200 overflow-hidden rounded-2xl border border-slate-200 bg-white">
+          <details v-for="faq in faqs" :key="faq.q" class="group p-4 open:bg-slate-50/80 sm:p-6">
+            <summary class="flex min-h-[44px] cursor-pointer list-none items-center justify-between gap-4 text-sm font-extrabold text-slate-950 sm:text-base">
+              <span>{{ faq.q }}</span>
+              <span class="shrink-0 text-lg font-black text-brand-800 transition group-open:rotate-45" aria-hidden="true">+</span>
             </summary>
-            <p class="mt-3 text-sm leading-7 text-slate-600">{{ faq.a }}</p>
+            <p class="mt-2.5 text-sm leading-6 text-slate-600 sm:leading-7">{{ faq.a }}</p>
           </details>
         </div>
       </div>
     </section>
 
-    <section class="px-4 py-20 lg:px-6 lg:py-28">
-      <div class="mx-auto max-w-7xl rounded-[2rem] bg-gradient-to-br from-brand-400 via-brand-500 to-brand-600 p-8 text-ink-900 shadow-soft lg:p-12">
-        <div class="grid gap-6 lg:grid-cols-[1fr_auto] lg:items-center">
-          <div>
-            <h2 class="text-3xl font-black tracking-tight sm:text-4xl">Siap booking {{ routeLabel }}?</h2>
-            <p class="mt-3 max-w-2xl text-base leading-7 text-ink-900/80">
-              Kirim data singkat. Admin bantu cek ketersediaan dan rekomendasi jam terbaik.
-            </p>
+    <!-- CTA Penutup -->
+    <section class="pb-12 pt-4 lg:pb-16">
+      <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <div class="rounded-2xl bg-gradient-to-br from-brand-400 via-brand-500 to-brand-600 p-6 text-ink-900 shadow-soft sm:p-10">
+          <div class="grid gap-5 lg:grid-cols-[1fr_auto] lg:items-center">
+            <div>
+              <h2 class="text-xl font-black tracking-tight sm:text-3xl">
+                {{ t(`Siap booking ${routeLabel}?`, `Ready to book ${routeLabel}?`) }}
+              </h2>
+              <p class="mt-2 max-w-2xl text-sm leading-6 text-ink-900/90 sm:text-base">
+                {{
+                  t(
+                    'Kirim tanggal, jam jemput, dan titik lokasi Anda. Admin bantu cek kursi yang masih tersedia sekarang juga.',
+                    'Share your date, preferred pickup time, and location. Our admin checks live seat or car availability immediately.',
+                  )
+                }}
+              </p>
+            </div>
+            <a
+              :href="waHref"
+              target="_blank"
+              rel="noopener"
+              class="inline-flex min-h-[46px] items-center justify-center gap-2 rounded-xl bg-ink-900 px-6 py-3 text-sm font-black text-white transition hover:bg-white hover:text-ink-900"
+            >
+              <font-awesome-icon :icon="faWhatsapp" class="text-lg" />
+              {{ t('Chat WhatsApp Sekarang', 'Chat via WhatsApp') }}
+            </a>
           </div>
-          <a
-            :href="waHref"
-            target="_blank"
-            rel="noopener"
-            class="inline-flex items-center justify-center gap-2 rounded-full bg-ink-900 px-8 py-4 text-sm font-black text-white transition hover:bg-white hover:text-ink-900"
-          >
-            <font-awesome-icon :icon="faWhatsapp" class="text-xl" />
-            Chat WhatsApp Sekarang
-          </a>
         </div>
       </div>
     </section>

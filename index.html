@@ -1,21 +1,40 @@
 <!doctype html>
 <html lang="id">
   <head>
-    <!-- Google Tag Manager -->
-    <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
-    new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
-    j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
-    'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
-    })(window,document,'script','dataLayer','GTM-K27KWHGZ');</script>
-    <!-- End Google Tag Manager -->
+    <!-- Preload Critical Hero LCP Image -->
+    <link rel="preload" as="image" href="/images/hero/bromo-mountain.webp" fetchpriority="high" />
+    <!-- Google Tag Manager (skipped during headless build-time prerender) -->
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      window.addEventListener('load', function () {
+        if (window.__PRERENDER__) return;
+        var runGtm = function () {
+          (function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+          new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+          j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+          'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+          })(window,document,'script','dataLayer','GTM-K27KWHGZ');
+        };
+        if ('requestIdleCallback' in window) requestIdleCallback(runGtm, { timeout: 1500 });
+        else setTimeout(runGtm, 300);
+      });
+    </script>
     <!-- Google tag (gtag.js) -->
     <script async src="https://www.googletagmanager.com/gtag/js?id=AW-16762703567"></script>
     <script>
       window.dataLayer = window.dataLayer || [];
       function gtag(){dataLayer.push(arguments);}
-      gtag('js', new Date());
-
-      gtag('config', 'AW-16762703567');
+      if (!window.__PRERENDER__) {
+        gtag('js', new Date());
+        gtag('config', 'AW-16762703567');
+      }
+      function gtagReportConversion() {
+        if (window.__PRERENDER__) return;
+        gtag('event', 'conversion', {
+          'send_to': 'AW-16762703567/IFGfCPHe_PMaEM-dirk-',
+          'transport_type': 'beacon'
+        });
+      }
     </script>
     <meta charset="UTF-8" />
     <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
@@ -25,11 +44,24 @@
     <link rel="manifest" href="/site.webmanifest" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Travel Malang Juanda 24 Jam, Travel Malang Surabaya & Sewa Mobil Malang | Gunz Travel</title>
-    <meta name="description" content="Gunz Travel melayani travel Malang Juanda 24 jam, travel Malang Surabaya door to door mulai Rp150.000/orang. Sewa mobil Malang dengan driver. Booking via WhatsApp." />
+    <meta name="description" content="Gunz Travel melayani travel Malang Juanda 24 jam, travel Malang Surabaya door to door mulai Rp150.000/orang. Sewa mobil Malang dengan driver untuk bandara, dinas, keluarga, dan rombongan. Booking via WhatsApp." />
     <meta name="keywords" content="travel malang juanda, travel malang surabaya, travel malang juanda 24 jam, sewa mobil malang, paket wisata bromo, paket wisata b29 lumajang, paket wisata tumpak sewu, paket wisata kawah ijen, bromo tumpak sewu ijen tour, east java tour, wisata pantai selatan malang, paket wisata ranu regulo, sewa hiace malang" />
+    <link rel="canonical" href="https://gunztravel.com/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Gunz Travel" />
+    <meta property="og:locale" content="id_ID" />
+    <meta property="og:url" content="https://gunztravel.com/" />
+    <meta property="og:title" content="Travel Malang Juanda 24 Jam, Travel Malang Surabaya & Sewa Mobil Malang | Gunz Travel" />
+    <meta property="og:description" content="Gunz Travel melayani travel Malang Juanda 24 jam, travel Malang Surabaya door to door mulai Rp150.000/orang. Sewa mobil Malang dengan driver untuk bandara, dinas, keluarga, dan rombongan." />
+    <meta property="og:image" content="https://gunztravel.com/logo-gunz-travel.webp" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Travel Malang Juanda 24 Jam, Travel Malang Surabaya & Sewa Mobil Malang | Gunz Travel" />
+    <meta name="twitter:description" content="Gunz Travel melayani travel Malang Juanda 24 jam, travel Malang Surabaya door to door mulai Rp150.000/orang." />
+    <meta name="twitter:image" content="https://gunztravel.com/logo-gunz-travel.webp" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" media="print" onload="this.media='all'" />
+    <noscript><link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" /></noscript>
     <meta name="author" content="Gunz Travel" />
     <meta name="geo.region" content="ID-JI" />
     <meta name="geo.placename" content="Malang" />
@@ -38,65 +70,75 @@
     <meta name="robots" content="index, follow" />
     <meta name="googlebot" content="index, follow" />
     <link rel="sitemap" type="application/xml" href="/sitemap.xml" />
-    <script type="application/ld+json">
+    <script id="ld-base-entity" type="application/ld+json">
     {
       "@context": "https://schema.org",
-      "@type": "TravelAgency",
-      "name": "Gunz Travel",
-      "alternateName": "Gunz Travel Malang",
-      "description": "Jasa travel Malang Juanda 24 jam, travel Malang Surabaya door to door, sewa mobil Malang dengan driver, dan paket wisata dari Malang. Melayani antar jemput bandara, rombongan, dinas, dan keluarga.",
-      "url": "https://gunztravel.com",
-      "logo": "https://gunztravel.com/logo-gunz-travel.webp",
-      "image": "https://gunztravel.com/logo-gunz-travel.webp",
-      "telephone": "+6281805093192",
-      "address": {
-        "@type": "PostalAddress",
-        "streetAddress": "Jl. Cokroaminoto No.43",
-        "addressLocality": "Malang",
-        "addressRegion": "Jawa Timur",
-        "postalCode": "65111",
-        "addressCountry": "ID"
-      },
-      "geo": {
-        "@type": "GeoCoordinates",
-        "latitude": "-7.9786",
-        "longitude": "112.6309"
-      },
-      "areaServed": [
-        {"@type": "City", "name": "Malang"},
-        {"@type": "City", "name": "Batu"},
-        {"@type": "City", "name": "Surabaya"},
-        {"@type": "Place", "name": "Bandara Juanda"},
-        {"@type": "Place", "name": "Gunung Bromo"},
-        {"@type": "Place", "name": "Puncak B29 Lumajang"},
-        {"@type": "Place", "name": "Air Terjun Tumpak Sewu"},
-        {"@type": "Place", "name": "Kawah Ijen Banyuwangi"}
-      ],
-      "hasOfferCatalog": {
-        "@type": "OfferCatalog",
-        "name": "Layanan Gunz Travel",
-        "itemListElement": [
-          {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Travel Malang Juanda 24 Jam", "description": "Antar jemput Malang ke Bandara Juanda Surabaya 24 jam door to door"}},
-          {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Travel Malang Surabaya", "description": "Travel Malang Surabaya door to door mulai Rp150.000/orang"}},
-          {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Sewa Mobil Malang", "description": "Sewa mobil Malang dengan driver untuk dinas, keluarga, dan rombongan"}},
-          {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Paket Wisata Bromo", "description": "Open trip dan private Mount Bromo Sunrise Tour dari Malang dan Surabaya"}},
-          {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Paket Wisata B29 Lumajang", "description": "Trip Puncak B29 Argosari Negeri di Atas Awan Lumajang dari Malang"}},
-          {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Paket Wisata Tumpak Sewu", "description": "Tumpak Sewu Waterfall Tour, Panorama Viewpoint, dan Goa Tetes dari Malang & Surabaya"}},
-          {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Paket Wisata Kawah Ijen", "description": "Mount Ijen Blue Fire Tour Banyuwangi dengan opsi drop Pelabuhan Ketapang Bali"}},
-          {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Tour Bromo Tumpak Sewu Ijen", "description": "East Java Overland Tour 3D2N & 4D3N untuk wisatawan lokal dan mancanegara"}}
-        ]
-      },
-      "priceRange": "Rp150.000 - Rp1.500.000",
-      "openingHoursSpecification": {
-        "@type": "OpeningHoursSpecification",
-        "dayOfWeek": ["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday","Sunday"],
-        "opens": "00:00",
-        "closes": "23:59"
-      },
-      "sameAs": [
-        "https://www.instagram.com/gunztravel/",
-        "https://www.facebook.com/gunztravel/",
-        "https://www.tiktok.com/@gunztravel"
+      "@graph": [
+        {
+          "@type": "WebSite",
+          "@id": "https://gunztravel.com/#website",
+          "url": "https://gunztravel.com/",
+          "name": "Gunz Travel",
+          "inLanguage": ["id", "en"],
+          "publisher": { "@id": "https://gunztravel.com/#organization" }
+        },
+        {
+          "@type": "TravelAgency",
+          "@id": "https://gunztravel.com/#organization",
+          "name": "Gunz Travel",
+          "alternateName": ["Gunz Travel Malang", "Gunz Travel & Tour Malang"],
+          "description": "Jasa travel Malang Juanda 24 jam, travel Malang Surabaya door to door, sewa mobil Malang lepas kunci & dengan driver, serta paket wisata Bromo, B29 Lumajang, Tumpak Sewu, Kawah Ijen, Pantai Selatan Malang & Ranu Regulo.",
+          "url": "https://gunztravel.com/",
+          "hasMap": "https://share.google/XVfAGbT1kTYnMESGD",
+          "logo": {
+            "@type": "ImageObject",
+            "url": "https://gunztravel.com/logo-gunz-travel.webp"
+          },
+          "image": "https://gunztravel.com/logo-gunz-travel.webp",
+          "telephone": "+6281805093192",
+          "contactPoint": {
+            "@type": "ContactPoint",
+            "telephone": "+6281805093192",
+            "contactType": "customer service",
+            "areaServed": "ID",
+            "availableLanguage": ["Indonesian", "English"]
+          },
+          "address": {
+            "@type": "PostalAddress",
+            "streetAddress": "Jl. Cokroaminoto No.43",
+            "addressLocality": "Klojen, Kota Malang",
+            "addressRegion": "Jawa Timur",
+            "postalCode": "65111",
+            "addressCountry": "ID"
+          },
+          "geo": {
+            "@type": "GeoCoordinates",
+            "latitude": "-7.9786",
+            "longitude": "112.6309"
+          },
+          "areaServed": [
+            {"@type": "City", "name": "Malang"},
+            {"@type": "City", "name": "Batu"},
+            {"@type": "City", "name": "Surabaya"},
+            {"@type": "Place", "name": "Bandara Juanda"},
+            {"@type": "Place", "name": "Gunung Bromo"},
+            {"@type": "Place", "name": "Puncak B29 Lumajang"},
+            {"@type": "Place", "name": "Air Terjun Tumpak Sewu"},
+            {"@type": "Place", "name": "Kawah Ijen Banyuwangi"}
+          ],
+          "priceRange": "Rp150.000 - Rp1.500.000",
+          "openingHoursSpecification": {
+            "@type": "OpeningHoursSpecification",
+            "dayOfWeek": ["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday","Sunday"],
+            "opens": "00:00",
+            "closes": "23:59"
+          },
+          "sameAs": [
+            "https://www.instagram.com/gunztravel/",
+            "https://www.facebook.com/gunztravel/",
+            "https://www.tiktok.com/@gunztravel"
+          ]
+        }
       ]
     }
     </script>

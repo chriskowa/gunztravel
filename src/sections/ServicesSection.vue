@@ -1,5 +1,8 @@
 <script setup>
 import { faArrowRight } from '@fortawesome/free-solid-svg-icons'
+import { useLang } from '../composables/useLang'
+
+const { t } = useLang()
 
 defineProps({
   services: {
@@ -10,34 +13,46 @@ defineProps({
 </script>
 
 <template>
-  <section id="layanan" class="px-4 py-14 lg:px-6 lg:py-20">
+  <section id="layanan" class="px-4 py-10 lg:px-6 lg:py-16">
     <div class="mx-auto max-w-7xl">
-      <div class="flex flex-col gap-3 md:flex-row md:items-end md:justify-between">
-        <div class="max-w-2xl">
-          <p class="text-xs font-extrabold uppercase tracking-wider text-brand-800">Layanan Utama</p>
-          <h2 class="mt-2 text-2xl font-black tracking-tight text-slate-950 sm:text-3xl lg:text-4xl">
-            Travel bandara, antar kota &amp; sewa mobil dengan driver
+      <div class="text-center sm:flex sm:items-end sm:justify-between sm:text-left">
+        <div class="mx-auto max-w-xl sm:mx-0">
+          <p class="text-xs font-extrabold uppercase tracking-[0.16em] text-brand-700">
+            {{ t('Hierarki Layanan Utama', 'Core Services') }}
+          </p>
+          <h2 class="mt-1.5 text-xl font-black tracking-tight text-slate-950 sm:text-3xl">
+            {{ t('Fokus utama: Travel Malang–Juanda, Surabaya & Sewa Mobil', 'Primary focus: Airport Shuttle, Intercity Travel & Car Rental') }}
           </h2>
         </div>
-        <p class="max-w-md text-sm leading-6 text-slate-600">
-          Pilih layanan untuk melihat detail area penjemputan, pilihan armada, jadwal, dan estimasi harga.
+        <p class="mt-2 hidden max-w-md text-sm leading-6 text-slate-600 sm:mt-0 sm:block">
+          {{ t('Layanan inti kami adalah transportasi door to door & rental armada dari Malang; paket wisata tersedia sebagai layanan pelengkap di bawah.', 'Our core business is Malang door-to-door shuttle & car rental, complemented by East Java tour packages below.') }}
         </p>
       </div>
 
-      <div class="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+      <div class="mt-6 grid gap-3.5 sm:mt-8 sm:grid-cols-2 lg:grid-cols-4">
         <router-link
           v-for="service in services"
           :key="service.title"
           :to="service.url"
-          class="group flex flex-col rounded-3xl border border-slate-200 bg-white p-6 transition hover:-translate-y-0.5 hover:border-brand-300 hover:shadow-soft"
+          class="group flex flex-col items-center rounded-2xl border p-5 text-center transition hover:-translate-y-0.5 hover:border-brand-400 hover:shadow-soft sm:items-start sm:text-left"
+          :class="service.primary ? 'border-brand-300 bg-brand-50/35' : 'border-slate-200 bg-white'"
         >
-          <div class="mb-4 flex h-11 w-11 items-center justify-center rounded-2xl bg-brand-50 text-lg text-brand-800 ring-1 ring-brand-200">
-            <font-awesome-icon :icon="service.icon" />
+          <div class="mb-3 flex w-full items-center justify-center gap-2 sm:justify-between">
+            <div class="flex h-11 w-11 items-center justify-center rounded-xl bg-brand-50 text-lg text-brand-800 ring-1 ring-brand-200">
+              <font-awesome-icon :icon="service.icon" />
+            </div>
+            <span
+              v-if="service.tier"
+              class="rounded-xl px-2.5 py-1 text-[11px] font-extrabold"
+              :class="service.primary ? 'bg-brand-500 text-ink-900' : 'bg-slate-100 text-slate-700'"
+            >
+              {{ service.tier }}
+            </span>
           </div>
-          <h3 class="text-lg font-black text-slate-950 group-hover:text-brand-800">{{ service.title }}</h3>
-          <p class="mt-2 flex-1 text-sm leading-6 text-slate-600">{{ service.desc }}</p>
-          <div class="mt-5 inline-flex items-center gap-2 text-sm font-extrabold text-brand-800">
-            <span>Lihat detail</span>
+          <h3 class="text-base font-black text-slate-950 group-hover:text-brand-800 sm:text-lg">{{ service.title }}</h3>
+          <p class="mt-1.5 flex-1 text-sm leading-6 text-slate-600">{{ service.desc }}</p>
+          <div class="mt-4 inline-flex items-center gap-1.5 text-sm font-extrabold text-brand-800">
+            <span>{{ service.cta || t('Lihat detail', 'View details') }}</span>
             <font-awesome-icon class="text-xs transition group-hover:translate-x-0.5" :icon="faArrowRight" />
           </div>
         </router-link>

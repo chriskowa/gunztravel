@@ -1,0 +1,333 @@
+export const blogPosts = [
+  {
+    slug: 'panduan-travel-malang-juanda-24-jam-anti-telat',
+    title: 'Panduan Jam Berangkat Travel Malang ke Bandara Juanda agar Tidak Telat Pesawat',
+    metaTitle: 'Panduan Jam Berangkat Travel Malang ke Bandara Juanda (Anti Telat)',
+    metaDescription:
+      'Estimasi waktu tempuh Malang ke Bandara Juanda via tol, jadwal berangkat ideal untuk penerbangan subuh/pagi/malam, dan bedanya Terminal 1 & Terminal 2 Juanda.',
+    keywords:
+      'travel malang juanda 24 jam, jam berangkat travel malang juanda, estimasi malang ke bandara juanda, travel malang juanda subuh, terminal 1 terminal 2 juanda',
+    category: 'Travel & Bandara',
+    date: '2026-11-18',
+    readMinutes: 4,
+    lang: 'id',
+    image: '/images/hero/juanda-airport.webp',
+    imageAlt: 'Panduan antar jemput Travel Malang ke Bandara Juanda Surabaya',
+    excerpt:
+      'Berapa jam sebelum takeoff sebaiknya berangkat dari Malang atau Batu menuju Bandara Juanda? Simak estimasi waktu tempuh via tol dan tips agar penerbangan tetap aman.',
+    sections: [
+      {
+        heading: 'Estimasi Waktu Tempuh Malang ke Bandara Juanda',
+        paragraphs: [
+          'Lewat Tol Malang-Pandaan dan Tol Gempol-Waru, waktu tempuh normal dari pusat Kota Malang menuju Bandara Internasional Juanda berkisar 1,5 hingga 2,5 jam. Namun pada jam berangkat kerja (06.30-09.00 WIB), akhir pekan, atau musim hujan, kepadatan di pintu keluar tol Waru dan area Aloha bisa menambah waktu tempuh 30 hingga 60 menit.',
+          'Jika Anda menggunakan layanan travel door to door reguler, perhitungkan pula waktu penjemputan penumpang lain sekitar 30 hingga 45 menit sebelum mobil masuk gerbang tol.',
+        ],
+      },
+      {
+        heading: 'Rekomendasi Jam Jemput Berdasarkan Jadwal Penerbangan',
+        bullets: [
+          'Penerbangan Subuh (05.00 - 07.00 WIB): disarankan penjemputan pukul 00.30 - 02.00 WIB dari Malang Kota (atau 30 menit lebih awal jika dari Kota Batu).',
+          'Penerbangan Pagi - Siang (08.00 - 14.00 WIB): minimal 4,5 sampai 5 jam sebelum jadwal boarding agar terhindar dari macet pagi arah Sidoarjo-Surabaya.',
+          'Penerbangan Sore - Malam (15.00 - 21.00 WIB): disarankan berangkat 5 jam sebelum pesawat lepas landas karena volume kendaraan jam pulang kantor di sekitar Waru cukup padat.',
+          'Penerbangan Internasional (Terminal 2): tambahkan cadangan 1 jam ekstra untuk antrean check-in dan imigrasi.',
+        ],
+      },
+      {
+        heading: 'Jangan Salah Terminal: Terminal 1 vs Terminal 2 Juanda',
+        paragraphs: [
+          'Pastikan Anda menginformasikan maskapai dan nomor penerbangan kepada admin atau driver sebelum berangkat. Secara umum, Terminal 1 (T1) melayani mayoritas penerbangan domestik (Lion Air, Batik Air, Citilink, Super Air Jet, Pelita Air, Sriwijaya), sedangkan Terminal 2 (T2) melayani seluruh penerbangan internasional serta sebagian penerbangan domestik Garuda Indonesia dan AirAsia.',
+        ],
+      },
+      {
+        heading: 'Tips Praktis Memesan Travel Malang Juanda 24 Jam',
+        bullets: [
+          'Kirim tangkapan layar jadwal penerbangan atau jam landing/takeoff saat booking via WhatsApp agar admin bisa merekomendasikan jam jemput paling aman.',
+          'Konfirmasikan jumlah koper besar jika membawa lebih dari satu koper per orang supaya ruang bagasi armada (Avanza, Innova, atau Hiace) disesuaikan.',
+          'Untuk rombongan keluarga 4-6 orang dengan jadwal mepet, opsi carter drop (private) sering kali lebih hemat waktu dan nyaris setara biayanya dengan beli kursi reguler.',
+        ],
+      },
+    ],
+    relatedLinks: [
+      { label: 'Travel Malang Juanda 24 Jam', to: '/travel-malang-juanda/' },
+      { label: 'Travel Juanda ke Malang', to: '/travel-juanda-malang/' },
+      { label: 'Travel Batu ke Juanda', to: '/travel-batu-juanda/' },
+      { label: 'Sewa Innova Reborn Malang', to: '/sewa-innova-reborn-malang/' },
+    ],
+  },
+  {
+    slug: 'beda-sunrise-puncak-b29-lumajang-dan-penanjakan-bromo',
+    title: 'Puncak B29 Lumajang vs Penanjakan Bromo: Mana yang Lebih Cocok untuk Trip Anda?',
+    metaTitle: 'Beda Sunrise Puncak B29 Lumajang vs Penanjakan Bromo (Panduan Lengkap)',
+    metaDescription:
+      'Bingung pilih Puncak B29 Argosari Lumajang atau Penanjakan Bromo? Cek perbandingan ketinggian, lautan awan, akses kendaraan, suhu, dan tips menggabungkan keduanya.',
+    keywords:
+      'beda b29 dan bromo, puncak b29 lumajang vs penanjakan bromo, wisata b29 argosari dari malang, negeri di atas awan lumajang, paket wisata b29 bromo',
+    category: 'Wisata Bromo & B29',
+    date: '2026-11-19',
+    readMinutes: 5,
+    lang: 'id',
+    image: 'https://upload.wikimedia.org/wikipedia/commons/thumb/a/ad/Argosari_negeri_di_atas_awan.jpg/1280px-Argosari_negeri_di_atas_awan.jpg',
+    imageAlt: 'Pemandangan Negeri di Atas Awan Puncak B29 Argosari Lumajang',
+    excerpt:
+      'Sama-sama menghadap Kaldera Tengger dan Gunung Semeru, tapi sensasi sunrise di Puncak B29 Argosari dan Penanjakan Bromo sangat berbeda. Ini perbandingan lengkapnya.',
+    sections: [
+      {
+        heading: 'Ketinggian dan Sudut Pandang Panorama',
+        paragraphs: [
+          'Penanjakan 1 Bromo berada di ketinggian sekitar 2.770 mdpl dan menjadi sudut pandang klasik untuk melihat jajaran Gunung Batok, Gunung Bromo, dan puncak Semeru dari sisi barat laut. Sementara itu, Puncak B29 di Desa Argosari, Senduro, Lumajang berdiri lebih tinggi di kisaran 2.900 mdpl pada sisi tenggara kaldera.',
+          'Karena posisinya lebih tinggi dan menghadap lembah luas Desa Argosari sekaligus Lautan Pasir Bromo, Puncak B29 terkenal dengan julukan Negeri di Atas Awan. Saat cuaca cerah di musim kemarau, hamparan awan putih tebal sering terlihat persis di bawah kaki pengunjung.',
+        ],
+      },
+      {
+        heading: 'Tingkat Keramaian dan Suasana',
+        bullets: [
+          'Penanjakan Bromo: sangat ramai terutama pada akhir pekan dan libur panjang karena menjadi tujuan utama open trip, tetapi fasilitas warung, toilet, dan akses langsung ke Kawah Bromo, Pasir Berbisik, serta Savana sangat lengkap.',
+          'Puncak B29 Lumajang: jauh lebih tenang dan cocok untuk fotografer lanskap, pencari ketenangan, atau wisatawan yang sudah pernah ke Bromo dan ingin sudut pandang baru.',
+        ],
+      },
+      {
+        heading: 'Akses Transportasi dari Malang',
+        paragraphs: [
+          'Untuk ke Penanjakan Bromo dari Malang, peserta cukup naik mobil/shuttle menuju rest area Tumpang atau Sukapura lalu berpindah ke Jeep 4WD yang langsung mengantar ke semua spot (Sunrise, Kawah, Savana).',
+          'Sementara untuk Puncak B29, mobil dari Malang menempuh perjalanan sekitar 3 sampai 3,5 jam menuju Desa Wisata Argosari. Karena tanjakan akhir menuju puncak sempit dan curam, dari basecamp Argosari perjalanan dilanjutkan menggunakan ojek warga lokal atau jeep khusus sekitar 15-20 menit.',
+        ],
+      },
+      {
+        heading: 'Bisa Digabung dalam Satu Perjalanan?',
+        paragraphs: [
+          'Sangat bisa. Banyak tamu memilih paket 2 hari 1 malam: hari pertama menikmati Air Terjun Tumpak Sewu atau camping di Puncak B29 Lumajang, lalu esok paginya menikmati sunrise B29 atau langsung melintas menuju Lautan Pasir Bromo menggunakan jalur jeep.',
+        ],
+      },
+    ],
+    relatedLinks: [
+      { label: 'Paket Wisata B29 Lumajang', to: '/paket-wisata-b29-lumajang/' },
+      { label: 'Paket Wisata Bromo', to: '/paket-wisata-bromo/' },
+      { label: 'Paket Wisata Ranu Regulo', to: '/paket-wisata-ranu-regulo/' },
+      { label: 'Paket Wisata Tumpak Sewu', to: '/paket-wisata-tumpak-sewu/' },
+    ],
+  },
+  {
+    slug: 'panduan-wisata-tumpak-sewu-dari-malang-rute-persiapan',
+    title: 'Panduan Lengkap Wisata Tumpak Sewu dari Malang: Rute, Jam Terbaik & Perlengkapan',
+    metaTitle: 'Panduan Wisata Tumpak Sewu dari Malang: Rute, Jam Terbaik & Tips Trekking',
+    metaDescription:
+      'Cara ke Air Terjun Tumpak Sewu (Coban Sewu) dari Malang: estimasi waktu, perbedaan Panorama Viewpoint dan dasar lembah, Goa Tetes, serta perlengkapan wajib trekking.',
+    keywords:
+      'cara ke tumpak sewu dari malang, panduan wisata tumpak sewu, persiapan trekking tumpak sewu, rute malang tumpak sewu goa tetes, tumpak sewu waterfall malang',
+    category: 'Wisata Alam',
+    date: '2026-11-20',
+    readMinutes: 5,
+    lang: 'id',
+    image: 'https://upload.wikimedia.org/wikipedia/commons/thumb/2/25/Tumpak_sewu_waterfall.jpg/1280px-Tumpak_sewu_waterfall.jpg',
+    imageAlt: 'Panorama Air Terjun Tumpak Sewu di perbatasan Malang dan Lumajang',
+    excerpt:
+      'Ingin berkunjung ke Tumpak Sewu dan Goa Tetes dalam satu hari dari Malang? Cek jam berangkat terbaik, tingkat kesulitan trekking, dan barang yang wajib dibawa.',
+    sections: [
+      {
+        heading: 'Rute dan Waktu Tempuh dari Kota Malang',
+        paragraphs: [
+          'Air Terjun Tumpak Sewu (Coban Sewu) terletak di perbatasan Kabupaten Malang (Ampelgading) dan Kabupaten Lumajang (Pronojiwo). Dari pusat Kota Malang, perjalanan darat melewati jalur Turen, Dampit, lalu Tirtoyudo atau Pronojiwo memakan waktu sekitar 2 hingga 2,5 jam.',
+          'Karena jalur Dampit hingga Pronojiwo banyak tikungan dan tanjakan perbukitan, sangat disarankan berangkat pukul 06.00 WIB dari Malang agar tiba sekitar pukul 08.30 WIB saat langit masih cerah dan puncak Gunung Semeru berpeluang terlihat jelas di belakang air terjun.',
+        ],
+      },
+      {
+        heading: 'Dua Pengalaman Utama: Panorama Viewpoint vs Dasar Lembah',
+        bullets: [
+          'Panorama Viewpoint (Atas): jalur pendek sekitar 10 menit jalan kaki dari loket. Cocok untuk semua usia termasuk keluarga dengan anak kecil atau orang tua, dengan sudut pandang tirai air terjun setengah lingkaran setinggi 120 meter.',
+          'Dasar Lembah & Goa Tetes (Trekking): menuruni tangga curam dan aliran air sekitar 30-40 menit. Di bawah, Anda bisa merasakan embun deras air terjun, lalu lanjut ke Telaga Biru, Tebing Nirwana, dan Goa Tetes. Sangat disarankan memakai jasa local guide resmi.',
+        ],
+      },
+      {
+        heading: 'Perlengkapan Wajib Sebelum Turun ke Dasar Tumpak Sewu',
+        bullets: [
+          'Sandal gunung atau water shoes anti selip (hindari sandal jepit tipis atau sepatu lari licin karena batu dan tangga basah).',
+          'Dry bag atau pelindung HP tahan air karena percikan kabut air di dasar lembah sangat deras.',
+          'Baju ganti, handuk kecil, dan plastik untuk pakaian basah (tersedia kamar bilas di area parkir atas).',
+          'Uang tunai secukupnya untuk tiket lokal, local guide, dan makan siang di warung sekitar.',
+        ],
+      },
+      {
+        heading: 'Kombinasi Favorit: Tumpak Sewu + Bromo (2D1N)',
+        paragraphs: [
+          'Bagi wisatawan dari luar kota maupun mancanegara yang datang lewat Bandara Juanda Surabaya atau Stasiun Malang, menggabungkan Tumpak Sewu di hari pertama lalu lanjut bermalam dekat Bromo untuk sunrise di hari kedua adalah rute paling hemat waktu dan tenaga.',
+        ],
+      },
+    ],
+    relatedLinks: [
+      { label: 'Paket Wisata Tumpak Sewu', to: '/paket-wisata-tumpak-sewu/' },
+      { label: 'Tour Bromo - Tumpak Sewu - Ijen', to: '/paket-wisata-bromo-tumpak-sewu-ijen/' },
+      { label: 'Paket Wisata Bromo', to: '/paket-wisata-bromo/' },
+      { label: 'Sewa Mobil Malang + Driver', to: '/sewa-mobil-malang/' },
+    ],
+  },
+  {
+    slug: 'east-java-overland-guide-bromo-tumpak-sewu-ijen-to-bali',
+    title: 'East Java Overland Guide: Mount Bromo, Tumpak Sewu & Ijen Blue Fire Tour to Bali',
+    metaTitle: 'East Java Tour Guide: Bromo, Tumpak Sewu & Ijen Blue Fire to Bali (3D2N/4D3N)',
+    metaDescription:
+      'Complete travel guide for international travelers planning a Mount Bromo, Tumpak Sewu Waterfall, and Mount Ijen Blue Fire tour from Surabaya or Malang to Ketapang Ferry Port (Bali).',
+    keywords:
+      'east java overland guide, bromo tumpak sewu ijen tour, surabaya to bali overland tour, tumpak sewu tour from malang, mount ijen blue fire guide, ketapang harbor bali',
+    category: 'International Guide',
+    date: '2026-11-21',
+    readMinutes: 6,
+    lang: 'en',
+    image: 'https://upload.wikimedia.org/wikipedia/commons/thumb/2/2e/Kawah_Ijen_crater.jpg/1280px-Kawah_Ijen_crater.jpg',
+    imageAlt: 'Turquoise acid crater lake at Mount Ijen, East Java Indonesia',
+    excerpt:
+      'Planning the classic East Java triangle from Surabaya or Malang to Bali? Here is the realistic 3D2N/4D3N route, entrance fee tips, Ijen health check info, and ferry drop-off guide.',
+    sections: [
+      {
+        heading: 'Why Start from Malang or Surabaya Airport (SUB)?',
+        paragraphs: [
+          'East Java holds three of Indonesia\'s most dramatic natural landmarks: Tumpak Sewu Waterfall, Mount Bromo Caldera, and Mount Ijen Blue Fire. Starting from Juanda International Airport in Surabaya (SUB) or Malang City allows you to move smoothly eastward without backtracking, finishing right at Ketapang Ferry Port in Banyuwangi for the 1-hour ferry crossing to Gilimanuk, Bali.',
+          'The reverse direction (starting from Bali / Ketapang Port -> Ijen -> Bromo -> Tumpak Sewu -> finishing in Malang or Surabaya) is equally popular and easy to arrange with a private car and driver.',
+        ],
+      },
+      {
+        heading: 'Recommended 3D2N vs 4D3N Itinerary',
+        bullets: [
+          'Day 1 (Malang / Surabaya -> Tumpak Sewu -> Bromo area): Morning pickup, explore Tumpak Sewu Panorama Viewpoint, valley waterfall trek, and Goa Tetes Cave with a local guide, then drive to your hotel near Mount Bromo.',
+          'Day 2 (Mount Bromo Sunrise -> Banyuwangi): 03:00 AM 4WD Jeep to Penanjakan / Kingkong Hill for sunrise, hike to Bromo Crater rim, breakfast, and scenic overland drive to Banyuwangi.',
+          'Day 3 (Mount Ijen Blue Fire -> Ketapang Port for Bali): 00:30 AM departure to Paltuding basecamp, 1.5-2 hour hike with gas mask and local guide to witness the Blue Fire and turquoise crater lake, then drop-off directly at Ketapang Ferry Terminal (or back to Surabaya/Malang).',
+          'Want a slower pace? Choose 4D3N to stay 1 night near Tumpak Sewu (Pronojiwo) and include a relaxed stop at Jodipan Colorful Village in Malang.',
+        ],
+      },
+      {
+        heading: 'Important Things Foreign Travelers Should Know',
+        bullets: [
+          'Mount Ijen Health Certificate: Hikers are required to present a simple medical fitness certificate, which can be obtained quickly at local clinics near Banyuwangi before the hike. Our driver assists with the process.',
+          'Monthly Maintenance Closure: Mount Ijen usually closes on the first Friday of every month for conservation maintenance. Always confirm your dates via WhatsApp before booking flights.',
+          'Packing Essentials: Bring a warm jacket (3-10°C at Bromo & Ijen dawn), sturdy hiking shoes, water shoes/grip sandals for Tumpak Sewu, and a dry bag for phones and cameras.',
+          'Transparent Pricing: Foreigner national park tickets (TNBTS Bromo & Ijen) differ from domestic rates. Always confirm whether entrance fees, 4WD Jeep, local guides, and gas masks are included in your quote.',
+        ],
+      },
+      {
+        heading: 'Booking a Private Driver vs Public Transport',
+        paragraphs: [
+          'Public buses and trains do not connect Tumpak Sewu, Cemoro Lawang (Bromo), and Paltuding (Ijen) directly, often costing extra days in transit. Hiring a private AC car with an experienced English-speaking driver lets you keep your luggage safely inside the car, travel on your own schedule, and connect seamlessly to the Bali ferry.',
+        ],
+      },
+    ],
+    relatedLinks: [
+      { label: 'Bromo - Tumpak Sewu - Ijen 3D2N/4D3N', to: '/paket-wisata-bromo-tumpak-sewu-ijen/' },
+      { label: 'Mount Bromo Sunrise Tour', to: '/paket-wisata-bromo/' },
+      { label: 'Tumpak Sewu Waterfall Tour', to: '/paket-wisata-tumpak-sewu/' },
+      { label: 'Mount Ijen Blue Fire Tour', to: '/paket-wisata-kawah-ijen/' },
+    ],
+  },
+  {
+    slug: 'rekomendasi-pantai-selatan-malang-jalur-jls-satu-hari',
+    title: 'Rute Explore 3 Pantai Selatan Malang dalam 1 Hari via Jalur Lintas Selatan (JLS)',
+    metaTitle: 'Rute Explore Pantai Selatan Malang 1 Hari via JLS (Tiga Warna, Teluk Asmara, Balekambang)',
+    metaDescription:
+      'Cara menyusun rute wisata Pantai Selatan Malang 1 hari lewat Jalur Lintas Selatan (JLS) yang mulus. Tips booking Pantai Tiga Warna, Teluk Asmara, Goa Cina, dan Balekambang.',
+    keywords:
+      'rute pantai selatan malang 1 hari, wisata pantai selatan malang jls, pantai tiga warna malang, pantai teluk asmara balekambang goa cina, sewa mobil pantai malang',
+    category: 'Wisata Malang',
+    date: '2026-11-21',
+    readMinutes: 4,
+    lang: 'id',
+    image: 'https://upload.wikimedia.org/wikipedia/commons/thumb/0/05/Balekambang_beach%2C_Pura_Amarta_Jati_in_the_middle_of_Ismoyo_island.jpg/1280px-Balekambang_beach%2C_Pura_Amarta_Jati_in_the_middle_of_Ismoyo_island.jpg',
+    imageAlt: 'Pantai Balekambang dan Pulau Ismoyo di Malang Selatan',
+    excerpt:
+      'Berbekal Jalur Lintas Selatan (JLS) yang kini mulus, Anda bisa mengunjungi 3 pantai eksotis Malang Selatan sekaligus dalam sehari tanpa kehabisan waktu di jalan.',
+    sections: [
+      {
+        heading: 'Pilihan Rute Searah Paling Efisien (Berangkat 07.00 dari Malang)',
+        paragraphs: [
+          'Kesalahan paling sering saat wisata ke Malang Selatan adalah memilih pantai yang berjauhan di barat dan timur sehingga habis waktu di perjalanan. Dengan memanfaatkan Jalur Lintas Selatan (JLS), susun rute searah dari timur ke barat (atau sebaliknya) agar waktu bersantai di pantai lebih maksimal.',
+        ],
+        bullets: [
+          'Opsi A (Santai & Foto): Pantai Teluk Asmara (pagi) -> Makan siang seafood di Sendang Biru -> Pantai Goa Cina (siang) -> Sunset di Pantai Balekambang atau Batu Bengkung.',
+          'Opsi B (Snorkeling & Konservasi): Full setengah hari di kawasan CMC Pantai Tiga Warna (Clungup, Gatra, Sapana, Tiga Warna), lalu lanjut santai sore di Pantai Teluk Asmara.',
+        ],
+      },
+      {
+        heading: 'Aturan Penting Jika Ingin ke Pantai Tiga Warna (CMC)',
+        bullets: [
+          'Wajib reservasi kuota harian jauh hari sebelum datang karena jumlah pengunjung dibatasi demi menjaga terumbu karang.',
+          'Kawasan CMC Pantai Tiga Warna tutup setiap hari Kamis untuk pemulihan ekosistem pantai.',
+          'Barang bawaan yang berpotensi menjadi sampah (botol plastik, bungkus makanan) akan dicatat saat masuk dan dicek ulang saat keluar.',
+        ],
+      },
+      {
+        heading: 'Pilih Armada yang Nyaman untuk Medan Pesisir Selatan',
+        paragraphs: [
+          'Sebagian besar jalur menuju Balekambang, Goa Cina, dan Teluk Asmara sudah beraspal halus dan dapat dilalui Avanza, Innova Reborn, hingga Hiace/Elf untuk rombongan. Gunakan layanan sewa mobil dengan driver yang paham jalur JLS agar Anda bisa beristirahat nyaman saat perjalanan pulang ke Kota Malang di malam hari.',
+        ],
+      },
+    ],
+    relatedLinks: [
+      { label: 'Paket Wisata Pantai Selatan Malang', to: '/paket-wisata-pantai-selatan-malang/' },
+      { label: 'City Tour Malang Batu', to: '/city-tour-malang-batu/' },
+      { label: 'Sewa Hiace Malang', to: '/sewa-hiace-malang/' },
+      { label: 'Sewa Mobil Malang', to: '/sewa-mobil-malang/' },
+    ],
+  },
+  {
+    slug: 'tips-memilih-armada-sewa-mobil-hiace-elf-malang-untuk-rombongan',
+    title: 'Innova, Hiace, atau Elf Long? Cara Memilih Armada Terbaik untuk Rombongan di Malang',
+    metaTitle: 'Perbandingan Sewa Innova, Hiace & Elf Long Malang untuk Rombongan',
+    metaDescription:
+      'Bingung pilih sewa Innova Reborn, Hiace Commuter/Premio, atau Elf Long di Malang? Simak perbandingan kapasitas kursi, bagasi koper, dan kenyamanan untuk wisata & ziarah.',
+    keywords:
+      'sewa hiace vs elf malang, sewa hiace premio malang, sewa elf long 18 seat malang, sewa innova malang dengan driver, rental mobil rombongan malang',
+    category: 'Tips Sewa Mobil',
+    date: '2026-11-22',
+    readMinutes: 4,
+    lang: 'id',
+    image: '/hiace-premio.webp',
+    imageAlt: 'Armada Toyota Hiace Premio Gunz Travel Malang untuk rombongan',
+    excerpt:
+      'Jangan hanya hitung jumlah kepala, hitung juga jumlah koper dan rute tujuan. Ini panduan cepat memilih Innova Reborn, Hiace, atau Elf Long agar perjalanan rombongan tetap lega.',
+    sections: [
+      {
+        heading: '1. Rombongan Keluarga Kecil (4 - 6 Orang): Avanza atau Innova Reborn',
+        paragraphs: [
+          'Jika peserta 4-5 orang dengan koper standar, Avanza atau Mobilio sudah sangat ekonomis untuk city tour Malang Batu atau antar jemput Bandara Juanda. Namun untuk perjalanan luar kota lebih dari 3 jam (Surabaya, Tumpak Sewu, Bromo, atau Banyuwangi) bersama orang tua atau tamu dinas, Innova Reborn jauh lebih unggul dari sisi suspensi, ruang kaki, dan kekedapan kabin.',
+        ],
+      },
+      {
+        heading: '2. Rombongan Menengah (8 - 14 Orang): Hiace Commuter atau Hiace Premio',
+        bullets: [
+          'Toyota Hiace Commuter (hingga 14 seat): pilihan favorit outing kantor, keluarga besar, dan wisata Malang-Batu-Bromo karena atap kabin tinggi dan akses keluar-masuk pintu geser yang lega.',
+          'Toyota Hiace Premio (10-12 seat): versi lebih modern dengan moncong depan lebih panjang sehingga getaran mesin lebih minim dan suspensi terasa jauh lebih empuk untuk perjalanan jarak jauh seperti Malang-Bali atau Malang-Jogja.',
+        ],
+      },
+      {
+        heading: '3. Rombongan Besar (14 - 18 Orang): Isuzu Elf Long',
+        paragraphs: [
+          'Jika peserta mencapai 15 hingga 18 orang dalam satu kendaraan agar lebih kompak dan hemat biaya dibandingkan menyewa 3 mobil kecil, Isuzu Elf Long 18 seat adalah solusi paling efisien. Sangat sering dipilih untuk rombongan ziarah Wali Songo, study tour, dan arisan keluarga.',
+        ],
+      },
+      {
+        heading: 'Rumus Cepat Hitung Kapasitas + Bagasi',
+        paragraphs: [
+          'Selalu sisakan 1-2 kursi kosong dari kapasitas maksimal apabila rombongan membawa banyak koper besar (misalnya penjemputan dari Bandara Juanda atau trip multi-hari Bromo-Ijen-Bali). Konsultasikan jumlah peserta dan perkiraan koper Anda via WhatsApp agar admin merekomendasikan unit paling pas.',
+        ],
+      },
+    ],
+    relatedLinks: [
+      { label: 'Sewa Hiace Malang', to: '/sewa-hiace-malang/' },
+      { label: 'Sewa Elf Long Malang', to: '/sewa-elf-malang/' },
+      { label: 'Sewa Innova Reborn Malang', to: '/sewa-innova-reborn-malang/' },
+      { label: 'Wisata Religi & Ziarah Wali', to: '/wisata-religi-malang/' },
+    ],
+  },
+]
+
+export function getPostBySlug(slug) {
+  return blogPosts.find((p) => p.slug === slug) || null
+}
+
+export function formatIndonesianDate(dateStr) {
+  if (!dateStr) return ''
+  const [year, month, day] = dateStr.split('-').map(Number)
+  const months = [
+    'Januari', 'Februari', 'Maret', 'April', 'Mei', 'Juni',
+    'Juli', 'Agustus', 'September', 'Oktober', 'November', 'Desember',
+  ]
+  if (!year || !month || !day) return dateStr
+  return `${day} ${months[month - 1]} ${year}`
+}

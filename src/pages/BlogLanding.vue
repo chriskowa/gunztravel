@@ -1,139 +1,41 @@
 <script setup>
-import { ref, computed, onMounted } from 'vue'
+import { computed, onMounted, onUnmounted, reactive, ref } from 'vue'
 import { FontAwesomeIcon } from '@fortawesome/vue-fontawesome'
 import {
-  faSearch,
-  faSpinner,
-  faChevronRight,
   faCalendarDays,
+  faChevronRight,
+  faClock,
   faFolderOpen,
-  faExclamationTriangle,
-  faArrowRight
+  faSearch,
 } from '@fortawesome/free-solid-svg-icons'
+import { blogPosts, formatIndonesianDate } from '../data/blogPosts'
+import { tourCrossLinks } from '../data/tours'
+import { useLang } from '../composables/useLang'
 
-// State variables
-const posts = ref([])
-const loading = ref(false)
-const error = ref(null)
+const { t } = useLang()
 const searchQuery = ref('')
-const page = ref(1)
-const perPage = 9
-const hasMore = ref(true)
+const activeCategory = ref('Semua')
+const brokenImages = reactive({})
 
-// Fetch blog posts from WordPress REST API
-async function fetchPosts(isLoadMore = false) {
-  loading.value = true
-  if (!isLoadMore) {
-    posts.value = []
-    page.value = 1
-    hasMore.value = true
-  }
-  error.value = null
-
-  try {
-    const response = await fetch(
-      `https://blog.gunztravel.com/wp-json/wp/v2/posts?_embed=1&per_page=${perPage}&page=${page.value}`
-    )
-
-    if (!response.ok) {
-      throw new Error(`Gagal mengambil data blog (Status: ${response.status})`)
-    }
-
-    const data = await response.json()
-    
-    if (data.length < perPage) {
-      hasMore.value = false
-    }
-
-    if (isLoadMore) {
-      posts.value = [...posts.value, ...data]
-    } else {
-      posts.value = data
-    }
-  } catch (err) {
-    console.error(err)
-    error.value = err.message || 'Terjadi kesalahan saat memuat artikel.'
-  } finally {
-    loading.value = false
-  }
-}
-
-// Load more handler
-function loadMore() {
-  if (loading.value || !hasMore.value) return
-  page.value += 1
-  fetchPosts(true)
-}
-
-// Client-side search and filtering
-const filteredPosts = computed(() => {
-  if (!searchQuery.value) return posts.value
-  const query = searchQuery.value.toLowerCase().trim()
-  return posts.value.filter((post) => {
-    const title = post.title?.rendered?.toLowerCase() || ''
-    const excerpt = post.excerpt?.rendered?.toLowerCase() || ''
-    return title.includes(query) || excerpt.includes(query)
-  })
+const categories = computed(() => {
+  const unique = Array.from(new Set(blogPosts.map((p) => p.category)))
+  return ['Semua', ...unique]
 })
 
-// Helper: Format date in Indonesian
-function formatDate(dateStr) {
-  if (!dateStr) return ''
-  const date = new Date(dateStr)
-  if (isNaN(date.getTime())) return dateStr
-  const day = date.getDate()
-  const months = [
-    'Januari', 'Februari', 'Maret', 'April', 'Mei', 'Juni',
-    'Juli', 'Agustus', 'September', 'Oktober', 'November', 'Desember'
-  ]
-  const month = months[date.getMonth()]
-  const year = date.getFullYear()
-  return `${day} ${month} ${year}`
-}
-
-// Helper: Extract category name from WP embedded structure
-function getCategoryName(post) {
-  try {
-    const terms = post._embedded?.['wp:term']?.[0]
-    if (terms && terms.length > 0) {
-      return terms[0].name
-    }
-  } catch (e) {
-    // Fail silently and return default
-  }
-  return 'Berita'
-}
-
-// Helper: Clean WordPress HTML text for excerpts
-function stripHtml(html) {
-  if (!html) return ''
-  let text = html.replace(/<[^>]*>/g, '')
-  text = text.replace(/&nbsp;/g, ' ')
-             .replace(/&amp;/g, '&')
-             .replace(/&lt;/g, '<')
-             .replace(/&gt;/g, '>')
-             .replace(/&quot;/g, '"')
-             .replace(/&#39;/g, "'")
-             .replace(/&rsquo;/g, "'")
-             .replace(/&ldquo;/g, '"')
-             .replace(/&rdquo;/g, '"')
-             .replace(/\[&hellip;\]/g, '...')
-  return text.trim()
-}
-
-// Helper: Extract featured image URL
-function getFeaturedImage(post) {
-  try {
-    const media = post._embedded?.['wp:featuredmedia']?.[0]
-    if (media) {
-      // Prefer medium large or large size for optimal loading/display quality, or fallback to source_url
-      return media.media_details?.sizes?.medium_large?.source_url || media.source_url
-    }
-  } catch (e) {
-    // Fail silently
-  }
-  return null
-}
+const filteredPosts = computed(() => {
+  const query = searchQuery.value.toLowerCase().trim()
+  return blogPosts.filter((post) => {
+    const matchCategory = activeCategory.value === 'Semua' || post.category === activeCategory.value
+    if (!matchCategory) return false
+    if (!query) return true
+    return (
+      post.title.toLowerCase().includes(query) ||
+      post.excerpt.toLowerCase().includes(query) ||
+      post.category.toLowerCase().includes(query) ||
+      (post.keywords || '').toLowerCase().includes(query)
+    )
+  })
+})
 
 function setJsonLd(id, data) {
   let el = document.getElementById(id)
@@ -146,183 +48,194 @@ function setJsonLd(id, data) {
   el.textContent = JSON.stringify(data)
 }
 
-function removeJsonLd(id) {
-  document.getElementById(id)?.remove()
-}
-
 onMounted(() => {
-  fetchPosts()
-  
+  const baseUrl = 'https://gunztravel.com'
+  setJsonLd('ld-blog-collection', {
+    '@context': 'https://schema.org',
+    '@type': 'CollectionPage',
+    '@id': `${baseUrl}/blog/#webpage`,
+    name: 'Blog & Panduan Wisata Jawa Timur Gunz Travel',
+    url: `${baseUrl}/blog/`,
+    isPartOf: { '@id': `${baseUrl}/#website` },
+    about: { '@id': `${baseUrl}/#organization` },
+    description: 'Kumpulan panduan travel Malang Juanda, sewa mobil Malang, wisata Bromo, Puncak B29 Lumajang, Tumpak Sewu, dan Kawah Ijen.',
+    mainEntity: {
+      '@type': 'ItemList',
+      itemListElement: blogPosts.map((post, idx) => ({
+        '@type': 'ListItem',
+        position: idx + 1,
+        url: `${baseUrl}/blog/${post.slug}/`,
+        name: post.title,
+      })),
+    },
+  })
+
   setJsonLd('ld-breadcrumb-blog', {
     '@context': 'https://schema.org',
     '@type': 'BreadcrumbList',
     itemListElement: [
-      { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://gunztravel.com/' },
-      { '@type': 'ListItem', position: 2, name: 'Blog & Tips Perjalanan', item: 'https://gunztravel.com/blog/' },
+      { '@type': 'ListItem', position: 1, name: 'Home', item: `${baseUrl}/` },
+      { '@type': 'ListItem', position: 2, name: 'Blog', item: `${baseUrl}/blog/` },
     ],
   })
 })
 
-import { onUnmounted } from 'vue'
 onUnmounted(() => {
-  removeJsonLd('ld-breadcrumb-blog')
+  document.getElementById('ld-blog-collection')?.remove()
+  document.getElementById('ld-breadcrumb-blog')?.remove()
 })
 </script>
 
 <template>
-  <main class="min-h-screen bg-[#fffdf7] pb-16">
-    <!-- Hero Section -->
-    <section class="relative overflow-hidden bg-gradient-to-br from-orange-50 via-white to-amber-50 px-4 py-16 lg:px-6 lg:py-24">
-      <div class="absolute -right-24 -top-24 h-96 w-96 rounded-full bg-brand-100/40 blur-3xl"></div>
-      <div class="absolute -left-24 -bottom-24 h-96 w-96 rounded-full bg-amber-100/30 blur-3xl"></div>
-      
-      <div class="relative mx-auto max-w-7xl text-center">
-        <p class="mb-4 text-sm font-extrabold uppercase tracking-widest text-brand-700">Gunz Travel Blog</p>
-        <h1 class="text-4xl font-black leading-tight tracking-tight text-slate-950 sm:text-5xl lg:text-6xl">
-          Artikel & Tips Perjalanan
-        </h1>
-        <p class="mx-auto mt-6 max-w-2xl text-base leading-relaxed text-slate-600 sm:text-lg">
-          Kumpulan informasi rute travel, rekomendasi wisata Malang-Batu, tips sewa mobil, dan update destinasi terkini dari Gunz Travel.
-        </p>
-
-        <!-- Search Bar -->
-        <div class="mx-auto mt-10 max-w-md">
-          <div class="relative flex items-center rounded-full border border-slate-200 bg-white p-1.5 shadow-soft focus-within:border-brand-400 focus-within:ring-2 focus-within:ring-brand-100">
-            <span class="pl-4 text-slate-400">
-              <font-awesome-icon :icon="faSearch" />
-            </span>
-            <input
-              type="text"
-              v-model="searchQuery"
-              placeholder="Cari artikel..."
-              class="w-full bg-transparent px-3 py-2 text-sm text-slate-800 placeholder-slate-400 outline-none"
-              aria-label="Cari artikel blog"
-            />
+  <main class="overflow-x-hidden">
+    <!-- Hero -->
+    <section class="hero-grid border-b border-slate-200/70 bg-white py-8 sm:py-12 lg:py-16">
+      <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <div class="flex flex-col gap-5 lg:flex-row lg:items-end lg:justify-between">
+          <div class="max-w-3xl">
+            <p class="text-xs font-extrabold uppercase tracking-[0.16em] text-brand-700">
+              {{ t('Jurnal & Panduan Wisata', 'Travel Journal & Guides') }}
+            </p>
+            <h1 class="mt-2 text-2xl font-black tracking-tight text-slate-950 sm:text-4xl lg:text-5xl">
+              {{ t('Blog Gunz Travel Malang', 'Gunz Travel Guides & Tips') }}
+            </h1>
+            <p class="mt-3 text-sm leading-6 text-slate-600 sm:mt-4 sm:text-lg sm:leading-7">
+              {{
+                t(
+                  'Panduan praktis seputar Travel Malang Juanda 24 Jam, Puncak B29 Lumajang, Tumpak Sewu, Kawah Ijen, hingga tips sewa mobil di Malang.',
+                  'Practical travel guides covering Juanda Airport shuttles, Mount Bromo, B29 Peak, Tumpak Sewu Waterfall, and Ijen Crater overland routes.',
+                )
+              }}
+            </p>
           </div>
+
+          <div class="w-full lg:max-w-xs">
+            <div class="flex items-center rounded-xl border border-slate-300 bg-slate-50 px-3.5 py-1 transition focus-within:border-brand-700 focus-within:bg-white">
+              <font-awesome-icon :icon="faSearch" class="text-xs text-slate-500" />
+              <input
+                v-model="searchQuery"
+                type="search"
+                :placeholder="t('Cari panduan Bromo, Juanda...', 'Search Bromo, Juanda, Ijen...')"
+                :aria-label="t('Cari artikel blog', 'Search articles')"
+                class="h-10 w-full bg-transparent pl-2.5 text-sm font-medium text-slate-900 placeholder:text-slate-400 focus:outline-none"
+              />
+            </div>
+          </div>
+        </div>
+
+        <div class="mt-6 flex flex-wrap gap-2">
+          <button
+            v-for="cat in categories"
+            :key="cat"
+            type="button"
+            class="min-h-[40px] rounded-xl px-4 py-2 text-xs font-extrabold transition"
+            :class="
+              activeCategory === cat
+                ? 'bg-ink-900 text-white'
+                : 'border border-slate-200 bg-white text-slate-700 hover:border-brand-300 hover:bg-brand-50 hover:text-brand-800'
+            "
+            @click="activeCategory = cat"
+          >
+            {{ cat === 'Semua' ? t('Semua', 'All') : cat }}
+          </button>
         </div>
       </div>
     </section>
 
-    <!-- Blog Posts List -->
-    <section class="mx-auto max-w-7xl px-4 py-12 lg:px-6">
-      <!-- Loading State (Initially fetching data) -->
-      <div v-if="loading && posts.length === 0" class="grid gap-8 sm:grid-cols-2 lg:grid-cols-3">
-        <div
-          v-for="i in 6"
-          :key="i"
-          class="overflow-hidden rounded-[2rem] border border-slate-200/60 bg-white p-5 shadow-soft"
-        >
-          <div class="aspect-video w-full animate-pulse rounded-2xl bg-slate-200"></div>
-          <div class="mt-6 space-y-3">
-            <div class="h-4 w-24 animate-pulse rounded-full bg-slate-200"></div>
-            <div class="h-6 w-full animate-pulse rounded bg-slate-200"></div>
-            <div class="h-6 w-4/5 animate-pulse rounded bg-slate-200"></div>
-            <div class="h-4 w-full animate-pulse rounded bg-slate-200"></div>
-            <div class="h-4 w-2/3 animate-pulse rounded bg-slate-200"></div>
-            <div class="pt-4">
-              <div class="h-4 w-32 animate-pulse rounded bg-slate-200"></div>
+    <!-- Articles Grid -->
+    <section class="py-10 lg:py-16">
+      <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <div v-if="filteredPosts.length === 0" class="rounded-2xl border border-slate-200 bg-white p-8 text-center">
+          <div class="mx-auto flex h-12 w-12 items-center justify-center rounded-xl bg-brand-50 text-lg text-brand-800">
+            <font-awesome-icon :icon="faSearch" />
+          </div>
+          <h2 class="mt-4 text-xl font-black text-slate-950">{{ t('Artikel Tidak Ditemukan', 'No Articles Found') }}</h2>
+          <p class="mt-1.5 text-sm text-slate-600">
+            {{ t('Coba kata kunci lain atau pilih kategori Semua untuk melihat seluruh panduan perjalanan.', 'Try another search keyword or reset category filters.') }}
+          </p>
+          <button
+            type="button"
+            class="mt-5 inline-flex min-h-[44px] items-center justify-center rounded-xl border border-slate-300 bg-white px-5 py-2.5 text-sm font-extrabold text-slate-800 transition hover:bg-brand-50 hover:text-brand-800"
+            @click="searchQuery = ''; activeCategory = 'Semua'"
+          >
+            {{ t('Tampilkan Semua Artikel', 'Show All Articles') }}
+          </button>
+        </div>
+
+        <div v-else class="grid gap-4 sm:gap-6 md:grid-cols-2 lg:grid-cols-3">
+          <router-link
+            v-for="post in filteredPosts"
+            :key="post.slug"
+            :to="`/blog/${post.slug}/`"
+            class="group flex flex-col overflow-hidden rounded-2xl border border-slate-200 bg-white transition hover:-translate-y-0.5 hover:border-brand-300 hover:shadow-soft"
+          >
+            <div class="relative aspect-[16/10] w-full overflow-hidden bg-slate-100">
+              <img
+                v-if="post.image && !brokenImages[post.slug]"
+                :src="$asset(post.image)"
+                :alt="post.imageAlt || post.title"
+                class="h-full w-full object-cover transition duration-500 group-hover:scale-105"
+                loading="lazy"
+                decoding="async"
+                referrerpolicy="no-referrer"
+                @error="brokenImages[post.slug] = true"
+              />
+              <div v-else class="flex h-full w-full items-center justify-center bg-ink-900 p-6 text-center text-white">
+                <span class="text-sm font-black text-brand-300">{{ post.category }}</span>
+              </div>
+              <span class="absolute left-3 top-3 inline-flex items-center gap-1.5 rounded-xl bg-brand-500 px-2.5 py-1 text-xs font-extrabold text-ink-900 shadow-sm">
+                <font-awesome-icon :icon="faFolderOpen" class="text-[10px]" />
+                {{ post.category }}
+              </span>
             </div>
+
+            <div class="flex flex-1 flex-col p-4 sm:p-6">
+              <div class="flex flex-wrap items-center gap-4 text-xs font-bold text-slate-500">
+                <span class="inline-flex items-center gap-1.5">
+                  <font-awesome-icon :icon="faCalendarDays" />
+                  {{ formatIndonesianDate(post.date) }}
+                </span>
+                <span class="inline-flex items-center gap-1.5">
+                  <font-awesome-icon :icon="faClock" />
+                  {{ post.readMinutes }} {{ t('menit baca', 'min read') }}
+                </span>
+              </div>
+
+              <h2 class="mt-2.5 text-lg font-black leading-snug text-slate-950 transition group-hover:text-brand-800 sm:text-xl">
+                {{ post.title }}
+              </h2>
+
+              <p class="mt-2 line-clamp-3 flex-1 text-sm leading-6 text-slate-600">
+                {{ post.excerpt }}
+              </p>
+
+              <div class="mt-4 flex items-center gap-1.5 border-t border-slate-100 pt-3.5 text-sm font-extrabold text-brand-800">
+                <span>{{ post.lang === 'en' ? 'Read Full Guide' : t('Baca Panduan', 'Read Guide') }}</span>
+                <font-awesome-icon :icon="faChevronRight" class="h-3 w-3 transition group-hover:translate-x-0.5" />
+              </div>
+            </div>
+          </router-link>
+        </div>
+
+        <!-- Service Crosslinks Directory -->
+        <div class="mt-10 rounded-2xl border border-slate-200 bg-white p-5 sm:p-7">
+          <p class="text-xs font-extrabold uppercase tracking-wider text-brand-700">
+            {{ t('Layanan Travel, Sewa Mobil & Paket Wisata', 'Travel, Car Rental & Tour Packages') }}
+          </p>
+          <div class="mt-3.5 flex flex-wrap gap-2">
+            <router-link to="/travel-malang-juanda/" class="rounded-xl bg-brand-50 px-3.5 py-2 text-xs font-extrabold text-brand-800 ring-1 ring-brand-200 hover:bg-brand-100">Travel Malang Juanda</router-link>
+            <router-link to="/travel-malang-surabaya/" class="rounded-xl bg-brand-50 px-3.5 py-2 text-xs font-extrabold text-brand-800 ring-1 ring-brand-200 hover:bg-brand-100">Travel Malang Surabaya</router-link>
+            <router-link to="/sewa-mobil-malang/" class="rounded-xl bg-brand-50 px-3.5 py-2 text-xs font-extrabold text-brand-800 ring-1 ring-brand-200 hover:bg-brand-100">{{ t('Sewa Mobil Malang', 'Malang Car Rental') }}</router-link>
+            <router-link
+              v-for="link in tourCrossLinks"
+              :key="link.to"
+              :to="link.to"
+              class="rounded-xl bg-slate-100 px-3.5 py-2 text-xs font-extrabold text-slate-800 transition hover:bg-slate-200"
+            >
+              {{ link.label }}
+            </router-link>
           </div>
         </div>
-      </div>
-
-      <!-- Error State -->
-      <div v-else-if="error" class="rounded-[2rem] border border-red-100 bg-red-50/50 p-8 text-center sm:p-12">
-        <div class="mx-auto flex h-16 w-16 items-center justify-center rounded-3xl bg-red-100 text-2xl text-red-700">
-          <font-awesome-icon :icon="faExclamationTriangle" />
-        </div>
-        <h3 class="mt-6 text-xl font-black text-slate-950">Gagal Memuat Artikel</h3>
-        <p class="mt-2 text-sm text-slate-600 max-w-md mx-auto">{{ error }}</p>
-        <button
-          @click="fetchPosts(false)"
-          class="mt-6 inline-flex items-center gap-2 rounded-full bg-brand-500 px-6 py-3 text-sm font-extrabold text-ink-900 transition hover:bg-ink-900 hover:text-white"
-        >
-          Coba Lagi
-        </button>
-      </div>
-
-      <!-- Empty State -->
-      <div v-else-if="filteredPosts.length === 0" class="rounded-[2rem] border border-slate-200 bg-white p-12 text-center">
-        <div class="mx-auto flex h-16 w-16 items-center justify-center rounded-3xl bg-brand-50 text-2xl text-brand-700">
-          <font-awesome-icon :icon="faSearch" />
-        </div>
-        <h3 class="mt-6 text-xl font-black text-slate-950">Artikel Tidak Ditemukan</h3>
-        <p class="mt-2 text-sm text-slate-600 max-w-md mx-auto">
-          Tidak ada artikel yang cocok dengan kata kunci "{{ searchQuery }}". Cobalah kata kunci lainnya.
-        </p>
-        <button
-          @click="searchQuery = ''"
-          class="mt-6 inline-flex items-center gap-2 rounded-full border border-slate-300 bg-white px-6 py-3 text-sm font-extrabold text-slate-800 transition hover:bg-brand-50"
-        >
-          Bersihkan Pencarian
-        </button>
-      </div>
-
-      <!-- Posts Grid -->
-      <div v-else class="grid gap-8 sm:grid-cols-2 lg:grid-cols-3">
-        <router-link
-          v-for="post in filteredPosts"
-          :key="post.id"
-          :to="'/blog/' + post.slug"
-          class="group flex flex-col overflow-hidden rounded-[2rem] border border-slate-200/60 bg-white p-5 shadow-soft transition-all duration-300 hover:-translate-y-1.5 hover:border-brand-200 hover:shadow-xl"
-        >
-          <!-- Thumbnail Image -->
-          <div class="relative aspect-video w-full overflow-hidden rounded-2xl bg-slate-100">
-            <img
-              v-if="getFeaturedImage(post)"
-              :src="getFeaturedImage(post)"
-              :alt="post.title?.rendered"
-              class="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
-              loading="lazy"
-            />
-            <!-- Fallback design if no image -->
-            <div v-else class="flex h-full w-full items-center justify-center bg-gradient-to-br from-brand-500/20 via-amber-50 to-brand-100 text-center">
-              <span class="text-sm font-bold text-brand-800">Gunz Travel</span>
-            </div>
-            
-            <!-- Category Badge -->
-            <span class="absolute left-3 top-3 inline-flex items-center gap-1.5 rounded-full bg-brand-500 px-3.5 py-1.5 text-xs font-extrabold text-ink-900 shadow-sm">
-              <font-awesome-icon :icon="faFolderOpen" class="text-[10px]" />
-              {{ getCategoryName(post) }}
-            </span>
-          </div>
-
-          <!-- Post Content Details -->
-          <div class="flex flex-1 flex-col pt-6">
-            <!-- Metadata (Date) -->
-            <div class="flex items-center gap-2 text-xs font-bold text-slate-500">
-              <font-awesome-icon :icon="faCalendarDays" />
-              <span>{{ formatDate(post.date) }}</span>
-            </div>
-
-            <!-- Title -->
-            <h2 class="mt-3 text-xl font-black leading-snug text-slate-950 transition group-hover:text-brand-700" v-html="post.title?.rendered">
-            </h2>
-
-            <!-- Excerpt -->
-            <p class="mt-3 line-clamp-3 text-sm leading-relaxed text-slate-600" v-html="stripHtml(post.excerpt?.rendered)">
-            </p>
-
-            <!-- Card Action (Read More link) -->
-            <div class="mt-auto pt-6 border-t border-slate-100 flex items-center justify-between text-sm font-extrabold text-brand-800">
-              <span>Baca Selengkapnya</span>
-              <font-awesome-icon :icon="faChevronRight" class="h-3 w-3 transition-transform duration-300 group-hover:translate-x-1" />
-            </div>
-          </div>
-        </router-link>
-      </div>
-
-      <!-- Pagination / Load More Button -->
-      <div v-if="hasMore && filteredPosts.length > 0 && searchQuery === ''" class="mt-16 text-center">
-        <button
-          @click="loadMore"
-          :disabled="loading"
-          class="cta-glow inline-flex items-center gap-2.5 rounded-full bg-brand-500 px-8 py-4 text-sm font-extrabold text-ink-900 transition hover:bg-ink-900 hover:text-white disabled:opacity-70 disabled:cursor-not-allowed"
-        >
-          <font-awesome-icon v-if="loading" :icon="faSpinner" class="animate-spin" />
-          <span>{{ loading ? 'Memuat...' : 'Muat Lebih Banyak' }}</span>
-          <font-awesome-icon v-if="!loading" :icon="faArrowRight" class="text-xs" />
-        </button>
       </div>
     </section>
   </main>

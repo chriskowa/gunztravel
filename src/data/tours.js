@@ -16,6 +16,28 @@ export const toursData = {
         'Open trip dan private trip Gunung Bromo dari Malang maupun Surabaya. Nikmati golden sunrise Penanjakan, Kawah Bromo, Lautan Pasir, dan Bukit Teletubbies dengan jeep 4WD dan driver berpengalaman.',
       heroImage: '/bromo.webp',
       badge: 'Favorit Bule & Lokal',
+      gallery: [
+        {
+          src: '/bromo.webp',
+          alt: 'Sunrise Gunung Bromo dengan Jeep 4WD - Gunz Travel',
+          caption: 'Golden Sunrise Gunung Bromo & Kaldera Tengger',
+        },
+        {
+          src: '/images/hero/bromo-mountain.webp',
+          alt: 'Panorama Puncak Penanjakan Gunung Bromo',
+          caption: 'Viewpoint Penanjakan & Gunung Batok',
+        },
+        {
+          src: 'https://upload.wikimedia.org/wikipedia/commons/thumb/4/47/Crater_of_Mount_Bromo%2C_Java%2C_Indonesia%2C_20220820_0540_9412.jpg/1280px-Crater_of_Mount_Bromo%2C_Java%2C_Indonesia%2C_20220820_0540_9412.jpg',
+          alt: 'Kawah Gunung Bromo Jawa Timur',
+          caption: 'Kawah Aktif Gunung Bromo',
+        },
+        {
+          src: 'https://upload.wikimedia.org/wikipedia/commons/thumb/2/2b/Crater_of_Mount_Bromo%2C_Java%2C_Indonesia%2C_20220820_0558_9456.jpg/1280px-Crater_of_Mount_Bromo%2C_Java%2C_Indonesia%2C_20220820_0558_9456.jpg',
+          alt: 'Lautan Pasir & Kawah Bromo',
+          caption: 'Eksplorasi Bibir Kawah & Lautan Pasir',
+        },
+      ],
       highlightMeta: {
         duration: '12 Jam / 2D1N',
         pickup: 'Malang, Batu & Surabaya',
@@ -164,6 +186,23 @@ export const toursData = {
         'Nikmati panorama lautan awan dari ketinggian 2.900 mdpl di Desa Argosari, Lumajang. View megah Kaldera Bromo dan Gunung Semeru dari sisi tertinggi kawasan Tengger.',
       heroImage: 'https://upload.wikimedia.org/wikipedia/commons/thumb/a/ad/Argosari_negeri_di_atas_awan.jpg/1280px-Argosari_negeri_di_atas_awan.jpg',
       badge: 'Negeri di Atas Awan',
+      gallery: [
+        {
+          src: 'https://upload.wikimedia.org/wikipedia/commons/thumb/a/ad/Argosari_negeri_di_atas_awan.jpg/1280px-Argosari_negeri_di_atas_awan.jpg',
+          alt: 'Negeri di Atas Awan Desa Argosari Puncak B29 Lumajang',
+          caption: 'Lautan Awan Puncak B29 Argosari (2.900 mdpl)',
+        },
+        {
+          src: 'https://upload.wikimedia.org/wikipedia/commons/thumb/0/0d/Puncak_B29_View.jpg/1280px-Puncak_B29_View.jpg',
+          alt: 'Pemandangan Kaldera Bromo dari Puncak B29 Lumajang',
+          caption: 'Panorama Kaldera Bromo dari Sisi B29',
+        },
+        {
+          src: 'https://upload.wikimedia.org/wikipedia/commons/thumb/6/6e/Puncak_b29.jpg/1280px-Puncak_b29.jpg',
+          alt: 'Sunrise di Puncak B29 Lumajang',
+          caption: 'Golden Sunrise Negeri di Atas Awan B29',
+        },
+      ],
       highlightMeta: {
         duration: '1 Day / 2D1N',
         pickup: 'Malang, Lumajang & Surabaya',
@@ -283,6 +322,23 @@ export const toursData = {
         'Jelajahi "Niagara-nya Indonesia" di perbatasan Malang dan Lumajang. Paket lengkap meliputi Panorama Viewpoint, trekking ke dasar air terjun, Telaga Biru, dan Goa Tetes.',
       heroImage: 'https://upload.wikimedia.org/wikipedia/commons/thumb/2/25/Tumpak_sewu_waterfall.jpg/1280px-Tumpak_sewu_waterfall.jpg',
       badge: 'Top Destinasi Bule & Lokal',
+      gallery: [
+        {
+          src: 'https://upload.wikimedia.org/wikipedia/commons/thumb/2/25/Tumpak_sewu_waterfall.jpg/1280px-Tumpak_sewu_waterfall.jpg',
+          alt: 'Panorama Viewpoint Air Terjun Tumpak Sewu',
+          caption: 'Panorama Viewpoint Air Terjun Tumpak Sewu',
+        },
+        {
+          src: 'https://upload.wikimedia.org/wikipedia/commons/thumb/8/82/Tumpak_sewu.jpg/1280px-Tumpak_sewu.jpg',
+          alt: 'Dasar Lembah Air Terjun Tumpak Sewu',
+          caption: 'Dasar Lembah Tumpak Sewu (Coban Sewu)',
+        },
+        {
+          src: 'https://upload.wikimedia.org/wikipedia/commons/thumb/8/8f/Air_rerjun_Tumpak_Sewu.jpg/1280px-Air_rerjun_Tumpak_Sewu.jpg',
+          alt: 'Tirai Air Terjun Tumpak Sewu dengan Latar Semeru',
+          caption: 'Tirai Air Terjun Setengah Lingkaran',
+        },
+      ],
       highlightMeta: {
         duration: '1 Day (10-12 Jam)',
         pickup: 'Malang, Batu & Surabaya',
@@ -402,6 +458,23 @@ export const toursData = {
         'Saksikan fenomena langka api biru (Blue Fire) dan danau kawah asam toska terbesar di dunia. Berangkat nyaman dari Malang atau Surabaya dengan opsi drop langsung ke Pelabuhan Ketapang menuju Bali.',
       heroImage: 'https://upload.wikimedia.org/wikipedia/commons/thumb/2/2e/Kawah_Ijen_crater.jpg/1280px-Kawah_Ijen_crater.jpg',
       badge: 'Blue Fire Fenomena Dunia',
+      gallery: [
+        {
+          src: 'https://upload.wikimedia.org/wikipedia/commons/thumb/2/2e/Kawah_Ijen_crater.jpg/1280px-Kawah_Ijen_crater.jpg',
+          alt: 'Danau Kawah Ijen Banyuwangi Berwarna Toska',
+          caption: 'Danau Kawah Asam Toska Gunung Ijen',
+        },
+        {
+          src: 'https://upload.wikimedia.org/wikipedia/commons/thumb/f/f5/Kawah-Ijen_Indonesia_Acidious-Lake-at_the-floor-of-the-crater-01.jpg/1280px-Kawah-Ijen_Indonesia_Acidious-Lake-at_the-floor-of-the-crater-01.jpg',
+          alt: 'Pemandangan Kaldera Kawah Ijen saat Pagi',
+          caption: 'Panorama Dinding Kaldera Kawah Ijen',
+        },
+        {
+          src: 'https://upload.wikimedia.org/wikipedia/commons/thumb/8/82/Kawah-Ijen_Indonesia_Ijen-Sulfur-Miner-01.jpg/1280px-Kawah-Ijen_Indonesia_Ijen-Sulfur-Miner-01.jpg',
+          alt: 'Jalur Tambang Belerang Kawah Ijen Banyuwangi',
+          caption: 'Area Kawah & Aktivitas Penambang Belerang',
+        },
+      ],
       highlightMeta: {
         duration: '2D1N / Drop Bali',
         pickup: 'Malang, Surabaya & Banyuwangi',
@@ -516,6 +589,23 @@ export const toursData = {
         'Segitiga Emas wisata Jawa Timur dalam satu perjalanan mulus: Sunrise Gunung Bromo, Air Terjun Tumpak Sewu, dan Blue Fire Kawah Ijen. Bisa start Malang/Surabaya dan finish di Pelabuhan Ketapang (Bali).',
       heroImage: '/bromo.webp',
       badge: 'East Java Overland #1',
+      gallery: [
+        {
+          src: '/bromo.webp',
+          alt: 'Mount Bromo Sunrise - East Java Overland',
+          caption: '1. Sunrise Gunung Bromo (Penanjakan & Kawah)',
+        },
+        {
+          src: 'https://upload.wikimedia.org/wikipedia/commons/thumb/2/25/Tumpak_sewu_waterfall.jpg/1280px-Tumpak_sewu_waterfall.jpg',
+          alt: 'Tumpak Sewu Waterfall - East Java Overland',
+          caption: '2. Air Terjun Tumpak Sewu & Goa Tetes',
+        },
+        {
+          src: 'https://upload.wikimedia.org/wikipedia/commons/thumb/2/2e/Kawah_Ijen_crater.jpg/1280px-Kawah_Ijen_crater.jpg',
+          alt: 'Kawah Ijen Crater Lake - East Java Overland to Bali',
+          caption: '3. Kawah Ijen Blue Fire & Drop Pelabuhan Ketapang (Bali)',
+        },
+      ],
       highlightMeta: {
         duration: '3D2N / 4D3N',
         pickup: 'Surabaya (SUB) / Malang',
@@ -616,6 +706,8 @@ export const toursData = {
       title: 'Paket Wisata Pantai Selatan Malang - Tiga Warna, Balekambang, Goa Cina & Teluk Asmara',
       description:
         'Paket wisata Pantai Selatan Malang 1 hari dari Malang/Batu. Kunjungi Pantai Tiga Warna, Balekambang, Teluk Asmara, Goa Cina, dan Batu Bengkung dengan mobil + driver berpengalaman.',
+      keywords:
+        'paket wisata pantai selatan malang, trip pantai tiga warna malang, wisata pantai balekambang, pantai teluk asmara malang, sewa mobil pantai selatan malang',
       ogImage: 'https://upload.wikimedia.org/wikipedia/commons/thumb/0/05/Balekambang_beach%2C_Pura_Amarta_Jati_in_the_middle_of_Ismoyo_island.jpg/1280px-Balekambang_beach%2C_Pura_Amarta_Jati_in_the_middle_of_Ismoyo_island.jpg',
     },
     props: {
@@ -624,6 +716,23 @@ export const toursData = {
         'Eksplorasi gugusan pantai eksotis di pesisir selatan Malang: Pantai Tiga Warna (snorkeling), Balekambang, Teluk Asmara, Goa Cina, hingga Batu Bengkung dalam satu hari penuh.',
       heroImage: 'https://upload.wikimedia.org/wikipedia/commons/thumb/0/05/Balekambang_beach%2C_Pura_Amarta_Jati_in_the_middle_of_Ismoyo_island.jpg/1280px-Balekambang_beach%2C_Pura_Amarta_Jati_in_the_middle_of_Ismoyo_island.jpg',
       badge: 'Favorit Wisatawan Lokal',
+      gallery: [
+        {
+          src: 'https://upload.wikimedia.org/wikipedia/commons/thumb/0/05/Balekambang_beach%2C_Pura_Amarta_Jati_in_the_middle_of_Ismoyo_island.jpg/1280px-Balekambang_beach%2C_Pura_Amarta_Jati_in_the_middle_of_Ismoyo_island.jpg',
+          alt: 'Pantai Balekambang dan Pura Amarta Jati Malang Selatan',
+          caption: 'Pantai Balekambang & Pulau Ismoyo',
+        },
+        {
+          src: 'https://upload.wikimedia.org/wikipedia/commons/thumb/5/59/Teluk_Asmara_View_from_Bukit_Asmara.jpg/1280px-Teluk_Asmara_View_from_Bukit_Asmara.jpg',
+          alt: 'Pantai Teluk Asmara dari Bukit Asmara Malang Selatan',
+          caption: 'Gugusan Pulau Karang Pantai Teluk Asmara',
+        },
+        {
+          src: 'https://upload.wikimedia.org/wikipedia/commons/thumb/9/98/Pesona_Teluk_Asmara.jpg/1280px-Pesona_Teluk_Asmara.jpg',
+          alt: 'Pasir Putih Pantai Teluk Asmara Malang',
+          caption: 'Pesisir Berpasir Putih Jalur Lintas Selatan',
+        },
+      ],
       highlightMeta: {
         duration: '1 Day (12 Jam)',
         pickup: 'Malang & Batu',
@@ -715,6 +824,8 @@ export const toursData = {
       title: 'Paket Wisata Ranu Regulo & Kaki Semeru dari Malang - Trip & Camping TNBTS',
       description:
         'Paket wisata Ranu Regulo & Ranu Pani dari Malang. Day trip & camping Ranu Regulo kaki Gunung Semeru, nikmati kabut pagi, danau alami TNBTS, bisa digabung Bromo.',
+      keywords:
+        'paket wisata ranu regulo, trip ranu regulo dari malang, camping ranu regulo semeru, paket wisata ranu pani tnbts, wisata kaki semeru malang',
       ogImage: 'https://upload.wikimedia.org/wikipedia/commons/thumb/3/32/Ranu_Regulo_Lumajang.jpg/1280px-Ranu_Regulo_Lumajang.jpg',
     },
     props: {
@@ -723,6 +834,23 @@ export const toursData = {
         'Rasakan ketenangan danau alami berkabut di ketinggian 2.100 mdpl di Desa Ranu Pani, kaki Gunung Semeru. Cocok untuk healing, fotografi kabut pagi, maupun camping santai.',
       heroImage: 'https://upload.wikimedia.org/wikipedia/commons/thumb/3/32/Ranu_Regulo_Lumajang.jpg/1280px-Ranu_Regulo_Lumajang.jpg',
       badge: 'Viral & Nature Healing',
+      gallery: [
+        {
+          src: 'https://upload.wikimedia.org/wikipedia/commons/thumb/3/32/Ranu_Regulo_Lumajang.jpg/1280px-Ranu_Regulo_Lumajang.jpg',
+          alt: 'Danau Ranu Regulo Kaki Gunung Semeru',
+          caption: 'Danau Alami Ranu Regulo (2.100 mdpl)',
+        },
+        {
+          src: 'https://upload.wikimedia.org/wikipedia/commons/thumb/0/05/Ranu_Pani_Village.jpg/1280px-Ranu_Pani_Village.jpg',
+          alt: 'Desa Ranu Pani Kaki Semeru TNBTS',
+          caption: 'Desa Wisata Ranu Pani di Lereng Semeru',
+        },
+        {
+          src: '/bromo.webp',
+          alt: 'Jalur Wisata TNBTS Tumpang menuju Bromo & Ranu Regulo',
+          caption: 'Kombinasi Ranu Regulo & Savana Bromo',
+        },
+      ],
       highlightMeta: {
         duration: '1 Day / Camping 2D1N',
         pickup: 'Malang & Batu',
@@ -799,6 +927,8 @@ export const toursData = {
       title: 'City Tour Malang Batu - Paket Wisata Harian Keluarga & Rombongan',
       description:
         'Paket city tour Malang Batu dengan driver. Kunjungi Jatim Park 1-3, Museum Angkut, Batu Night Spectacular, Coban Rondo, Santerra de Laponte, dan Kampung Warna-Warni. Booking via WhatsApp.',
+      keywords:
+        'city tour malang batu, paket wisata malang batu 1 hari, sewa mobil wisata batu, paket wisata jatim park museum angkut, tour keluarga malang batu',
       ogImage: '/wisata-malang-batu.jpg',
     },
     props: {
@@ -807,6 +937,23 @@ export const toursData = {
         'Paket wisata harian untuk keluarga, kantor, dan tamu luar kota. Kunjungi destinasi populer di Malang dan Batu dengan armada nyaman dan driver yang paham rute wisata.',
       heroImage: '/wisata-malang-batu.jpg',
       badge: 'Wisata Keluarga',
+      gallery: [
+        {
+          src: '/wisata-malang-batu.jpg',
+          alt: 'City Tour Malang Batu - Gunz Travel',
+          caption: 'Wisata Keluarga Kota Malang & Batu',
+        },
+        {
+          src: 'https://upload.wikimedia.org/wikipedia/commons/thumb/a/a5/Coban_Rondo_74.jpg/1280px-Coban_Rondo_74.jpg',
+          alt: 'Air Terjun Coban Rondo Pujon Batu',
+          caption: 'Air Terjun Coban Rondo, Pujon, Batu',
+        },
+        {
+          src: '/images/hero/malang-city.webp',
+          alt: 'Pemandangan Kota Malang Jawa Timur',
+          caption: 'Landmark & Kuliner Kota Malang',
+        },
+      ],
       highlightMeta: {
         duration: '12 Jam / Multi-Day',
         pickup: 'Malang, Batu & Juanda',
@@ -882,6 +1029,8 @@ export const toursData = {
       title: 'Wisata Religi Malang - Paket Ziarah Wali Songo & Transportasi Rombongan',
       description:
         'Paket wisata religi dan ziarah dari Malang dengan armada keluarga atau rombongan (Hiace & Elf). Kunjungi Masjid Tiban Turen, Masjid Agung Jami, dan Makam Wali Songo Jawa Timur.',
+      keywords:
+        'wisata religi malang, paket ziarah wali songo dari malang, sewa hiace ziarah malang, sewa elf ziarah wali 5 jawa timur, wisata masjid tiban turen',
       ogImage: '/wisata-religi.webp',
     },
     props: {
@@ -890,6 +1039,23 @@ export const toursData = {
         'Transportasi nyaman untuk ziarah dan wisata religi dari Malang. Cocok untuk rombongan keluarga, jamaah masjid, dan majelis pengajian dengan armada keluarga hingga Hiace & Elf Long.',
       heroImage: '/wisata-religi.webp',
       badge: 'Ziarah & Rombongan',
+      gallery: [
+        {
+          src: '/wisata-religi.webp',
+          alt: 'Wisata Religi Malang & Ziarah Wali',
+          caption: 'Armada Nyaman untuk Ziarah Rombongan',
+        },
+        {
+          src: 'https://upload.wikimedia.org/wikipedia/commons/thumb/8/8e/Makam_Sunan_Ampel_di_Bulan_Ramadhan_2025-12.jpg/1280px-Makam_Sunan_Ampel_di_Bulan_Ramadhan_2025-12.jpg',
+          alt: 'Kawasan Wisata Religi Makam Sunan Ampel Surabaya',
+          caption: 'Kawasan Ziarah Sunan Ampel, Surabaya',
+        },
+        {
+          src: '/hiace-premio.webp',
+          alt: 'Hiace Premio untuk Rombongan Ziarah Wali',
+          caption: 'Hiace & Elf Long untuk Jamaah 10-18 Seat',
+        },
+      ],
       highlightMeta: {
         duration: '1 Day / Multi-Day',
         pickup: 'Malang, Batu & Sekitar',
@@ -953,6 +1119,139 @@ export const toursData = {
       ],
     },
   },
+
+  funTrailSavanaBromo: {
+    path: '/paket-fun-trail-savana-bromo/',
+    name: 'paket-fun-trail-savana-bromo',
+    meta: {
+      title: 'Paket Fun Trail Savana Bromo & Bukit Teletubbies via Tumpang Jemplang',
+      description:
+        'Paket Fun Trail & Offroad Padang Savana Bromo (Bukit Teletubbies / Lembah Watangan) dari Malang via Tumpang - Jemplang. Pilihan motor trail KLX/CRF 150 atau Jeep 4WD santai untuk foto & video estetik.',
+      keywords:
+        'paket fun trail bromo, fun trail savana bromo, sewa trail bromo tumpang, padang savana bromo hijau, bukit teletubbies bromo jemplang, lembah watangan bromo, offroad savana bromo malang',
+      ogImage: 'https://upload.wikimedia.org/wikipedia/commons/thumb/e/e0/Bukit_Teletubbies_Bromo%2C_Gunung_Bromo_-_Jawa_Timur.jpg/1280px-Bukit_Teletubbies_Bromo%2C_Gunung_Bromo_-_Jawa_Timur.jpg',
+    },
+    props: {
+      title: 'Paket Fun Trail Padang Savana Bromo (via Tumpang - Jemplang)',
+      subtitle:
+        'Rasakan serunya menjelajahi hamparan hijau Padang Savana (Lembah Watangan) dan Bukit Teletubbies Bromo yang sedang ramai di media sosial. Berangkat santai pagi hari dari Malang via jalur Tumpang - Ngadas - Jemplang dengan pilihan Motor Trail KLX/CRF atau Jeep 4WD.',
+      heroImage: 'https://upload.wikimedia.org/wikipedia/commons/thumb/e/e0/Bukit_Teletubbies_Bromo%2C_Gunung_Bromo_-_Jawa_Timur.jpg/1280px-Bukit_Teletubbies_Bromo%2C_Gunung_Bromo_-_Jawa_Timur.jpg',
+      badge: 'Viral Green Season',
+      gallery: [
+        {
+          src: 'https://upload.wikimedia.org/wikipedia/commons/thumb/e/e0/Bukit_Teletubbies_Bromo%2C_Gunung_Bromo_-_Jawa_Timur.jpg/1280px-Bukit_Teletubbies_Bromo%2C_Gunung_Bromo_-_Jawa_Timur.jpg',
+          alt: 'Padang Savana dan Bukit Teletubbies Gunung Bromo yang hijau',
+          caption: 'Hamparan Hijau Padang Savana & Bukit Teletubbies (Lembah Watangan)',
+        },
+        {
+          src: 'https://upload.wikimedia.org/wikipedia/commons/thumb/e/eb/Segara_Wedi_Bromo%2C_East_Java_14112013365.jpg/1280px-Segara_Wedi_Bromo%2C_East_Java_14112013365.jpg',
+          alt: 'Jalur Lautan Pasir Segara Wedi Gunung Bromo',
+          caption: 'Lintasan Trail & Offroad di Lautan Pasir (Pasir Berbisik)',
+        },
+        {
+          src: '/bromo.webp',
+          alt: 'Panorama Kaldera Gunung Bromo via Tumpang Jemplang',
+          caption: 'Panorama Kaldera Bromo dari Jalur Selatan (Tumpang - Jemplang)',
+        },
+      ],
+      highlightMeta: {
+        duration: 'Morning / 1 Day Trip',
+        pickup: 'Malang & Tumpang',
+        type: 'Motor Trail / Jeep 4WD',
+      },
+      packages: [
+        {
+          name: 'Fun Trail Savana Bromo (Motor Trail KLX / CRF 150)',
+          desc: 'Paket riding santai ramah pemula menyusuri jalur pedesaan Tumpang - Ngadas - Jemplang turun ke Padang Savana hijau dan Pasir Berbisik.',
+          price: 'Hubungi admin',
+          priceNum: '',
+          tag: 'Trail Adventure',
+          facilities: [
+            'Unit Motor Trail (KLX 150 / CRF 150) + BBM',
+            'Perlengkapan safety (helm trail, goggles, sarung tangan, boots)',
+            'Leader / Guide lokal berpengalaman jalur Jemplang',
+            'Opsi shuttle antar-jemput dari Kota Malang ke meeting point Tumpang',
+          ],
+        },
+        {
+          name: 'Fun Offroad Jeep 4WD Savana Bromo (Morning Trip)',
+          desc: 'Cocok untuk pasangan, sahabat, atau kreator konten yang ingin explore Padang Savana hijau tanpa naik motor dan tanpa harus berangkat tengah malam.',
+          price: 'Hubungi admin',
+          priceNum: '',
+          tag: 'Ramah Pemula & Foto',
+          facilities: [
+            'Mobil antar-jemput PP dari Kota Malang / Batu',
+            'Jeep 4WD Hardtop rute Jemplang - Savana - Pasir Berbisik - Kawah',
+            'Jadwal berangkat pagi santai (pukul 06.00 WIB dari Malang)',
+            'Spot foto terbaik di Bukit Teletubbies & Lembah Watangan',
+          ],
+        },
+        {
+          name: 'Combo Sunrise + Fun Trail Savana & Bromo Hillside',
+          desc: 'Gabungan lengkap: kejar Golden Sunrise lebih pagi lalu lanjut eksplorasi savana hijau, Pasir Berbisik, dan singgah ngopi di area Ngadas / Jemplang.',
+          price: 'Hubungi admin',
+          priceNum: '',
+          tag: 'Full Experience',
+          facilities: [
+            'Transportasi PP dari Malang / Stasiun Malang / Hotel',
+            'Akses Sunrise Point + Savana Bukit Teletubbies + Kawah Bromo',
+            'Waktu fleksibel untuk foto, video sinematik, dan ngopi santai',
+            'Tersedia untuk tamu lokal maupun wisatawan mancanegara',
+          ],
+        },
+      ],
+      itinerary: [
+        { time: '06.00', activity: 'Penjemputan di Kota Malang / langsung bertemu di basecamp area Tumpang - Gubugklakah' },
+        { time: '07.00', activity: 'Briefing rute, pengecekan unit Motor Trail / Jeep 4WD, dan pemakaian perlengkapan safety' },
+        { time: '07.30', activity: 'Perjalanan menanjak melewati jalur hijau Poncokusumo - Desa Ngadas - Junction Jemplang' },
+        { time: '08.45', activity: 'Tiba di Padang Savana (Lembah Watangan) & Bukit Teletubbies, sesi fun ride dan foto di padang rumput hijau' },
+        { time: '10.15', activity: 'Melintasi Lautan Pasir (Pasir Berbisik) dan singgah di Pura Luhur Poten / kaki Kawah Bromo' },
+        { time: '11.45', activity: 'Kembali naik via Jemplang, istirahat & makan siang / ngopi dengan view pegunungan Tengger' },
+        { time: '13.30', activity: 'Perjalanan turun kembali menuju basecamp Tumpang dan pengantaran ke Kota Malang' },
+      ],
+      destinations: [
+        { name: 'Padang Savana (Lembah Watangan)', desc: 'Lembah rumput luas di sisi selatan kaldera Bromo yang menghijau subur di musim hujan, spot utama yang viral di Threads & Instagram.' },
+        { name: 'Bukit Teletubbies Bromo', desc: 'Deretan bukit hijau bergelombang dengan kabut pagi tipis yang fotogenik untuk foto maupun video riding.' },
+        { name: 'Jalur Jemplang & Desa Ngadas', desc: 'Gerbang selatan TNBTS dari arah Malang dengan pemandangan perkebunan terasering Suku Tengger di ketinggian.' },
+        { name: 'Lautan Pasir (Pasir Berbisik)', desc: 'Hamparan pasir vulkanik luas yang memacu adrenalin ringan saat dilewati motor trail maupun Jeep 4WD.' },
+        { name: 'Pura Luhur Poten & View Kawah Bromo', desc: 'Ikon kaldera Bromo di tengah Lautan Pasir dengan latar Gunung Batok yang megah.' },
+      ],
+      includes: [
+        'Pilihan unit Motor Trail (KLX/CRF + safety gear) atau Jeep 4WD Hardtop',
+        'Guide / Leader lokal berpengalaman jalur Tumpang - Jemplang',
+        'BBM penuh selama rute perjalanan wisata',
+        'Opsi antar-jemput PP dari hotel, rumah, atau stasiun di Malang',
+        'Koordinasi tiket masuk resmi kawasan TNBTS',
+      ],
+      notes: [
+        'Patuhi aturan konservasi TNBTS: dilarang keras membawa atau menyalakan flare/kembang api, serta tetap berkendara di jalur resmi agar rumput savana tidak rusak.',
+        'Untuk peserta motor trail, disarankan memiliki kemampuan dasar mengendarai motor kopling/manual (atau pilih opsi Jeep 4WD jika ingin lebih santai).',
+        'Musim hijau terbaik padang savana biasanya berlangsung saat musim hujan hingga awal peralihan; bawa jas hujan ringan dan jaket hangat.',
+        'Berangkat pagi (06.00 WIB) sangat cocok bagi yang tidak ingin begadang mengejar sunrise tengah malam.',
+      ],
+      seoParagraphs: [
+        'Padang Savana Bromo atau Lembah Watangan (Bukit Teletubbies) di jalur selatan Tumpang - Jemplang kembali ramai diperbincangkan di Threads dan Instagram karena hamparan rumputnya yang menghijau subur bak permadani raksasa. Berbeda dengan jalur Probolinggo atau Pasuruan, rute dari Malang via Tumpang dan Desa Ngadas langsung menyambut wisatawan tepat di gerbang Padang Savana.',
+        'Melalui Paket Fun Trail Savana Bromo dari Gunz Travel, Anda bisa memilih dua cara terbaik menikmati keindahan savana: menggunakan motor trail (Kawasaki KLX 150 / Honda CRF 150) untuk sensasi fun trail ringan yang ramah pemula, atau naik Jeep 4WD Hardtop bagi rombongan yang ingin fokus berfoto dan membuat konten tanpa lelah menyetir. Jadwal keberangkatan pagi hari membuat trip ini jauh lebih santai tanpa harus begadang tengah malam.',
+      ],
+      englishInfo: {
+        title: 'Bromo Savana Fun Trail & Offroad Adventure from Malang',
+        summary:
+          'Explore Mount Bromo\'s lush green Savana (Teletubbies Hill) via the scenic southern route from Malang through Tumpang, Ngadas Tengger Village, and Jemplang. Available as a beginner-friendly motorbike trail ride or private 4WD Jeep offroad morning tour.',
+        bullets: [
+          'Choose between Trail Bike (KLX/CRF 150 with safety gear) or Private 4WD Jeep',
+          'Relaxed morning departure from Malang (no midnight wake-up required)',
+          'Covers Jemplang Ridge, Green Savana Valley, Sea of Sand, and Bromo Crater view',
+          'Guided by experienced local TNBTS trail & offroad leaders',
+        ],
+      },
+      faqs: [
+        { q: 'Apakah pemula bisa ikut Paket Fun Trail Savana Bromo?', a: 'Bisa. Rute fun trail dirancang santai untuk rekreasi dan konten foto/video bersama leader lokal. Jika belum terbiasa naik motor trail di jalur pasir, Anda bisa memilih paket Fun Offroad dengan Jeep 4WD.' },
+        { q: 'Apakah harus berangkat tengah malam seperti trip sunrise Bromo?', a: 'Tidak harus. Keunggulan paket Fun Trail Savana ini bisa berangkat pagi santai sekitar pukul 06.00 WIB dari Malang atau 07.00 WIB dari Tumpang saat kabut tipis dan cahaya matahari pagi membuat savana terlihat paling hijau.' },
+        { q: 'Apa bedanya lewat Tumpang - Jemplang dibanding jalur lain?', a: 'Jalur Tumpang - Poncokusumo - Ngadas - Jemplang adalah rute paling dekat dari Kota Malang yang langsung masuk ke area Padang Savana (Bukit Teletubbies) dan Lembah Watangan terlebih dahulu.' },
+        { q: 'Apakah perlengkapan trail dan antar-jemput dari Malang sudah tersedia?', a: 'Ya. Paket motor trail sudah termasuk helm, kacamata trail, sarung tangan, dan boots, serta tersedia opsi shuttle antar-jemput dari hotel/stasiun di Kota Malang menuju meeting point Tumpang.' },
+      ],
+    },
+  },
 }
 
 export const tourRoutes = Object.values(toursData).map((tour) => ({
@@ -964,6 +1263,7 @@ export const tourRoutes = Object.values(toursData).map((tour) => ({
 
 export const tourCrossLinks = [
   { label: 'Paket Wisata Bromo', to: '/paket-wisata-bromo/' },
+  { label: 'Fun Trail Savana Bromo', to: '/paket-fun-trail-savana-bromo/' },
   { label: 'Paket Wisata B29 Lumajang', to: '/paket-wisata-b29-lumajang/' },
   { label: 'Paket Wisata Tumpak Sewu', to: '/paket-wisata-tumpak-sewu/' },
   { label: 'Paket Wisata Kawah Ijen', to: '/paket-wisata-kawah-ijen/' },
