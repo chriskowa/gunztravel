@@ -1,76 +1,88 @@
 <!doctype html>
 <html lang="id">
-  <head>
-    <!-- Preload Critical Hero LCP Image -->
-    <link rel="preload" as="image" href="/images/hero/bromo-mountain.webp" fetchpriority="high" />
-    <!-- Google Tag Manager (skipped during headless build-time prerender) -->
-    <script>
-      window.dataLayer = window.dataLayer || [];
-      window.addEventListener('load', function () {
-        if (window.__PRERENDER__) return;
-        var runGtm = function () {
-          (function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
-          new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
-          j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
-          'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
-          })(window,document,'script','dataLayer','GTM-K27KWHGZ');
-        };
-        if ('requestIdleCallback' in window) requestIdleCallback(runGtm, { timeout: 1500 });
-        else setTimeout(runGtm, 300);
+
+<head>
+  <!-- Preload Critical Hero LCP Image -->
+  <link rel="preload" as="image" href="/images/hero/bromo-mountain.webp" fetchpriority="high" />
+  <!-- Google Tag Manager (skipped during headless build-time prerender) -->
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    window.addEventListener('load', function () {
+      if (window.__PRERENDER__) return;
+      var runGtm = function () {
+        (function (w, d, s, l, i) {
+          w[l] = w[l] || []; w[l].push({
+            'gtm.start':
+              new Date().getTime(), event: 'gtm.js'
+          }); var f = d.getElementsByTagName(s)[0],
+            j = d.createElement(s), dl = l != 'dataLayer' ? '&l=' + l : ''; j.async = true; j.src =
+              'https://www.googletagmanager.com/gtm.js?id=' + i + dl; f.parentNode.insertBefore(j, f);
+        })(window, document, 'script', 'dataLayer', 'GTM-K27KWHGZ');
+      };
+      if ('requestIdleCallback' in window) requestIdleCallback(runGtm, { timeout: 1500 });
+      else setTimeout(runGtm, 300);
+    });
+  </script>
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=AW-16762703567"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag() { dataLayer.push(arguments); }
+    if (!window.__PRERENDER__) {
+      gtag('js', new Date());
+      gtag('config', 'AW-16762703567');
+    }
+    function gtagReportConversion() {
+      if (window.__PRERENDER__) return;
+      gtag('event', 'conversion', {
+        'send_to': 'AW-16762703567/IFGfCPHe_PMaEM-dirk-',
+        'transport_type': 'beacon'
       });
-    </script>
-    <!-- Google tag (gtag.js) -->
-    <script async src="https://www.googletagmanager.com/gtag/js?id=AW-16762703567"></script>
-    <script>
-      window.dataLayer = window.dataLayer || [];
-      function gtag(){dataLayer.push(arguments);}
-      if (!window.__PRERENDER__) {
-        gtag('js', new Date());
-        gtag('config', 'AW-16762703567');
-      }
-      function gtagReportConversion() {
-        if (window.__PRERENDER__) return;
-        gtag('event', 'conversion', {
-          'send_to': 'AW-16762703567/IFGfCPHe_PMaEM-dirk-',
-          'transport_type': 'beacon'
-        });
-      }
-    </script>
-    <meta charset="UTF-8" />
-    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
-    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
-    <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png" />
-    <link rel="shortcut icon" href="/favicon.ico" />
-    <link rel="manifest" href="/site.webmanifest" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Travel Malang Juanda & Surabaya 24 Jam, dan Sewa Mobil Malang | Gunz Travel</title>
-    <meta name="description" content="Gunz Travel melayani travel Malang Juanda 24 jam & Malang Surabaya mulai Rp150.000/orang, jemput langsung di rumah, hotel, atau stasiun via tol. Sewa mobil Malang lepas kunci mulai 300 ribuan & paket wisata Bromo." />
-    <meta name="keywords" content="travel malang juanda, travel malang surabaya, travel malang juanda 24 jam, sewa mobil malang, paket wisata bromo, paket wisata b29 lumajang, paket wisata tumpak sewu, paket wisata kawah ijen, bromo tumpak sewu ijen tour, east java tour, wisata pantai selatan malang, paket wisata ranu regulo, sewa hiace malang" />
-    <link rel="canonical" href="https://gunztravel.com/" />
-    <meta property="og:type" content="website" />
-    <meta property="og:site_name" content="Gunz Travel" />
-    <meta property="og:locale" content="id_ID" />
-    <meta property="og:url" content="https://gunztravel.com/" />
-    <meta property="og:title" content="Travel Malang Juanda & Surabaya 24 Jam, dan Sewa Mobil Malang | Gunz Travel" />
-    <meta property="og:description" content="Gunz Travel melayani travel Malang Juanda 24 jam & Malang Surabaya mulai Rp150.000/orang, jemput langsung di rumah, hotel, atau stasiun via tol. Tersedia sewa mobil Malang & paket wisata." />
-    <meta property="og:image" content="https://gunztravel.com/logo-gunz-travel.webp" />
-    <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content="Travel Malang Juanda & Surabaya 24 Jam, dan Sewa Mobil Malang | Gunz Travel" />
-    <meta name="twitter:description" content="Travel Malang Juanda & Surabaya mulai Rp150.000/orang, jemput langsung di alamat via tol, serta sewa mobil Malang mulai 300 ribuan." />
-    <meta name="twitter:image" content="https://gunztravel.com/logo-gunz-travel.webp" />
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" media="print" onload="this.media='all'" />
-    <noscript><link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" /></noscript>
-    <meta name="author" content="Gunz Travel" />
-    <meta name="geo.region" content="ID-JI" />
-    <meta name="geo.placename" content="Malang" />
-    <meta name="geo.position" content="-7.9786;112.6309" />
-    <meta name="ICBM" content="-7.9786, 112.6309" />
-    <meta name="robots" content="index, follow" />
-    <meta name="googlebot" content="index, follow" />
-    <link rel="sitemap" type="application/xml" href="/sitemap.xml" />
-    <script id="ld-base-entity" type="application/ld+json">
+    }
+  </script>
+  <meta charset="UTF-8" />
+  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+  <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
+  <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png" />
+  <link rel="shortcut icon" href="/favicon.ico" />
+  <link rel="manifest" href="/site.webmanifest" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Travel Malang Juanda & Surabaya 24 Jam, dan Sewa Mobil Malang | Gunz Travel</title>
+  <meta name="description"
+    content="Gunz Travel melayani travel Malang Juanda 24 jam & Malang Surabaya mulai Rp150.000/orang, jemput langsung di rumah, hotel, atau stasiun via tol. Sewa mobil Malang lepas kunci mulai 300 ribuan & paket wisata Bromo." />
+  <meta name="keywords"
+    content="travel malang juanda, travel malang surabaya, travel malang juanda 24 jam, sewa mobil malang, paket wisata bromo, paket wisata b29 lumajang, paket wisata tumpak sewu, paket wisata kawah ijen, bromo tumpak sewu ijen tour, east java tour, wisata pantai selatan malang, paket wisata ranu regulo, sewa hiace malang" />
+  <link rel="canonical" href="https://gunztravel.com/" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Gunz Travel" />
+  <meta property="og:locale" content="id_ID" />
+  <meta property="og:url" content="https://gunztravel.com/" />
+  <meta property="og:title" content="Travel Malang Juanda & Surabaya 24 Jam, dan Sewa Mobil Malang | Gunz Travel" />
+  <meta property="og:description"
+    content="Gunz Travel melayani travel Malang Juanda 24 jam & Malang Surabaya mulai Rp150.000/orang, jemput langsung di rumah, hotel, atau stasiun via tol. Tersedia sewa mobil Malang & paket wisata." />
+  <meta property="og:image" content="https://gunztravel.com/logo-gunz-travel.webp" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Travel Malang Juanda & Surabaya 24 Jam, dan Sewa Mobil Malang | Gunz Travel" />
+  <meta name="twitter:description"
+    content="Travel Malang Juanda & Surabaya mulai Rp150.000/orang, jemput langsung di alamat via tol, serta sewa mobil Malang mulai 300 ribuan." />
+  <meta name="twitter:image" content="https://gunztravel.com/logo-gunz-travel.webp" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet" media="print" onload="this.media='all'" />
+  <noscript>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet" />
+  </noscript>
+  <meta name="author" content="Gunz Travel" />
+  <meta name="geo.region" content="ID-JI" />
+  <meta name="geo.placename" content="Malang" />
+  <meta name="geo.position" content="-7.9786;112.6309" />
+  <meta name="ICBM" content="-7.9786, 112.6309" />
+  <meta name="robots" content="index, follow" />
+  <meta name="googlebot" content="index, follow" />
+  <link rel="sitemap" type="application/xml" href="/sitemap.xml" />
+  <script id="ld-base-entity" type="application/ld+json">
     {
       "@context": "https://schema.org",
       "@graph": [
@@ -142,20 +154,23 @@
       ]
     }
     </script>
-  </head>
-  <body>
-    <!-- Google Tag Manager (noscript) -->
-    <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-K27KWHGZ"
-    height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
-    <!-- End Google Tag Manager (noscript) -->
-    <noscript>
-      <div style="padding:2rem;text-align:center">
-        <h1>Gunz Travel – Travel Malang Juanda 24 Jam & Sewa Mobil Malang</h1>
-        <p>Layanan travel Malang Juanda, travel Malang Surabaya, dan sewa mobil Malang dengan driver. Hubungi WhatsApp: +62 818-0509-3192</p>
-        <a href="https://wa.me/6281805093192">Chat WhatsApp</a>
-      </div>
-    </noscript>
-    <div id="app"></div>
-    <script type="module" src="/src/main.js"></script>
-  </body>
+</head>
+
+<body>
+  <!-- Google Tag Manager (noscript) -->
+  <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-K27KWHGZ" height="0" width="0"
+      style="display:none;visibility:hidden"></iframe></noscript>
+  <!-- End Google Tag Manager (noscript) -->
+  <noscript>
+    <div style="padding:2rem;text-align:center">
+      <h1>Gunz Travel – Travel Malang Juanda 24 Jam & Sewa Mobil Malang</h1>
+      <p>Layanan travel Malang Juanda, travel Malang Surabaya, dan sewa mobil Malang dengan driver. Hubungi WhatsApp:
+        +62 818-0509-3192</p>
+      <a href="https://wa.me/6281805093192">Chat WhatsApp</a>
+    </div>
+  </noscript>
+  <div id="app"></div>
+  <script type="module" src="/src/main.js"></script>
+</body>
+
 </html>
