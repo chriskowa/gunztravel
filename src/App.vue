@@ -1,4 +1,5 @@
 <script setup>
+import ReviewPromptCard from './components/ReviewPromptCard.vue'
 import SiteFooter from './components/SiteFooter.vue'
 import SiteHeader from './components/SiteHeader.vue'
 </script>
@@ -8,5 +9,6 @@ import SiteHeader from './components/SiteHeader.vue'
     <SiteHeader />
     <router-view />
     <SiteFooter />
+    <ReviewPromptCard />
   </div>
 </template>
