@@ -44,6 +44,21 @@ const seoParagraphs = computed(() => tour.value.seoParagraphs || [])
 const englishInfo = computed(() => tour.value.englishInfo || null)
 const faqs = computed(() => tour.value.faqs || [])
 
+const tourGuideMap = {
+  bromo: { label: 'Panduan Puncak B29 vs Penanjakan Bromo', to: '/blog/beda-sunrise-puncak-b29-lumajang-dan-penanjakan-bromo/' },
+  funTrailSavanaBromo: { label: 'Panduan Bromo & B29 Lumajang', to: '/blog/beda-sunrise-puncak-b29-lumajang-dan-penanjakan-bromo/' },
+  b29: { label: 'Beda Sunrise B29 Lumajang vs Bromo', to: '/blog/beda-sunrise-puncak-b29-lumajang-dan-penanjakan-bromo/' },
+  ranuRegulo: { label: 'Panduan B29, Ranu Regulo & Bromo', to: '/blog/beda-sunrise-puncak-b29-lumajang-dan-penanjakan-bromo/' },
+  tumpakSewu: { label: 'Panduan Trekking Tumpak Sewu dari Malang', to: '/blog/panduan-wisata-tumpak-sewu-dari-malang-rute-persiapan/' },
+  eastJavaOverland: { label: 'East Java Overland Guide: Bromo, Tumpak Sewu & Ijen', to: '/blog/east-java-overland-guide-bromo-tumpak-sewu-ijen-to-bali/' },
+  kawahIjen: { label: 'Panduan Overland Bromo – Tumpak Sewu – Ijen', to: '/blog/east-java-overland-guide-bromo-tumpak-sewu-ijen-to-bali/' },
+  pantaiSelatan: { label: 'Rute 3 Pantai Selatan Malang 1 Hari via JLS', to: '/blog/rekomendasi-pantai-selatan-malang-jalur-jls-satu-hari/' },
+  cityTourMalangBatu: { label: 'Panduan Pilih Innova, Hiace & Elf Rombongan', to: '/blog/tips-memilih-armada-sewa-mobil-hiace-elf-malang-untuk-rombongan/' },
+  wisataReligi: { label: 'Panduan Pilih Hiace & Elf Long untuk Ziarah', to: '/blog/tips-memilih-armada-sewa-mobil-hiace-elf-malang-untuk-rombongan/' },
+}
+
+const relatedBlogGuide = computed(() => tourGuideMap[props.tourKey] || null)
+
 const phone = '6281805093192'
 const heroImageOk = ref(true)
 const brokenGallery = ref({})
@@ -754,8 +769,21 @@ onUnmounted(() => {
               <router-link to="/travel-malang-juanda/" class="rounded-xl bg-slate-100 px-3.5 py-2 text-xs font-extrabold text-slate-800 transition hover:bg-slate-200">
                 Travel Malang Juanda
               </router-link>
+              <router-link to="/travel-juanda-malang/" class="rounded-xl bg-slate-100 px-3.5 py-2 text-xs font-extrabold text-slate-800 transition hover:bg-slate-200">
+                Travel Juanda Malang
+              </router-link>
               <router-link to="/sewa-mobil-malang/" class="rounded-xl bg-slate-100 px-3.5 py-2 text-xs font-extrabold text-slate-800 transition hover:bg-slate-200">
                 {{ t('Sewa Mobil Malang', 'Malang Car Rental') }}
+              </router-link>
+              <router-link
+                v-if="relatedBlogGuide"
+                :to="relatedBlogGuide.to"
+                class="rounded-xl bg-brand-50 px-3.5 py-2 text-xs font-extrabold text-brand-800 ring-1 ring-brand-200 transition hover:bg-brand-100"
+              >
+                {{ relatedBlogGuide.label }}
+              </router-link>
+              <router-link to="/blog/" class="rounded-xl bg-slate-100 px-3.5 py-2 text-xs font-extrabold text-slate-800 transition hover:bg-slate-200">
+                {{ t('Artikel & Panduan Wisata', 'Travel Guides & Blog') }}
               </router-link>
               <router-link
                 v-for="link in tourCrossLinks"

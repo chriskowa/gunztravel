@@ -512,7 +512,12 @@ onUnmounted(() => {
               </p>
               <div class="mt-2.5 flex flex-wrap gap-1.5">
                 <router-link to="/travel-malang-juanda/" class="rounded-xl bg-slate-100 px-3 py-1.5 text-xs font-extrabold text-slate-800 transition hover:bg-slate-200">Travel Malang Juanda</router-link>
+                <router-link to="/travel-juanda-malang/" class="rounded-xl bg-slate-100 px-3 py-1.5 text-xs font-extrabold text-slate-800 transition hover:bg-slate-200">Travel Juanda Malang</router-link>
+                <router-link to="/travel-batu-juanda/" class="rounded-xl bg-slate-100 px-3 py-1.5 text-xs font-extrabold text-slate-800 transition hover:bg-slate-200">Travel Batu Juanda</router-link>
                 <router-link to="/travel-malang-surabaya/" class="rounded-xl bg-slate-100 px-3 py-1.5 text-xs font-extrabold text-slate-800 transition hover:bg-slate-200">Travel Malang Surabaya</router-link>
+                <router-link to="/blog/tips-memilih-armada-sewa-mobil-hiace-elf-malang-untuk-rombongan/" class="rounded-xl bg-brand-50 px-3 py-1.5 text-xs font-extrabold text-brand-800 ring-1 ring-brand-200 transition hover:bg-brand-100">{{ t('Tips Pilih Armada Rombongan', 'Group Fleet Selection Guide') }}</router-link>
+                <router-link to="/blog/aturan-bagasi-travel-malang-juanda-koper-banyak/" class="rounded-xl bg-brand-50 px-3 py-1.5 text-xs font-extrabold text-brand-800 ring-1 ring-brand-200 transition hover:bg-brand-100">{{ t('Kapasitas Bagasi & Koper', 'Luggage & Boot Guide') }}</router-link>
+                <router-link to="/blog/" class="rounded-xl bg-ink-900 px-3 py-1.5 text-xs font-extrabold text-white transition hover:bg-brand-600">{{ t('Blog & Panduan', 'Travel Guides') }}</router-link>
                 <router-link
                   v-for="link in tourCrossLinks"
                   :key="link.to"

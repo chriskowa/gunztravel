@@ -26,8 +26,16 @@ const heroOk = ref(true)
 const post = computed(() => getPostBySlug(String(route.params.slug || '')))
 
 const recentPosts = computed(() => {
-  const currentSlug = post.value?.slug
-  return blogPosts.filter((p) => p.slug !== currentSlug).slice(0, 4)
+  const idx = blogPosts.findIndex((p) => p.slug === post.value?.slug)
+  if (idx === -1) return blogPosts.slice(0, 5)
+  const ordered = [
+    ...blogPosts.slice(idx + 1),
+    ...blogPosts.slice(0, idx),
+  ]
+  const currentCat = post.value?.category
+  const sameCat = ordered.filter((p) => p.category === currentCat)
+  const otherCat = ordered.filter((p) => p.category !== currentCat)
+  return [...sameCat.slice(0, 3), ...otherCat].slice(0, 5)
 })
 
 const waHref = computed(() => {
@@ -304,8 +312,11 @@ onUnmounted(() => {
             </h2>
             <nav class="mt-3.5 flex flex-wrap gap-1.5" aria-label="Layanan dan Paket Wisata Gunz Travel">
               <router-link to="/travel-malang-juanda/" class="rounded-xl bg-brand-50 px-3 py-1.5 text-xs font-extrabold text-brand-800 ring-1 ring-brand-200 hover:bg-brand-100">Travel Malang Juanda</router-link>
+              <router-link to="/travel-juanda-malang/" class="rounded-xl bg-brand-50 px-3 py-1.5 text-xs font-extrabold text-brand-800 ring-1 ring-brand-200 hover:bg-brand-100">Travel Juanda Malang</router-link>
+              <router-link to="/travel-batu-juanda/" class="rounded-xl bg-brand-50 px-3 py-1.5 text-xs font-extrabold text-brand-800 ring-1 ring-brand-200 hover:bg-brand-100">Travel Batu Juanda</router-link>
               <router-link to="/travel-malang-surabaya/" class="rounded-xl bg-brand-50 px-3 py-1.5 text-xs font-extrabold text-brand-800 ring-1 ring-brand-200 hover:bg-brand-100">Travel Malang Surabaya</router-link>
               <router-link to="/sewa-mobil-malang/" class="rounded-xl bg-brand-50 px-3 py-1.5 text-xs font-extrabold text-brand-800 ring-1 ring-brand-200 hover:bg-brand-100">{{ t('Sewa Mobil Malang', 'Malang Car Rental') }}</router-link>
+              <router-link to="/blog/" class="rounded-xl bg-ink-900 px-3 py-1.5 text-xs font-extrabold text-white hover:bg-brand-600">{{ t('Semua Panduan Blog', 'All Travel Guides') }}</router-link>
               <router-link
                 v-for="link in tourCrossLinks"
                 :key="link.to"

@@ -343,6 +343,45 @@ onUnmounted(() => {
       </div>
     </section>
 
+    <section class="py-8">
+      <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <div class="rounded-2xl border border-slate-200 bg-white p-5 sm:p-7">
+          <p class="text-xs font-extrabold uppercase tracking-[0.16em] text-brand-700">
+            {{ t('Layanan Transportasi & Panduan Wisata', 'Airport Transfers & Travel Guides') }}
+          </p>
+          <div class="mt-3.5 flex flex-wrap gap-2">
+            <router-link to="/travel-juanda-malang/" class="rounded-xl bg-brand-50 px-3.5 py-2 text-xs font-extrabold text-brand-800 ring-1 ring-brand-200 hover:bg-brand-100">
+              Travel Juanda Malang
+            </router-link>
+            <router-link to="/travel-malang-juanda/" class="rounded-xl bg-brand-50 px-3.5 py-2 text-xs font-extrabold text-brand-800 ring-1 ring-brand-200 hover:bg-brand-100">
+              Travel Malang Juanda
+            </router-link>
+            <router-link to="/travel-batu-juanda/" class="rounded-xl bg-brand-50 px-3.5 py-2 text-xs font-extrabold text-brand-800 ring-1 ring-brand-200 hover:bg-brand-100">
+              Travel Batu Juanda
+            </router-link>
+            <router-link to="/sewa-mobil-malang/" class="rounded-xl bg-brand-50 px-3.5 py-2 text-xs font-extrabold text-brand-800 ring-1 ring-brand-200 hover:bg-brand-100">
+              {{ t('Sewa Mobil Malang', 'Malang Car Rental') }}
+            </router-link>
+            <router-link to="/blog/beda-sunrise-puncak-b29-lumajang-dan-penanjakan-bromo/" class="rounded-xl bg-slate-100 px-3.5 py-2 text-xs font-extrabold text-slate-800 hover:bg-slate-200">
+              Panduan Bromo vs Puncak B29
+            </router-link>
+            <router-link to="/blog/panduan-wisata-tumpak-sewu-dari-malang-rute-persiapan/" class="rounded-xl bg-slate-100 px-3.5 py-2 text-xs font-extrabold text-slate-800 hover:bg-slate-200">
+              Panduan Trekking Tumpak Sewu
+            </router-link>
+            <router-link to="/blog/east-java-overland-guide-bromo-tumpak-sewu-ijen-to-bali/" class="rounded-xl bg-slate-100 px-3.5 py-2 text-xs font-extrabold text-slate-800 hover:bg-slate-200">
+              East Java Overland Guide
+            </router-link>
+            <router-link to="/blog/rekomendasi-pantai-selatan-malang-jalur-jls-satu-hari/" class="rounded-xl bg-slate-100 px-3.5 py-2 text-xs font-extrabold text-slate-800 hover:bg-slate-200">
+              Rute Pantai Selatan via JLS
+            </router-link>
+            <router-link to="/blog/" class="rounded-xl bg-ink-900 px-3.5 py-2 text-xs font-extrabold text-white transition hover:bg-brand-600">
+              {{ t('Semua Panduan Blog', 'All Travel Guides') }}
+            </router-link>
+          </div>
+        </div>
+      </div>
+    </section>
+
     <OfficePoolMapSection :wa-href="waHref" />
   </main>
 </template>

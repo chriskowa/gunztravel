@@ -310,6 +310,11 @@ onUnmounted(() => {
                         'Book our Shared Shuttle from IDR 150k/seat — convenient pickup directly from your hotel or home.',
                       )
                     }}
+                    <span class="mt-1.5 flex flex-wrap gap-x-3 gap-y-1 text-xs font-bold">
+                      <router-link to="/travel-malang-juanda/" class="text-brand-800 underline decoration-brand-300 underline-offset-2 hover:text-ink-900">Malang → Juanda</router-link>
+                      <router-link to="/travel-juanda-malang/" class="text-brand-800 underline decoration-brand-300 underline-offset-2 hover:text-ink-900">Juanda → Malang</router-link>
+                      <router-link to="/travel-batu-juanda/" class="text-brand-800 underline decoration-brand-300 underline-offset-2 hover:text-ink-900">Batu → Juanda</router-link>
+                    </span>
                   </dd>
                 </div>
                 <div class="rounded-xl border border-slate-100 bg-slate-50/70 p-3.5">
@@ -323,6 +328,14 @@ onUnmounted(() => {
                         'Private Car Charter gives you one dedicated vehicle with zero extra stops and departure timing set around your flight.',
                       )
                     }}
+                    <span class="mt-1.5 flex flex-wrap gap-x-3 gap-y-1 text-xs font-bold">
+                      <router-link to="/blog/travel-reguler-vs-carter-drop-malang-juanda/" class="text-brand-800 underline decoration-brand-300 underline-offset-2 hover:text-ink-900">
+                        {{ t('Bandingkan Reguler vs Carter →', 'Compare Regular vs Private →') }}
+                      </router-link>
+                      <router-link to="/blog/aturan-bagasi-travel-malang-juanda-koper-banyak/" class="text-brand-800 underline decoration-brand-300 underline-offset-2 hover:text-ink-900">
+                        {{ t('Info Bagasi Koper →', 'Luggage Rules →') }}
+                      </router-link>
+                    </span>
                   </dd>
                 </div>
                 <div class="rounded-xl border border-slate-100 bg-slate-50/70 p-3.5">
@@ -336,6 +349,14 @@ onUnmounted(() => {
                         'Choose Self-Drive (Brio/Ayla/Avanza from IDR 300k range, T&C apply) or a chauffeur-driven car for Bromo, Tumpak Sewu & Ijen.',
                       )
                     }}
+                    <span class="mt-1.5 flex flex-wrap gap-x-3 gap-y-1 text-xs font-bold">
+                      <router-link to="/sewa-mobil-malang/" class="text-brand-800 underline decoration-brand-300 underline-offset-2 hover:text-ink-900">
+                        {{ t('Lihat Daftar Armada →', 'View Fleet Options →') }}
+                      </router-link>
+                      <router-link to="/blog/" class="text-brand-800 underline decoration-brand-300 underline-offset-2 hover:text-ink-900">
+                        {{ t('Baca Panduan Perjalanan →', 'Read Travel Guides →') }}
+                      </router-link>
+                    </span>
                   </dd>
                 </div>
               </dl>
@@ -371,6 +392,12 @@ onUnmounted(() => {
                   class="inline-flex min-h-[44px] w-full items-center justify-center rounded-xl border border-slate-200 bg-white/80 px-4 py-2.5 text-xs font-extrabold text-slate-700 transition hover:border-brand-300 hover:text-brand-800"
                 >
                   {{ t('Baca Profil Usaha, Kebijakan Booking & Privasi', 'About Gunz Travel, Booking & Privacy Policy') }}
+                </router-link>
+                <router-link
+                  to="/contact/"
+                  class="inline-flex min-h-[44px] w-full items-center justify-center rounded-xl border border-slate-200 bg-white/80 px-4 py-2.5 text-xs font-extrabold text-slate-700 transition hover:border-brand-300 hover:text-brand-800"
+                >
+                  {{ t('Kontak Resmi, Alamat Pool & Jam Layanan', 'Contact, Office Address & Operating Hours') }}
                 </router-link>
                 <a
                   :href="waHref"
