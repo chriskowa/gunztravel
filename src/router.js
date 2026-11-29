@@ -70,6 +70,28 @@ const routes = [
         { q: 'Bagaimana jadwal keberangkatan travel Malang Surabaya?', a: 'Jadwal fleksibel tersedia pagi, siang, sore, dan malam menyesuaikan kebutuhan penumpang (by reservation).' },
         { q: 'Mobil apa yang digunakan untuk travel Malang Surabaya?', a: 'Kami menggunakan unit bersih ber-AC seperti Avanza, Innova Reborn, Hiace Commuter/Premio sesuai jumlah penumpang.' },
       ],
+      guideSections: [
+        {
+          heading: 'Jalur Tol Malang – Surabaya & Titik Turun',
+          text: 'Perjalanan melalui ruas Tol Malang–Pandaan–Waru sehingga relatif lebih stabil dibanding jalur arteri. Anda bisa turun langsung di alamat rumah, kantor, hotel, Stasiun Gubeng, Stasiun Pasar Turi, Terminal Bungurasih, maupun kawasan pelabuhan.',
+          points: ['Antar langsung sampai alamat tujuan', 'Cocok untuk perjalanan kerja & keluarga', 'Bisa pesan pulang-pergi (PP) sekaligus'],
+        },
+        {
+          heading: 'Pilihan Reguler vs Carter 1 Mobil',
+          text: 'Untuk 1–2 penumpang, tiket reguler Rp150.000/kursi sangat ekonomis. Namun jika berangkat 3–6 orang bersama keluarga atau rekan kantor, carter private sering kali lebih hemat per orang dan bebas menentukan jam jemput.',
+          points: ['Reguler per kursi via WA', 'Carter Avanza, Innova, atau Hiace', 'Fleksibel jam berangkat sendiri'],
+        },
+        {
+          heading: 'Tips Sebelum Memesan Travel Malang–Surabaya',
+          text: 'Kirimkan share location atau alamat lengkap penjemputan serta jam target tiba di Surabaya (misalnya jadwal kereta di Gubeng/Pasar Turi atau jam rapat kantor) agar admin mengalokasikan jam jemput aman.',
+          points: ['Sertakan titik jemput Malang/Batu/Singosari', 'Informasikan bila membawa koper besar', 'Konfirmasi jadwal paling lambat H-1 atau beberapa jam sebelumnya'],
+        },
+      ],
+      relatedGuides: [
+        { label: 'Panduan Travel Malang Juanda Anti Telat', to: '/blog/panduan-travel-malang-juanda-24-jam-anti-telat/' },
+        { label: 'Travel Reguler vs Carter Drop: Mana Lebih Hemat?', to: '/blog/travel-reguler-vs-carter-drop-malang-juanda/' },
+        { label: 'Innova, Hiace, atau Elf untuk Rombongan?', to: '/blog/tips-memilih-armada-sewa-mobil-hiace-elf-malang-untuk-rombongan/' },
+      ],
     },
   },
   {
@@ -100,6 +122,30 @@ const routes = [
         { q: 'Berapa lama perjalanan dari Malang ke Bandara Juanda via tol?', a: 'Waktu tempuh rata-rata via Tol Malang-Pandaan-Waru sekitar 1,5 hingga 2,5 jam tergantung titik jemput dan kepadatan lalu lintas.' },
         { q: 'Apakah diantar sampai Terminal 1 dan Terminal 2 Juanda?', a: 'Ya, driver kami mengantar langsung hingga area keberangkatan Terminal 1 (domestik) maupun Terminal 2 (internasional/Garuda/AirAsia).' },
       ],
+      guideSections: [
+        {
+          heading: 'Cara Hitung Jam Jemput Agar Tidak Telat Check-In',
+          text: 'Waktu tempuh rata-rata Malang ke Bandara Juanda via Tol Malang–Pandaan–Waru adalah 1,5 sampai 2,5 jam. Untuk penumpang reguler yang digabung jemput beberapa alamat di Malang/Batu, siapkan keberangkatan 4,5–5 jam sebelum jam takeoff pesawat.',
+          points: ['Flight subuh (05.00–07.00): jemput kisaran 00.30–02.00 WIB', 'Flight siang–sore: berangkat lebih awal antisipasi padat Waru', 'Kirim kode/jam penerbangan ke admin WA untuk saran jam paling pas'],
+        },
+        {
+          heading: 'Pengantaran Langsung ke Terminal 1 (T1) & Terminal 2 (T2)',
+          text: 'Driver mengantar sampai area drop-off keberangkatan sesuai terminal maskapai Anda. Terminal 1 melayani mayoritas penerbangan domestik (Lion Air, Batik Air, Citilink, Super Air Jet, Sriwijaya, Pelita), sementara Terminal 2 melayani penerbangan internasional serta Garuda Indonesia dan AirAsia.',
+          points: ['Informasikan maskapai & terminal tujuan saat booking', 'Untuk T2 internasional, tambahkan cadangan 1 jam imigrasi', 'Tersedia opsi carter 1 mobil khusus jika jadwal mepet'],
+        },
+        {
+          heading: 'Ketentuan Bagasi & Penjemputan Alamat',
+          text: 'Penumpang reguler nyaman membawa 1 koper standar + 1 tas kabin per kursi. Bila membawa koper jumbo, kardus oleh-oleh, atau rombongan keluarga, sampaikan di awal ke admin agar disiapkan ruang bagasi Innova atau Hiace.',
+          points: ['Jemput rumah, kos, hotel, atau stasiun di Malang & Batu', 'Konfirmasi bila bawa >1 koper besar per orang', 'Bisa booking sekaligus untuk jadwal kepulangan (Juanda → Malang)'],
+        },
+      ],
+      relatedGuides: [
+        { label: 'Jadwal Travel Malang Juanda Subuh & Dini Hari', to: '/blog/jadwal-travel-malang-juanda-subuh-pesawat-pagi/' },
+        { label: 'Panduan Terminal 1 & 2 Juanda ke Malang', to: '/blog/titik-jemput-bandara-juanda-terminal-1-dan-2-ke-malang/' },
+        { label: 'Travel Reguler vs Carter Drop ke Juanda', to: '/blog/travel-reguler-vs-carter-drop-malang-juanda/' },
+        { label: 'Aturan Bagasi Koper Besar Travel Bandara', to: '/blog/aturan-bagasi-travel-malang-juanda-koper-banyak/' },
+        { label: 'Antar Jemput Juanda dari Batu, Singosari & Kepanjen', to: '/blog/antar-jemput-juanda-dari-batu-singosari-kepanjen/' },
+      ],
     },
   },
   {
@@ -123,6 +169,34 @@ const routes = [
       ],
       notes: ['Kirim nomor penerbangan/jam landing agar admin siapkan titik temu di bandara.', 'Tersedia layanan carter drop Innova/Hiace untuk rombongan keluarga.'],
       heroImage: '/images/hero/juanda-airport.webp',
+      faqs: [
+        { q: 'Bagaimana cara bertemu driver setelah landing di Bandara Juanda?', a: 'Setelah memesan via WhatsApp dan mengirim nomor penerbangan, driver akan mengonfirmasi posisi penjemputan di area kedatangan Terminal 1 (T1) maupun Terminal 2 (T2) begitu pesawat Anda mendarat.' },
+        { q: 'Bagaimana jika pesawat mengalami delay saat menuju Juanda?', a: 'Segera kabari admin via WhatsApp jika ada perubahan jadwal penerbangan sebelum boarding atau sesudah mendarat agar penjemputan dikoordinasikan ulang sesuai jadwal armada yang tersedia.' },
+        { q: 'Berapa tarif travel dari Bandara Juanda ke Malang & Batu?', a: 'Tarif reguler mulai Rp150.000 per orang langsung diantar ke alamat di Malang, Singosari, atau Batu. Untuk carter drop 1 mobil pribadi tersedia mulai Rp450.000 menyesuaikan unit.' },
+        { q: 'Apakah bisa diantar langsung ke hotel atau villa di Kota Batu dan Bromo?', a: 'Bisa. Anda bisa turun di hotel Malang Kota, Kota Batu, Singosari, atau memesan lanjutan private tour ke Bromo dan Tumpak Sewu.' },
+      ],
+      guideSections: [
+        {
+          heading: 'Prosedur Penjemputan Terminal 1 & Terminal 2 Juanda',
+          text: 'Saat booking travel dari Juanda ke Malang, kirimkan nomor penerbangan (flight number), terminal kedatangan (T1 atau T2), dan jam landing. Driver menunggu sesuai slot kedatangan dan berkoordinasi langsung via WhatsApp saat Anda mengambil bagasi.',
+          points: ['T1 untuk mayoritas penerbangan domestik', 'T2 untuk penerbangan internasional, Garuda & AirAsia', 'Bisa langsung antar ke rumah, hotel Malang, atau villa Batu'],
+        },
+        {
+          heading: 'Antisipasi Pesawat Delay & Kedatangan Malam',
+          text: 'Jadwal penerbangan bisa bergeser karena cuaca atau operasional maskapai. Dengan mencatat nomor penerbangan saat pemesanan, admin dapat memantau estimasi pendaratan dan mengatur unit pengganti atau carter agar Anda tetap terlayani.',
+          points: ['Penjemputan tersedia hingga malam/dini hari by reservation', 'Kabari admin jika jadwal maskapai dimajukan/diundur', 'Opsi carter private cocok bagi yang tidak ingin menunggu penumpang lain'],
+        },
+        {
+          heading: 'Layanan Lanjutan ke Wisata Bromo atau Batu',
+          text: 'Bagi wisatawan keluarga maupun tamu mancanegara yang baru mendarat di Juanda, kami juga menyediakan paket penjemputan langsung menuju penginapan di Kota Batu atau langsung berangkat menuju Bromo dan Tumpak Sewu.',
+          points: ['Tersedia Avanza, Innova Reborn, Hiace & Alphard', 'Driver paham rute hotel Malang, Batu & Tumpang', 'Bisa langsung pesan paket wisata dalam satu WhatsApp'],
+        },
+      ],
+      relatedGuides: [
+        { label: 'Panduan Jemput Bandara Juanda T1 & T2 ke Malang', to: '/blog/titik-jemput-bandara-juanda-terminal-1-dan-2-ke-malang/' },
+        { label: 'Aturan Bagasi & Koper di Travel Bandara', to: '/blog/aturan-bagasi-travel-malang-juanda-koper-banyak/' },
+        { label: 'Travel Reguler vs Carter Drop Juanda–Malang', to: '/blog/travel-reguler-vs-carter-drop-malang-juanda/' },
+      ],
     },
   },
   {
@@ -146,6 +220,29 @@ const routes = [
       ],
       notes: ['Kirim lokasi hotel/villa di Batu untuk estimasi jam jemput.', 'Tersedia carter Avanza, Innova, atau Hiace untuk rombongan.'],
       heroImage: '/images/hero/malang-city.webp',
+      faqs: [
+        { q: 'Apakah travel Batu Juanda menjemput langsung ke hotel atau villa di Batu?', a: 'Ya. Penjemputan melayani area pusat Kota Batu, Oro-Oro Ombo, Songgoriti, Selecta, Pendem, Junrejo, hingga Karangploso dan Singosari sebelum masuk pintu tol.' },
+        { q: 'Berapa lama perjalanan dari Kota Batu ke Bandara Juanda?', a: 'Waktu tempuh rata-rata sekitar 2,5 hingga 3,5 jam via Tol Singosari/Karanglo, tergantung kondisi kepadatan jalur Batu–Pendem serta tol arah Waru.' },
+        { q: 'Jam berapa sebaiknya dijemput dari Batu untuk penerbangan pagi?', a: 'Karena lokasi Batu lebih tinggi dan memerlukan waktu tambahan menuju gerbang tol Singosari, penjemputan dari Batu disarankan sekitar 30 menit lebih awal dibanding Malang Kota.' },
+        { q: 'Apakah tersedia sewa mobil carter dari Batu ke Juanda untuk keluarga?', a: 'Tersedia carter private Avanza, Innova Reborn, atau Hiace khusus rombongan keluarga yang membawa banyak koper dan ingin langsung menuju bandara tanpa mampir.' },
+      ],
+      guideSections: [
+        {
+          heading: 'Cakupan Jemput Hotel, Villa & Homestay Batu',
+          text: 'Setelah checkout atau pagi hari sebelum penerbangan, driver menjemput langsung ke lobi hotel maupun villa di wilayah Oro-Oro Ombo, Jalan Panglima Sudirman, Songgoriti, Junrejo, dan Selecta lalu melanjutkan perjalanan lewat jalur Karangploso–Tol Singosari.',
+          points: ['Tidak perlu turun ke terminal atau Kota Malang dulu', 'Cocok setelah liburan keluarga di Jatim Park / Bromo', 'Bisa membawa bagasi koper & oleh-oleh (informasikan saat booking)'],
+        },
+        {
+          heading: 'Estimasi Waktu & Pengaturan Jam Jemput dari Batu',
+          text: 'Jalur keluar Kota Batu menuju gerbang tol Singosari membutuhkan tambahan 30–45 menit dibanding titik jemput pusat Kota Malang, terutama pada jam macet siang–sore di akhir pekan.',
+          points: ['Disarankan berangkat 5 jam sebelum takeoff dari area Batu', 'Gunakan rute tol Singosari–Pandaan–Waru', 'Kirim share location hotel/villa via WhatsApp ke admin'],
+        },
+      ],
+      relatedGuides: [
+        { label: 'Antar Jemput Juanda dari Batu, Singosari & Kepanjen', to: '/blog/antar-jemput-juanda-dari-batu-singosari-kepanjen/' },
+        { label: 'Jadwal Travel Subuh ke Bandara Juanda', to: '/blog/jadwal-travel-malang-juanda-subuh-pesawat-pagi/' },
+        { label: 'Travel Reguler vs Carter Drop Bandara', to: '/blog/travel-reguler-vs-carter-drop-malang-juanda/' },
+      ],
     },
   },
   {

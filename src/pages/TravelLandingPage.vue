@@ -35,6 +35,8 @@ const props = defineProps({
   heroImage: { type: String, default: '' },
   gallery: { type: Array, default: () => [] },
   faqs: { type: Array, default: () => [] },
+  guideSections: { type: Array, default: () => [] },
+  relatedGuides: { type: Array, default: () => [] },
 })
 
 const phone = '6281805093192'
@@ -597,6 +599,58 @@ onUnmounted(() => {
 
     <!-- Kantor & Peta Google Maps -->
     <OfficePoolMapSection :wa-href="waHref" />
+
+    <!-- Route-Specific Practical Operational Guide (Topical Authority + SEO/AIO) -->
+    <section v-if="guideSections.length || relatedGuides.length" class="border-t border-slate-200/70 bg-white py-10 lg:py-16">
+      <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <div class="max-w-3xl">
+          <p class="text-xs font-extrabold uppercase tracking-[0.16em] text-brand-700">
+            {{ t('Panduan Perjalanan Rute Ini', 'Practical Route Guide') }}
+          </p>
+          <h2 class="mt-1.5 text-xl font-black tracking-tight text-slate-950 sm:text-3xl">
+            {{ t(`Info Penting Sebelum Pesan ${bookingService}`, `Essential Info Before Booking ${bookingService}`) }}
+          </h2>
+        </div>
+
+        <div v-if="guideSections.length" class="mt-6 grid gap-4 md:grid-cols-2 lg:grid-cols-3">
+          <article
+            v-for="sec in guideSections"
+            :key="sec.heading"
+            class="flex flex-col rounded-2xl border border-slate-200 bg-[#fffdf7] p-5 sm:p-6"
+          >
+            <h3 class="text-base font-black leading-snug text-slate-950 sm:text-lg">
+              {{ sec.heading }}
+            </h3>
+            <p v-if="sec.text" class="mt-2.5 text-sm leading-6 text-slate-600">
+              {{ sec.text }}
+            </p>
+            <ul v-if="sec.points?.length" class="mt-3 space-y-2 border-t border-slate-200/60 pt-3">
+              <li v-for="pt in sec.points" :key="pt" class="flex items-start gap-2 text-xs leading-5 text-slate-700 sm:text-sm">
+                <font-awesome-icon :icon="faCircleCheck" class="mt-1 shrink-0 text-brand-700" />
+                <span>{{ pt }}</span>
+              </li>
+            </ul>
+          </article>
+        </div>
+
+        <div v-if="relatedGuides.length" class="mt-6 rounded-2xl border border-brand-200/70 bg-brand-50/45 p-5 sm:p-6">
+          <p class="text-xs font-extrabold uppercase tracking-[0.16em] text-brand-800">
+            {{ t('Panduan Lengkap Penumpang Bandara', 'Passenger Guides & Tips') }}
+          </p>
+          <div class="mt-3 grid gap-2.5 sm:grid-cols-2 lg:grid-cols-3">
+            <router-link
+              v-for="item in relatedGuides"
+              :key="item.to"
+              :to="item.to"
+              class="flex min-h-[44px] items-center justify-between gap-2 rounded-xl border border-slate-200 bg-white px-4 py-2.5 text-xs font-extrabold text-slate-900 transition hover:border-brand-400 hover:text-brand-800 sm:text-sm"
+            >
+              <span>{{ item.label }}</span>
+              <span aria-hidden="true" class="text-brand-700">→</span>
+            </router-link>
+          </div>
+        </div>
+      </div>
+    </section>
 
     <!-- Internal Cross-Linking -->
     <section class="py-8 lg:py-10">

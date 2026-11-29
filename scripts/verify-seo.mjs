@@ -50,11 +50,13 @@ async function run() {
     const desc = descMatch?.[1]?.trim() || ''
     const canonical = canonMatch?.[1]?.trim() || ''
     const robots = robotsMatch?.[1]?.trim() || ''
-    const h1 = (h1Match?.[1] || '').replace(/<[^>]+>/g, '').trim()
+    const h1Matches = [...html.matchAll(/<h1\b[^>]*>([\s\S]*?)<\/h1>/gi)]
+    const h1 = (h1Matches[0]?.[1] || '').replace(/<[^>]+>/g, '').trim()
 
     if (!serverRendered) errors.push(`${route.path}: Missing data-server-rendered="true" HTML snapshot`)
     if (!title) errors.push(`${route.path}: Empty <title>`)
     if (!desc) errors.push(`${route.path}: Empty meta description`)
+    if (h1Matches.length !== 1) errors.push(`${route.path}: Expected exactly 1 <h1>, found ${h1Matches.length}`)
     if (!h1) errors.push(`${route.path}: Missing rendered <h1>`)
     if (/noindex/i.test(robots)) errors.push(`${route.path}: Unexpected noindex directive`)
 
