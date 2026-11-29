@@ -15,20 +15,50 @@ jobs:
       - name: Setup Node
         uses: actions/setup-node@v4
         with:
-          node-version: 20
+          node-version: 22
+          cache: npm
 
       - name: Install Dependencies
+        env:
+          PUPPETEER_SKIP_CHROMIUM_DOWNLOAD: "true"
         run: npm ci
 
-      - name: Build
+      - name: Build & Prerender
         run: npm run build
 
-      - name: Upload dist
-        uses: appleboy/scp-action@v0.1.7
-        with:
-          host: ${{ secrets.SSH_HOST }}
-          username: ${{ secrets.SSH_USERNAME }}
-          key: ${{ secrets.SSH_PRIVATE_KEY }}
-          port: ${{ secrets.SSH_PORT }}
-          source: "dist/*"
-          target: "/home/ruangdid/gunztravel.com/"
+      - name: Verify SEO & Prerender Output
+        run: npm run verify:seo
+
+      - name: Move dist contents to Server
+        env:
+          SSH_HOST: ${{ secrets.SSH_HOST }}
+          SSH_USERNAME: ${{ secrets.SSH_USERNAME }}
+          SSH_PRIVATE_KEY: ${{ secrets.SSH_PRIVATE_KEY }}
+          SSH_PORT: ${{ secrets.SSH_PORT }}
+          TARGET_DIR: /home/ruangdid/gunztravel.com
+        run: |
+          set -euo pipefail
+          PORT="${SSH_PORT:-22}"
+
+          mkdir -p ~/.ssh
+          chmod 700 ~/.ssh
+          printf '%s\n' "$SSH_PRIVATE_KEY" > ~/.ssh/deploy_key
+          chmod 600 ~/.ssh/deploy_key
+          ssh-keyscan -p "$PORT" -H "$SSH_HOST" >> ~/.ssh/known_hosts 2>/dev/null || true
+
+          SSH_ARGS=(-i ~/.ssh/deploy_key -p "$PORT" -o StrictHostKeyChecking=no)
+
+          if ssh "${SSH_ARGS[@]}" "$SSH_USERNAME@$SSH_HOST" "command -v rsync >/dev/null 2>&1"; then
+            rsync -avz --delete --remove-source-files \
+              --exclude='.well-known' \
+              --exclude='cgi-bin' \
+              --exclude='.ftpquota' \
+              -e "ssh -i ~/.ssh/deploy_key -p $PORT -o StrictHostKeyChecking=no" \
+              dist/ "$SSH_USERNAME@$SSH_HOST:$TARGET_DIR/"
+          else
+            STAGE_DIR="/home/ruangdid/.gunz_stage"
+            REMOTE_CMD="set -e; rm -rf '$STAGE_DIR' && mkdir -p '$STAGE_DIR' '$TARGET_DIR' && tar -xzf - -C '$STAGE_DIR' && find '$TARGET_DIR' -mindepth 1 -maxdepth 1 ! -name '.well-known' ! -name 'cgi-bin' ! -name '.ftpquota' -exec rm -rf {} + && bash -c 'shopt -s dotglob nullglob; mv \"$STAGE_DIR\"/* \"$TARGET_DIR\"/' && rmdir '$STAGE_DIR'"
+            tar -C dist -czf - . | ssh "${SSH_ARGS[@]}" "$SSH_USERNAME@$SSH_HOST" "$REMOTE_CMD"
+          fi
+
+          rm -rf dist ~/.ssh/deploy_key
