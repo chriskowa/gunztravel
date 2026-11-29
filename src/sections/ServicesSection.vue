@@ -18,14 +18,14 @@ defineProps({
       <div class="text-center sm:flex sm:items-end sm:justify-between sm:text-left">
         <div class="mx-auto max-w-xl sm:mx-0">
           <p class="text-xs font-extrabold uppercase tracking-[0.16em] text-brand-700">
-            {{ t('Hierarki Layanan Utama', 'Core Services') }}
+            {{ t('Layanan Utama', 'Core Services') }}
           </p>
           <h2 class="mt-1.5 text-xl font-black tracking-tight text-slate-950 sm:text-3xl">
-            {{ t('Fokus utama: Travel Malang–Juanda, Surabaya & Sewa Mobil', 'Primary focus: Airport Shuttle, Intercity Travel & Car Rental') }}
+            {{ t('Travel bandara, antar kota & sewa mobil Malang', 'Airport shuttle, intercity travel & car rental') }}
           </h2>
         </div>
         <p class="mt-2 hidden max-w-md text-sm leading-6 text-slate-600 sm:mt-0 sm:block">
-          {{ t('Layanan inti kami adalah antar jemput bandara, travel antar kota & sewa mobil di Malang; paket wisata tersedia sebagai layanan pelengkap di bawah.', 'Our core business is airport transfers, intercity shuttles & Malang car rental, complemented by East Java tour packages below.') }}
+          {{ t('Pilih layanan sesuai kebutuhan perjalanan Anda — jemput langsung dari rumah, hotel, atau stasiun.', 'Choose the service that fits your trip — direct pickup from your hotel, home, or train station.') }}
         </p>
       </div>
 

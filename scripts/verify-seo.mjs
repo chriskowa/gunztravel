@@ -105,8 +105,8 @@ async function run() {
     if (/6281232100060|0812-3210-0060/.test(html)) {
       errors.push(`${route.path}: Wrong legacy phone number detected in rendered HTML`)
     }
-    if (/Tambahkan Google Review|Tambahkan review asli|Pelanggan Gunz Travel/i.test(html)) {
-      errors.push(`${route.path}: Placeholder review text detected in rendered HTML`)
+    if (/Tambahkan Google Review|Tambahkan review asli|Pelanggan Gunz Travel|Foto rute\/armada|Homepage ini dibuat/i.test(html)) {
+      errors.push(`${route.path}: Placeholder text detected in rendered HTML`)
     }
   }
 

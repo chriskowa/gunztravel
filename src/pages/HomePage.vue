@@ -64,7 +64,7 @@ function sendBooking(booking) {
 const services = computed(() => [
   {
     icon: faPlaneDeparture,
-    tier: t('Prioritas #1', 'Core #1'),
+    tier: t('Bandara 24 Jam', '24h Airport'),
     primary: true,
     title: t('Travel Malang Juanda 24 Jam', 'Malang – Juanda Airport 24h'),
     desc: t('Jemput langsung di rumah, hotel, atau stasiun via tol sesuai jadwal takeoff/landing pesawat Anda.', 'Direct airport shuttle via toll road synced to your flight schedule.'),
@@ -73,7 +73,7 @@ const services = computed(() => [
   },
   {
     icon: faCity,
-    tier: t('Prioritas #1', 'Core #1'),
+    tier: t('Harian via Tol', 'Daily via Toll'),
     primary: true,
     title: t('Travel Malang Surabaya', 'Malang – Surabaya Shuttle'),
     desc: t('Antar jemput alamat harian via tol untuk kerja, keluarga, stasiun, dan bisnis mulai Rp150.000.', 'Daily intercity direct shuttle for work, train stations, or business.'),
@@ -82,7 +82,7 @@ const services = computed(() => [
   },
   {
     icon: faCarSide,
-    tier: t('Rental Mobil', 'Car Rental'),
+    tier: t('Lepas Kunci / Driver', 'Self-Drive / Driver'),
     primary: false,
     title: t('Sewa Mobil Malang', 'Malang Car Rental'),
     desc: t('Brio & Ayla mulai 300 ribuan (lepas kunci) hingga Avanza, Innova & Alphard dengan driver.', 'Brio & Ayla self-drive from IDR 300k range, plus Avanza, Innova & Alphard with driver.'),
@@ -91,7 +91,7 @@ const services = computed(() => [
   },
   {
     icon: faVanShuttle,
-    tier: t('Rombongan', 'Group Vans'),
+    tier: t('10–18 Kursi', '10–18 Seats'),
     primary: false,
     title: t('Hiace & Elf Rombongan', 'Hiace & Elf Group Vans'),
     desc: t('Solusi perjalanan 10–18 penumpang untuk keluarga besar, kantor, dan wisata luar kota.', '10–18 seat vans with experienced driver for family trips and company outings.'),
@@ -343,16 +343,16 @@ onUnmounted(() => {
 
             <div class="rounded-2xl border border-brand-100 bg-brand-50/45 p-5 sm:p-6">
               <p class="text-xs font-extrabold uppercase tracking-wider text-brand-800">
-                {{ t('Transparansi & Ulasan Asli', 'Verified Reviews & Pool Location') }}
+                {{ t('Lokasi Pool & Ulasan Penumpang', 'Pool Location & Guest Reviews') }}
               </p>
               <h3 class="mt-1.5 text-base font-black text-slate-950 sm:text-lg">
-                {{ t('Cek Ulasan Asli Penumpang di Google Maps', 'Read Real Guest Reviews on Google Maps') }}
+                {{ t('Cek Ulasan Penumpang Asli di Google Maps', 'Read Real Guest Reviews on Google Maps') }}
               </h3>
               <p class="mt-2 text-sm leading-6 text-slate-600">
                 {{
                   t(
-                    'Kami tidak memasang testimoni anonim buatan. Anda dapat langsung melihat ulasan penumpang asli, foto armada, dan lokasi pool resmi kami (Jl. Cokroaminoto No.43, Klojen, Malang) di Google Business Profile.',
-                    'Instead of anonymous quotes, check real passenger reviews, pool photos, and our verified Malang office (Jl. Cokroaminoto No.43, Klojen) directly on Google Maps.',
+                    'Lihat ulasan langsung dari penumpang, foto armada, serta lokasi pool resmi kami di Jl. Cokroaminoto No.43, Klojen, Malang melalui Google Maps.',
+                    'Check real passenger reviews, fleet photos, and our Malang office location (Jl. Cokroaminoto No.43, Klojen) directly on Google Maps.',
                   )
                 }}
               </p>
