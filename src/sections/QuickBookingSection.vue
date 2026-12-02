@@ -1,5 +1,5 @@
 <script setup>
-import { reactive, ref, watch } from 'vue'
+import { computed, reactive, ref, watch } from 'vue'
 import { faWhatsapp } from '@fortawesome/free-brands-svg-icons'
 import { faLocationCrosshairs, faLocationDot, faSpinner, faXmark } from '@fortawesome/free-solid-svg-icons'
 import { useLang } from '../composables/useLang'
@@ -25,9 +25,21 @@ const booking = reactive({
   service: props.defaultService,
   car: 'Belum memilih',
   date: '',
+  flightTime: '',
   passengers: '',
   pickup: '',
   destination: props.defaultDestination,
+})
+
+const flightTimeLabel = computed(() => {
+  const srv = String(booking.service || '').toLowerCase()
+  if (srv.includes('juanda malang')) {
+    return t('Jam Landing Pesawat', 'Flight Arrival Time')
+  }
+  if (srv.includes('juanda')) {
+    return t('Jam Keberangkatan Pesawat', 'Flight Departure Time')
+  }
+  return t('Jam Keberangkatan / Pesawat', 'Departure / Flight Time')
 })
 
 const { locating, locationError, coords, clearCoords, formatMapsUrl, detectLocation } = usePickupGeolocation(t)
@@ -70,6 +82,7 @@ function submit() {
       event: 'quick_booking_whatsapp',
       service: booking.service,
       car: booking.car,
+      flight_time: booking.flightTime || '',
       pickup: pickupText,
       used_geolocation: Boolean(coords.value),
       destination: booking.destination || '',
@@ -82,7 +95,7 @@ function submit() {
       })
     }
   }
-  emit('submit', { ...booking, pickup: pickupForWa })
+  emit('submit', { ...booking, pickup: pickupForWa, flightTimeLabel: flightTimeLabel.value })
 }
 </script>
 
@@ -173,6 +186,16 @@ function submit() {
             />
           </label>
 
+          <label class="col-span-2 grid min-w-0 gap-1 sm:col-span-1 lg:col-span-3">
+            <span class="truncate text-xs font-bold text-slate-700">{{ flightTimeLabel }}</span>
+            <input
+              id="quick-flight-time-input"
+              v-model="booking.flightTime"
+              type="time"
+              class="block h-11 w-full max-w-full min-w-0 rounded-xl border border-slate-300 bg-slate-50 px-3 py-2 text-sm font-medium text-slate-900 outline-none transition focus:border-brand-700 focus:bg-white"
+            />
+          </label>
+
           <div class="col-span-2 grid min-w-0 gap-1 lg:col-span-5">
             <label for="quick-pickup-input" class="text-xs font-bold text-slate-700">
               {{ t('Lokasi Jemput', 'Pickup Location') }}
@@ -241,8 +264,17 @@ function submit() {
             />
           </label>
 
+          <p class="col-span-2 self-center text-xs leading-5 text-slate-500 lg:col-span-8">
+            {{
+              t(
+                'Isi jam keberangkatan / landing pesawat untuk rute Bandara Juanda agar admin merekomendasikan jam jemput paling aman.',
+                'Enter your flight departure or arrival time for Juanda Airport routes so we can suggest the safest pickup slot.',
+              )
+            }}
+          </p>
+
           <button
-            class="cta-glow col-span-2 flex h-11 w-full items-center justify-center gap-2 self-start rounded-xl bg-brand-500 px-5 py-2.5 text-sm font-extrabold text-ink-900 transition hover:bg-ink-900 hover:text-white sm:col-span-1 lg:col-span-3 lg:mt-[20px]"
+            class="cta-glow col-span-2 flex h-11 w-full items-center justify-center gap-2 rounded-xl bg-brand-500 px-5 py-2.5 text-sm font-extrabold text-ink-900 transition hover:bg-ink-900 hover:text-white lg:col-span-4"
             type="submit"
           >
             <font-awesome-icon :icon="faWhatsapp" class="text-base" />

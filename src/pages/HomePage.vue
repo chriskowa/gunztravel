@@ -46,6 +46,9 @@ function sendBooking(booking) {
         ? `- Vehicle: ${booking.car}`
         : `- Armada: ${booking.car}`
       : null
+  const flightTimeLine = booking.flightTime
+    ? `- ${booking.flightTimeLabel || (isEn.value ? 'Flight Departure Time' : 'Jam Keberangkatan Pesawat')}: ${booking.flightTime} WIB`
+    : null
   const lines = isEn.value
     ? [
         'Hello Gunz Travel, I would like to book:',
@@ -54,6 +57,7 @@ function sendBooking(booking) {
         `- Pickup: ${booking.pickup || 'Not specified yet'}`,
         `- Destination: ${booking.destination || 'Not specified yet'}`,
         `- Date: ${booking.date || 'Flexible'}`,
+        flightTimeLine,
         `- Passengers: ${booking.passengers || '-'} pax`,
       ].filter(Boolean)
     : [
@@ -63,6 +67,7 @@ function sendBooking(booking) {
         `- Jemput: ${booking.pickup || 'Belum diisi'}`,
         `- Tujuan: ${booking.destination || 'Belum diisi'}`,
         `- Tanggal: ${booking.date || 'Belum diisi'}`,
+        flightTimeLine,
         `- Penumpang: ${booking.passengers || '-'} orang`,
       ].filter(Boolean)
   const url = `https://wa.me/${phone}?text=${encodeURIComponent(lines.join('\n'))}`

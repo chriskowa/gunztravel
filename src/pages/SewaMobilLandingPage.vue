@@ -28,6 +28,9 @@ function waPlan(planName) {
 }
 
 function sendBooking(booking) {
+  const flightTimeLine = booking.flightTime
+    ? `${booking.flightTimeLabel || (isEn.value ? 'Flight / Departure Time' : 'Jam Keberangkatan / Pesawat')}: ${booking.flightTime} WIB`
+    : null
   const message = isEn.value
     ? [
         'Hello Gunz Travel, I want to check Malang car rental rates.',
@@ -35,16 +38,22 @@ function sendBooking(booking) {
         `Pickup: ${booking.pickup || '-'}`,
         `Destination: ${booking.destination || '-'}`,
         `Date: ${booking.date || '-'}`,
+        flightTimeLine,
         `Passengers: ${booking.passengers || '-'} pax`,
-      ].join('\n')
+      ]
+        .filter(Boolean)
+        .join('\n')
     : [
         'Halo Gunz Travel, saya ingin cek harga sewa mobil Malang.',
         `Layanan: ${booking.service}`,
         `Jemput: ${booking.pickup || '-'}`,
         `Tujuan: ${booking.destination || '-'}`,
         `Tanggal: ${booking.date || '-'}`,
+        flightTimeLine,
         `Penumpang: ${booking.passengers || '-'} orang`,
-      ].join('\n')
+      ]
+        .filter(Boolean)
+        .join('\n')
   window.open(`https://wa.me/${phone}?text=${encodeURIComponent(message)}`, '_blank', 'noopener')
 }
 

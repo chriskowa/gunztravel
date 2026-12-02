@@ -123,6 +123,9 @@ function waPackage(pkg) {
 }
 
 function sendBooking(booking) {
+  const flightTimeLine = booking.flightTime
+    ? `${booking.flightTimeLabel || (isEn.value ? 'Flight / Departure Time' : 'Jam Keberangkatan / Pesawat')}: ${booking.flightTime} WIB`
+    : null
   const message = isEn.value
     ? [
         `Hello Gunz Travel, I would like to check availability for ${englishInfo.value?.title || title.value}.`,
@@ -130,16 +133,22 @@ function sendBooking(booking) {
         `Pickup: ${booking.pickup || '-'}`,
         `Destination: ${booking.destination || '-'}`,
         `Date: ${booking.date || '-'}`,
+        flightTimeLine,
         `Passengers: ${booking.passengers || '-'} pax`,
-      ].join('\n')
+      ]
+        .filter(Boolean)
+        .join('\n')
     : [
         `Halo Gunz Travel, saya ingin cek ketersediaan untuk ${title.value}.`,
         `Layanan: ${booking.service}`,
         `Jemput: ${booking.pickup || '-'}`,
         `Tujuan: ${booking.destination || '-'}`,
         `Tanggal: ${booking.date || '-'}`,
+        flightTimeLine,
         `Penumpang: ${booking.passengers || '-'} orang`,
-      ].join('\n')
+      ]
+        .filter(Boolean)
+        .join('\n')
   window.open(`https://wa.me/${phone}?text=${encodeURIComponent(message)}`, '_blank', 'noopener')
 }
 
