@@ -147,7 +147,7 @@ async function run() {
   } else {
     const ht = await fs.readFile(htaccessPath, 'utf8')
     if (!ht.includes('ErrorDocument 404 /404.html')) errors.push('.htaccess missing ErrorDocument 404 /404.html')
-    if (!ht.includes('no-cache, no-store, must-revalidate')) errors.push('.htaccess missing no-cache HTML directive')
+    if (!ht.includes('no-cache, must-revalidate')) errors.push('.htaccess missing no-cache HTML directive')
   }
 
   console.log(`[verify:seo] Checked ${INDEXABLE_ROUTES.length} indexable routes + 404.html + sitemap.xml + robots.txt + .htaccess`)

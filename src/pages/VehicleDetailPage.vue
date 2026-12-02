@@ -19,6 +19,7 @@ import {
 import StepsSection from '../sections/StepsSection.vue'
 import { fleets } from '../data/fleets'
 import { tourCrossLinks } from '../data/tours'
+import { vehicleGuides } from '../data/vehicleGuides'
 import { useLang } from '../composables/useLang'
 
 const { isEn, t } = useLang()
@@ -140,8 +141,18 @@ function nextSlide() {
   startAutoplay()
 }
 
-const faqs = computed(() =>
-  isEn.value
+const route = useRoute()
+
+const vehicleGuide = computed(() => {
+  const cleanPath = route.path === '/' ? '/' : route.path.endsWith('/') ? route.path : `${route.path}/`
+  return vehicleGuides[cleanPath] || null
+})
+
+const faqs = computed(() => {
+  if (!isEn.value && vehicleGuide.value?.faqs?.length) {
+    return vehicleGuide.value.faqs
+  }
+  return isEn.value
     ? [
         {
           q: `Is ${props.title} available self-drive or with driver?`,
@@ -173,10 +184,8 @@ const faqs = computed(() =>
           q: `Bagaimana cara booking ${props.title}?`,
           a: 'Klik tombol WhatsApp atau Call Admin lalu kirim tanggal sewa, lokasi penjemputan, tujuan, serta jumlah penumpang.',
         },
-      ],
-)
-
-const route = useRoute()
+      ]
+})
 
 function setJsonLd(id, data) {
   let el = document.getElementById(id)
@@ -488,6 +497,58 @@ onUnmounted(() => {
             <p v-else>
               Gunz Travel provides well-maintained <strong>{{ title }}</strong> ({{ capacity }}) ready for Malang City, Batu, Surabaya, Juanda Airport transfers, or multi-day East Java &amp; Bali road trips.
             </p>
+          </div>
+
+          <div v-if="vehicleGuide && !isEn" class="mt-6 space-y-6">
+            <div v-if="vehicleGuide.specs?.length" class="grid gap-3 sm:grid-cols-2">
+              <div
+                v-for="spec in vehicleGuide.specs"
+                :key="spec.label"
+                class="rounded-xl border border-slate-200 bg-slate-50/70 p-3.5"
+              >
+                <p class="text-[11px] font-extrabold uppercase tracking-wider text-brand-800">{{ spec.label }}</p>
+                <p class="mt-1 text-sm font-bold text-slate-900">{{ spec.value }}</p>
+              </div>
+            </div>
+
+            <div v-if="vehicleGuide.bestFor?.length" class="rounded-xl border border-brand-100 bg-brand-50/40 p-4 sm:p-5">
+              <h3 class="text-base font-black text-slate-950">Cocok untuk Kebutuhan Perjalanan</h3>
+              <ul class="mt-2.5 space-y-2">
+                <li
+                  v-for="item in vehicleGuide.bestFor"
+                  :key="item"
+                  class="flex items-start gap-2 text-sm leading-6 text-slate-700"
+                >
+                  <font-awesome-icon :icon="faCircleCheck" class="mt-1 shrink-0 text-brand-700" />
+                  <span>{{ item }}</span>
+                </li>
+              </ul>
+            </div>
+
+            <div
+              v-for="section in vehicleGuide.guideSections || []"
+              :key="section.heading"
+              class="space-y-2.5 border-t border-slate-100 pt-5"
+            >
+              <h3 class="text-base font-black tracking-tight text-slate-950 sm:text-lg">{{ section.heading }}</h3>
+              <p
+                v-for="(para, pIdx) in section.paragraphs || []"
+                :key="pIdx"
+                class="text-sm leading-7 text-slate-600"
+              >
+                {{ para }}
+              </p>
+              <ul v-if="section.bullets?.length" class="mt-2 space-y-2">
+                <li
+                  v-for="bullet in section.bullets"
+                  :key="bullet"
+                  class="flex items-start gap-2 text-sm leading-6 text-slate-700"
+                >
+                  <font-awesome-icon :icon="faCircleCheck" class="mt-1 shrink-0 text-brand-700" />
+                  <span>{{ bullet }}</span>
+                </li>
+              </ul>
+            </div>
           </div>
 
           <div class="mt-6 grid gap-5 border-t border-slate-100 pt-5 sm:grid-cols-2">

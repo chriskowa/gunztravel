@@ -101,6 +101,8 @@ const waHref = computed(() => {
             <router-link class="hover:text-brand-800 hover:underline" to="/paket-wisata-bromo-tumpak-sewu-ijen/">Tour Bromo - Sewu - Ijen</router-link>
             <router-link class="hover:text-brand-800 hover:underline" to="/paket-wisata-pantai-selatan-malang/">{{ t('Wisata Pantai Selatan Malang', 'South Malang Beaches') }}</router-link>
             <router-link class="hover:text-brand-800 hover:underline" to="/paket-wisata-ranu-regulo/">Ranu Regulo Semeru</router-link>
+            <router-link class="hover:text-brand-800 hover:underline" to="/city-tour-malang-batu/">{{ t('City Tour Malang Batu', 'Malang Batu City Tour') }}</router-link>
+            <router-link class="hover:text-brand-800 hover:underline" to="/wisata-religi-malang/">{{ t('Wisata Religi & Ziarah Wali', 'Religious & Pilgrimage Tour') }}</router-link>
           </nav>
         </div>
       </div>

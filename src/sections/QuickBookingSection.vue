@@ -1,9 +1,12 @@
 <script setup>
-import { reactive, watch } from 'vue'
+import { reactive, ref, watch } from 'vue'
 import { faWhatsapp } from '@fortawesome/free-brands-svg-icons'
+import { faLocationCrosshairs, faLocationDot, faSpinner, faXmark } from '@fortawesome/free-solid-svg-icons'
 import { useLang } from '../composables/useLang'
+import { usePickupGeolocation } from '../composables/usePickupGeolocation'
 
 const { t } = useLang()
+const pickupInputRef = ref(null)
 
 const props = defineProps({
   defaultService: {
@@ -23,8 +26,11 @@ const booking = reactive({
   car: 'Belum memilih',
   date: '',
   passengers: '',
+  pickup: '',
   destination: props.defaultDestination,
 })
+
+const { locating, locationError, coords, clearCoords, formatMapsUrl, detectLocation } = usePickupGeolocation(t)
 
 watch(
   () => [props.defaultService, props.defaultDestination],
@@ -34,13 +40,38 @@ watch(
   }
 )
 
+watch(
+  () => booking.pickup,
+  (val) => {
+    if (!String(val || '').trim()) {
+      clearCoords()
+    }
+  }
+)
+
+function handleDetectLocation() {
+  detectLocation((resolvedAddress) => {
+    booking.pickup = resolvedAddress
+    pickupInputRef.value?.focus()
+  })
+}
+
 function submit() {
+  const pickupText = String(booking.pickup || '').trim()
+  const mapsUrl = formatMapsUrl()
+  const pickupForWa =
+    coords.value && pickupText && !pickupText.includes('maps.google.com')
+      ? `${pickupText} (${mapsUrl})`
+      : pickupText || (mapsUrl ? mapsUrl : '')
+
   if (typeof window !== 'undefined') {
     window.dataLayer = window.dataLayer || []
     window.dataLayer.push({
       event: 'quick_booking_whatsapp',
       service: booking.service,
       car: booking.car,
+      pickup: pickupText,
+      used_geolocation: Boolean(coords.value),
       destination: booking.destination || '',
       page_path: window.location.pathname,
     })
@@ -51,7 +82,7 @@ function submit() {
       })
     }
   }
-  emit('submit', { ...booking })
+  emit('submit', { ...booking, pickup: pickupForWa })
 }
 </script>
 
@@ -71,7 +102,7 @@ function submit() {
           </p>
         </div>
 
-        <form class="grid grid-cols-2 gap-2.5 lg:grid-cols-12 lg:gap-3" @submit.prevent="submit">
+        <form class="grid grid-cols-2 items-start gap-2.5 lg:grid-cols-12 lg:gap-3" @submit.prevent="submit">
           <label class="col-span-2 grid min-w-0 gap-1 sm:col-span-1 lg:col-span-4">
             <span class="text-xs font-bold text-slate-700">{{ t('Layanan', 'Service') }}</span>
             <select
@@ -122,7 +153,7 @@ function submit() {
             </select>
           </label>
 
-          <label class="col-span-1 grid min-w-0 gap-1 lg:col-span-4">
+          <label class="col-span-1 grid min-w-0 gap-1 lg:col-span-2">
             <span class="text-xs font-bold text-slate-700">{{ t('Tanggal', 'Date') }}</span>
             <input
               v-model="booking.date"
@@ -131,7 +162,7 @@ function submit() {
             />
           </label>
 
-          <label class="col-span-1 grid min-w-0 gap-1 lg:col-span-3">
+          <label class="col-span-1 grid min-w-0 gap-1 lg:col-span-2">
             <span class="text-xs font-bold text-slate-700">{{ t('Penumpang', 'Pax') }}</span>
             <input
               v-model="booking.passengers"
@@ -142,18 +173,76 @@ function submit() {
             />
           </label>
 
-          <label class="col-span-2 grid min-w-0 gap-1 sm:col-span-1 lg:col-span-5">
-            <span class="text-xs font-bold text-slate-700">{{ t('Titik Jemput / Tujuan', 'Pickup / Destination') }}</span>
+          <div class="col-span-2 grid min-w-0 gap-1 lg:col-span-5">
+            <label for="quick-pickup-input" class="text-xs font-bold text-slate-700">
+              {{ t('Lokasi Jemput', 'Pickup Location') }}
+            </label>
+            <div class="flex min-w-0 gap-1.5">
+              <input
+                id="quick-pickup-input"
+                ref="pickupInputRef"
+                v-model="booking.pickup"
+                type="text"
+                list="quick-pickup-areas"
+                :placeholder="t('Ketik alamat atau klik Deteksi →', 'Type address or tap Detect →')"
+                class="block h-11 w-full max-w-full min-w-0 flex-1 rounded-xl border border-slate-300 bg-slate-50 px-3 py-2 text-sm font-medium text-slate-900 outline-none transition focus:border-brand-700 focus:bg-white"
+              />
+              <button
+                type="button"
+                :disabled="locating"
+                :title="t('Deteksi alamat jemput via GPS', 'Detect pickup address via GPS')"
+                :aria-label="t('Deteksi lokasi saya saat ini', 'Detect my current location')"
+                class="inline-flex h-11 shrink-0 items-center justify-center gap-1.5 rounded-xl border border-brand-300 bg-brand-50 px-3 text-xs font-extrabold text-brand-800 transition hover:bg-brand-500 hover:text-ink-900 disabled:cursor-wait disabled:opacity-70"
+                @click="handleDetectLocation"
+              >
+                <font-awesome-icon
+                  :icon="locating ? faSpinner : faLocationCrosshairs"
+                  :class="locating ? 'animate-spin' : ''"
+                />
+                <span>{{ locating ? t('Mencari...', 'Locating...') : t('Deteksi Lokasi', 'Detect') }}</span>
+              </button>
+            </div>
+            <datalist id="quick-pickup-areas">
+              <option value="Malang Kota (Klojen / Lowokwaru)" />
+              <option value="Kota Batu (Hotel / Villa)" />
+              <option value="Singosari / Karangploso" />
+              <option value="Lawang / Kepanjen" />
+              <option value="Stasiun Malang Kota Baru" />
+              <option value="Bandara Juanda Terminal 1 (T1)" />
+              <option value="Bandara Juanda Terminal 2 (T2)" />
+              <option value="Surabaya Kota / Stasiun Gubeng" />
+            </datalist>
+            <div v-if="coords" class="mt-0.5 flex flex-wrap items-center gap-2 text-[11px] font-bold text-emerald-800">
+              <span class="inline-flex items-center gap-1">
+                <font-awesome-icon :icon="faLocationDot" />
+                {{ t('Pin GPS aktif untuk driver', 'GPS pin attached for driver') }}
+              </span>
+              <button
+                type="button"
+                class="inline-flex items-center gap-0.5 rounded px-1.5 py-0.5 text-slate-600 underline hover:bg-slate-100 hover:text-slate-900"
+                @click="clearCoords"
+              >
+                <font-awesome-icon :icon="faXmark" class="text-[10px]" />
+                {{ t('Hapus pin', 'Remove pin') }}
+              </button>
+            </div>
+            <p v-else-if="locationError" role="alert" class="mt-0.5 text-[11px] font-semibold text-red-700">
+              {{ locationError }}
+            </p>
+          </div>
+
+          <label class="col-span-2 grid min-w-0 gap-1 sm:col-span-1 lg:col-span-4">
+            <span class="text-xs font-bold text-slate-700">{{ t('Tujuan', 'Destination') }}</span>
             <input
               v-model="booking.destination"
               type="text"
-              :placeholder="t('Contoh: Singosari ke Juanda / Bromo', 'e.g. Malang Hotel to Bromo')"
+              :placeholder="t('Contoh: Bandara Juanda / Surabaya / Bromo', 'e.g. Juanda Airport / Bromo')"
               class="block h-11 w-full max-w-full min-w-0 rounded-xl border border-slate-300 bg-slate-50 px-3 py-2 text-sm font-medium text-slate-900 outline-none transition focus:border-brand-700 focus:bg-white"
             />
           </label>
 
           <button
-            class="cta-glow col-span-2 flex h-11 w-full items-center justify-center gap-2 self-end rounded-xl bg-brand-500 px-5 py-2.5 text-sm font-extrabold text-ink-900 transition hover:bg-ink-900 hover:text-white sm:col-span-1 lg:col-span-4"
+            class="cta-glow col-span-2 flex h-11 w-full items-center justify-center gap-2 self-start rounded-xl bg-brand-500 px-5 py-2.5 text-sm font-extrabold text-ink-900 transition hover:bg-ink-900 hover:text-white sm:col-span-1 lg:col-span-3 lg:mt-[20px]"
             type="submit"
           >
             <font-awesome-icon :icon="faWhatsapp" class="text-base" />

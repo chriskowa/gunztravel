@@ -40,23 +40,31 @@ const waHref = computed(() => {
 })
 
 function sendBooking(booking) {
+  const carLine =
+    booking.car && booking.car !== 'Belum memilih'
+      ? isEn.value
+        ? `- Vehicle: ${booking.car}`
+        : `- Armada: ${booking.car}`
+      : null
   const lines = isEn.value
     ? [
         'Hello Gunz Travel, I would like to book:',
         `- Service: ${booking.service}`,
+        carLine,
         `- Pickup: ${booking.pickup || 'Not specified yet'}`,
-        `- Destination: ${booking.destination}`,
+        `- Destination: ${booking.destination || 'Not specified yet'}`,
         `- Date: ${booking.date || 'Flexible'}`,
-        `- Passengers: ${booking.passengers} pax`,
-      ]
+        `- Passengers: ${booking.passengers || '-'} pax`,
+      ].filter(Boolean)
     : [
         'Halo Gunz Travel, saya ingin booking:',
         `- Layanan: ${booking.service}`,
+        carLine,
         `- Jemput: ${booking.pickup || 'Belum diisi'}`,
-        `- Tujuan: ${booking.destination}`,
+        `- Tujuan: ${booking.destination || 'Belum diisi'}`,
         `- Tanggal: ${booking.date || 'Belum diisi'}`,
-        `- Penumpang: ${booking.passengers} orang`,
-      ]
+        `- Penumpang: ${booking.passengers || '-'} orang`,
+      ].filter(Boolean)
   const url = `https://wa.me/${phone}?text=${encodeURIComponent(lines.join('\n'))}`
   window.open(url, '_blank', 'noopener')
 }
