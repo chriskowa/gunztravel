@@ -88,6 +88,7 @@ const routes = [
         },
       ],
       relatedGuides: [
+        { label: 'Dari Stasiun Gubeng & Pasar Turi ke Malang', to: '/blog/cara-dari-stasiun-gubeng-surabaya-ke-malang-cepat-via-tol/' },
         { label: 'Panduan Travel Malang Juanda Anti Telat', to: '/blog/panduan-travel-malang-juanda-24-jam-anti-telat/' },
         { label: 'Travel Reguler vs Carter Drop: Mana Lebih Hemat?', to: '/blog/travel-reguler-vs-carter-drop-malang-juanda/' },
         { label: 'Innova, Hiace, atau Elf untuk Rombongan?', to: '/blog/tips-memilih-armada-sewa-mobil-hiace-elf-malang-untuk-rombongan/' },
@@ -141,6 +142,7 @@ const routes = [
       ],
       relatedGuides: [
         { label: 'Jadwal Travel Malang Juanda Subuh & Dini Hari', to: '/blog/jadwal-travel-malang-juanda-subuh-pesawat-pagi/' },
+        { label: 'Travel Jemput Kampus & Kos Malang (UB/UM/UMM)', to: '/blog/travel-bandara-juanda-jemput-kampus-kos-malang-ub-umm-um/' },
         { label: 'Panduan Terminal 1 & 2 Juanda ke Malang', to: '/blog/titik-jemput-bandara-juanda-terminal-1-dan-2-ke-malang/' },
         { label: 'Travel Reguler vs Carter Drop ke Juanda', to: '/blog/travel-reguler-vs-carter-drop-malang-juanda/' },
         { label: 'Aturan Bagasi Koper Besar Travel Bandara', to: '/blog/aturan-bagasi-travel-malang-juanda-koper-banyak/' },
@@ -193,6 +195,8 @@ const routes = [
         },
       ],
       relatedGuides: [
+        { label: 'Bus DAMRI Juanda vs Travel Door-to-Door ke Malang', to: '/blog/cara-dari-bandara-juanda-ke-malang-bus-damri-vs-travel/' },
+        { label: 'Jakarta / Luar Pulau ke Malang via Juanda', to: '/blog/estimasi-biaya-jakarta-malang-lewat-bandara-juanda-dan-travel/' },
         { label: 'Panduan Jemput Bandara Juanda T1 & T2 ke Malang', to: '/blog/titik-jemput-bandara-juanda-terminal-1-dan-2-ke-malang/' },
         { label: 'Aturan Bagasi & Koper di Travel Bandara', to: '/blog/aturan-bagasi-travel-malang-juanda-koper-banyak/' },
         { label: 'Travel Reguler vs Carter Drop Juanda–Malang', to: '/blog/travel-reguler-vs-carter-drop-malang-juanda/' },

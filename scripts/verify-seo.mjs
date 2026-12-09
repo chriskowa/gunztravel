@@ -108,6 +108,9 @@ async function run() {
     if (/Tambahkan Google Review|Tambahkan review asli|Pelanggan Gunz Travel|Foto rute\/armada|Homepage ini dibuat/i.test(html)) {
       errors.push(`${route.path}: Placeholder text detected in rendered HTML`)
     }
+    if (!html.includes('gtag/js?id=AW-16762703567')) {
+      errors.push(`${route.path}: Missing Google Ads gtag.js script (AW-16762703567)`)
+    }
   }
 
   // 2. Verify dist/404.html

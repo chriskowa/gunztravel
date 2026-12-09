@@ -566,6 +566,250 @@ export const blogPosts = [
       { label: 'Panduan Pilih Innova, Hiace & Elf', to: '/blog/tips-memilih-armada-sewa-mobil-hiace-elf-malang-untuk-rombongan/' },
     ],
   },
+  {
+    slug: 'cara-dari-bandara-juanda-ke-malang-bus-damri-vs-travel',
+    title: 'Cara dari Bandara Juanda ke Malang & Batu: Bus DAMRI, Kereta, atau Travel Door-to-Door?',
+    metaTitle: 'Dari Bandara Juanda ke Malang: Perbandingan Bus DAMRI vs Travel Alamat',
+    metaDescription:
+      'Bingung naik apa setelah mendarat di Bandara Juanda menuju Malang atau Kota Batu? Bandingkan opsi Bus DAMRI (via Bungurasih), kereta, dan travel jemput langsung ke alamat.',
+    keywords:
+      'cara dari bandara juanda ke malang, bus damri bandara juanda ke malang, dari juanda ke malang malam hari, travel bandara juanda ke batu',
+    category: 'Travel & Bandara',
+    date: '2026-12-09',
+    readMinutes: 5,
+    lang: 'id',
+    image: '/images/hero/juanda-airport.webp',
+    imageAlt: 'Pilihan transportasi dari Bandara Juanda ke Malang dan Kota Batu',
+    excerpt:
+      'Baru mendarat di Terminal 1 atau Terminal 2 Bandara Juanda dan ingin ke Malang atau Kota Batu? Ketahui kapan naik angkutan umum ke Bungurasih dan kapan lebih praktis memakai travel antar jemput alamat.',
+    sections: [
+      {
+        heading: '1. Opsi Bus Bandara (DAMRI) ke Terminal Bungurasih + Bus ke Malang',
+        paragraphs: [
+          'Untuk penumpang solo tanpa koper besar yang mendarat pada siang hari dengan bujet paling minim, tersedia bus bandara dari Juanda menuju Terminal Purabaya (Bungurasih). Dari Bungurasih, Anda perlu berganti bus AKDP jurusan Terminal Arjosari Malang (atau bus ke Batu), lalu lanjut ojek/taksi online ke rumah atau hotel.',
+          'Kekurangannya adalah Anda harus naik-turun kendaraan minimal tiga kali sambil menggotong koper, waktu tempuh lebih lama karena transit di terminal, dan operasional bus bandara terbatas pada malam hingga dini hari.',
+        ],
+      },
+      {
+        heading: '2. Opsi Travel Juanda – Malang Door-to-Door (Mulai Rp150.000/kursi)',
+        paragraphs: [
+          'Jika tujuan Anda langsung ke alamat rumah, kos, kampus, hotel Malang, atau villa di Kota Batu tanpa ganti kendaraan di terminal, layanan Travel Juanda – Malang jauh lebih ringkas. Driver menjemput langsung di area kedatangan Terminal 1 (T1) maupun Terminal 2 (T2) lalu meluncur lewat Tol Waru–Pandaan–Malang.',
+        ],
+        bullets: [
+          'Sekali naik langsung sampai depan alamat tujuan di Malang Raya atau Batu (waktu tempuh tol ±1,5–2,5 jam).',
+          'Tetap melayani penjemputan penerbangan malam atau dini hari by reservation 24 jam.',
+          'Jika datang bersama 3–6 orang keluarga membawa banyak koper, carter drop private 1 mobil sering kali lebih hemat dibanding tarif total per orang.',
+        ],
+      },
+      {
+        heading: 'Kapan Sebaiknya Pesan Travel Sebelum Terbang?',
+        bullets: [
+          'Booking H-1 atau sebelum pesawat lepas landas agar slot kursi dan driver di T1/T2 sudah siap saat Anda mendarat.',
+          'Kirim nomor penerbangan ke admin WhatsApp supaya jadwal penjemputan otomatis menyesuaikan bila maskapai mengalami delay.',
+        ],
+      },
+    ],
+    relatedLinks: [
+      { label: 'Travel Juanda ke Malang 24 Jam', to: '/travel-juanda-malang/' },
+      { label: 'Travel Batu ke Bandara Juanda', to: '/travel-batu-juanda/' },
+      { label: 'Panduan Jemput T1 & T2 Juanda', to: '/blog/titik-jemput-bandara-juanda-terminal-1-dan-2-ke-malang/' },
+      { label: 'Travel Reguler vs Carter Drop', to: '/blog/travel-reguler-vs-carter-drop-malang-juanda/' },
+    ],
+  },
+  {
+    slug: 'cara-dari-stasiun-gubeng-surabaya-ke-malang-cepat-via-tol',
+    title: 'Turun di Stasiun Surabaya Gubeng atau Pasar Turi ke Malang: Kereta Lanjutan vs Travel Tol',
+    metaTitle: 'Dari Stasiun Gubeng & Pasar Turi ke Malang: Kereta vs Travel Via Tol',
+    metaDescription:
+      'Cara tercepat menuju Malang atau Kota Batu setelah turun kereta di Stasiun Surabaya Gubeng atau Pasar Turi. Bandingkan jadwal kereta lokal dan travel jemput stasiun via tol.',
+    keywords:
+      'dari stasiun gubeng ke malang, travel stasiun gubeng ke malang, stasiun pasar turi ke malang, travel surabaya malang jemput stasiun',
+    category: 'Travel & Bandara',
+    date: '2026-12-09',
+    readMinutes: 4,
+    lang: 'id',
+    image: '/malang-surabaya.webp',
+    imageAlt: 'Travel Malang Surabaya jemput langsung di Stasiun Gubeng dan Pasar Turi via tol',
+    excerpt:
+      'Tiket kereta lokal ke Malang sering habis atau jam sambungnya terlalu lama di Surabaya? Simak alternatif travel jemput langsung di Stasiun Gubeng & Pasar Turi via tol 2 jam.',
+    sections: [
+      {
+        heading: 'Kendala Penumpang Kereta yang Transit di Stasiun Gubeng / Pasar Turi',
+        paragraphs: [
+          'Banyak penumpang kereta jarak jauh dari Jakarta, Bandung, Semarang, atau Solo tiba di Stasiun Pasar Turi dan Stasiun Surabaya Gubeng lalu melanjutkan perjalanan ke Malang atau Batu. Meskipun tersedia kereta komuter lokal (seperti Commuter Line Dhoho/Penataran/Tumapel), tiketnya kerap terjual habis saat akhir pekan dan waktu tempuhnya rata-rata 2,5–3 jam berhenti di banyak stasiun.',
+          'Selain itu, penumpang yang turun di Stasiun Pasar Turi masih harus berpindah ke Stasiun Gubeng jika ingin naik kereta lanjutan ke Malang.',
+        ],
+      },
+      {
+        heading: 'Solusi Praktis: Travel Surabaya – Malang Jemput Depan Stasiun',
+        paragraphs: [
+          'Dengan layanan Travel Malang – Surabaya Gunz Travel (mulai Rp150.000/kursi), Anda bisa dijemput langsung di area drop-off Stasiun Surabaya Gubeng maupun Stasiun Pasar Turi tanpa perlu pindah stasiun atau membawa koper ke terminal bus.',
+        ],
+        bullets: [
+          'Lewat jalur Tol Waru–Gempol–Pandaan–Malang sehingga durasi perjalanan rata-rata hanya 2 hingga 3 jam.',
+          'Diantar langsung sampai rumah, kampus, hotel Malang Kota, atau villa di Kota Batu.',
+          'Untuk rombongan dinas atau keluarga 3–6 orang, tersedia carter private Avanza, Innova Reborn, hingga Hiace sesuai jam kedatangan kereta Anda.',
+        ],
+      },
+      {
+        heading: 'Tips Koordinasi Jemput di Stasiun Surabaya',
+        bullets: [
+          'Sertakan nama kereta dan estimasi jam tiba di Stasiun Gubeng (pintu timur/lama) atau Pasar Turi saat booking via WhatsApp.',
+          'Jika membawa banyak koper atau oleh-oleh, sampaikan di awal supaya kapasitas bagasi armada disesuaikan.',
+        ],
+      },
+    ],
+    relatedLinks: [
+      { label: 'Travel Malang Surabaya Via Tol', to: '/travel-malang-surabaya/' },
+      { label: 'Sewa Avanza / Mobilio Malang', to: '/sewa-avanza-malang/' },
+      { label: 'Sewa Innova Reborn Malang', to: '/sewa-innova-reborn-malang/' },
+      { label: 'Travel Malang Juanda 24 Jam', to: '/travel-malang-juanda/' },
+    ],
+  },
+  {
+    slug: 'travel-bandara-juanda-jemput-kampus-kos-malang-ub-umm-um',
+    title: 'Travel Malang Juanda Jemput Area Kampus & Kos (UB, UM, UMM, Polinema, UIN) – Praktis Saat Wisuda & Liburan',
+    metaTitle: 'Travel Malang Juanda Jemput Kos & Kampus UB, UM, UMM, Polinema',
+    metaDescription:
+      'Panduan travel ke Bandara Juanda khusus mahasiswa, orang tua wisuda, dan dosen tamu dengan penjemputan langsung di kos/hotel sekitar UB, UM, UMM Tlogomas, Polinema Suhat, dan UIN.',
+    keywords:
+      'travel ke juanda dari ub malang, travel umm malang juanda, travel suhat malang ke bandara juanda, travel wisuda malang juanda',
+    category: 'Travel & Bandara',
+    date: '2026-12-09',
+    readMinutes: 4,
+    lang: 'id',
+    image: '/images/hero/malang-city.webp',
+    imageAlt: 'Travel antar jemput kos dan kampus Malang ke Bandara Juanda',
+    excerpt:
+      'Pulang kampung, mudik semester, atau mengantar keluarga wisuda di Malang? Tidak perlu repot bawa koper ke pool—travel bisa menjemput langsung di depan kos atau hotel dekat kampus.',
+    sections: [
+      {
+        heading: 'Area Kos & Kampus Malang yang Dilayani Jemput Langsung',
+        paragraphs: [
+          'Mahasiswa dan keluarga mahasiswa sering bingung mencari titik naik travel karena sebagian armada hanya mau menunggu di pinggir jalan besar. Bersama Gunz Travel, pengemudi dapat menjemput langsung di depan kos, apartemen (Begawan, Taman Melati, Soekarno-Hatta), maupun penginapan sekitar kampus:',
+        ],
+        bullets: [
+          'Area Universitas Brawijaya (UB), UM, UIN Maulana Malik Ibrahim & Politeknik Negeri Malang (Polinema): Soekarno-Hatta (Suhat), Ketawanggede, Sumbersari, Dinoyo, Gajayana.',
+          'Area Universitas Muhammadiyah Malang (UMM Kampus III): Tlogomas, Landungsari, Sengkaling, hingga perbatasan Dau dan Batu.',
+          'Area ITN, Universitas Ma Chung & Sawojajar: kawasan Dieng, Tidarsari, Sulfat, dan Sawojajar (dekat akses Tol Madyopuro).',
+        ],
+      },
+      {
+        heading: 'Tips Khusus Mahasiswa & Tamu Wisuda ke Bandara Juanda',
+        bullets: [
+          'Kirim pin lokasi Google Maps (share location) saat booking via WhatsApp terutama jika kos berada di dalam gang perumahan atau apartemen.',
+          'Saat musim wisuda atau libur akhir semester, pesan kursi H-2 atau lebih awal karena slot subuh dan pagi cepat penuh.',
+          'Jika keluarga datang berempat dari Bandara Juanda menghadiri wisuda di Malang, pertimbangkan carter drop Innova/Avanza atau sekalian sewa mobil harian untuk keliling kuliner dan Kota Batu.',
+        ],
+      },
+    ],
+    relatedLinks: [
+      { label: 'Travel Malang Juanda 24 Jam', to: '/travel-malang-juanda/' },
+      { label: 'Travel Juanda ke Malang', to: '/travel-juanda-malang/' },
+      { label: 'Sewa Brio / Ayla Lepas Kunci', to: '/sewa-brio-ayla-malang/' },
+      { label: 'Ketentuan Bagasi Koper Travel', to: '/blog/aturan-bagasi-travel-malang-juanda-koper-banyak/' },
+    ],
+  },
+  {
+    slug: 'panduan-transportasi-dari-stasiun-malang-kota-baru-ke-batu-bromo',
+    title: 'Turun di Stasiun Malang Kota Baru? Ini Pilihan Transportasi Langsung ke Kota Batu & Bromo',
+    metaTitle: 'Dari Stasiun Malang Kota Baru ke Batu & Bromo: Rental & Antar Jemput',
+    metaDescription:
+      'Baru turun kereta Gajayana, Malabar, atau Majapahit di Stasiun Malang Kota Baru? Cek opsi sewa mobil lepas kunci, antar jemput hotel Kota Batu, hingga langsung tour Bromo.',
+    keywords:
+      'transportasi dari stasiun malang ke batu, sewa mobil dekat stasiun malang kota baru, dari stasiun malang ke bromo naik apa, antar jemput stasiun malang',
+    category: 'Wisata Malang',
+    date: '2026-12-09',
+    readMinutes: 4,
+    lang: 'id',
+    image: '/avanza.webp',
+    imageAlt: 'Antar jemput dan sewa mobil di Stasiun Malang Kota Baru menuju Batu dan Bromo',
+    excerpt:
+      'Baru tiba naik kereta jarak jauh di Stasiun Malang Kota Baru? Simak cara praktis menuju hotel di Kota Batu, pesan sewa mobil langsung antar ke stasiun, atau berangkat midnight Bromo.',
+    sections: [
+      {
+        heading: '1. Dari Stasiun Malang Kota Baru ke Hotel atau Villa Kota Batu',
+        paragraphs: [
+          'Banyak wisatawan keluarga datang dari Jakarta, Bandung, atau Jogja menggunakan kereta malam/pagi dan turun di Stasiun Malang Kota Baru (Klojen). Dari stasiun menuju kawasan wisata Kota Batu (Jatim Park 1–3, Museum Angkut, Songgoriti, Selecta), jaraknya sekitar 18–25 km dengan waktu tempuh 45 hingga 75 menit tergantung kepadatan jalan.',
+          'Bila membawa anak kecil dan beberapa koper, memesan penjemputan mobil private dari stasiun atau langsung serah terima unit sewa mobil di area stasiun jauh lebih nyaman daripada menunggu di pinggir jalan sambil mencari banyak kendaraan.',
+        ],
+      },
+      {
+        heading: '2. Opsi Sewa Mobil Lepas Kunci atau + Driver di Area Stasiun Malang',
+        paragraphs: [
+          'Pool Gunz Travel berlokasi di Jl. Cokroaminoto No.43, Klojen—berjarak hanya beberapa menit dari Stasiun Malang Kota Baru. Anda dapat memilih:',
+        ],
+        bullets: [
+          'Sewa Mobil Lepas Kunci (Brio, Ayla, Avanza mulai kisaran 300 ribuan, S&K berlaku): unit dapat disiapkan sesuai jadwal kedatangan kereta Anda.',
+          'Sewa Mobil + Driver Harian (Avanza, Innova Reborn, Hiace): langsung melanjutkan perjalanan ke Kota Batu, kuliner Malang, Pantai Selatan JLS, atau Air Terjun Tumpak Sewu.',
+          'Paket Wisata Bromo Midnight / Sunrise: bisa dijemput di hotel Malang/Batu maupun langsung koordinasi jadwal keberangkatan malam setelah tiba dengan kereta sore.',
+        ],
+      },
+      {
+        heading: 'Checklist Singkat Sebelum Kereta Tiba di Malang',
+        bullets: [
+          'Informasikan nama kereta, gerbong/pintu keluar, dan jam tiba resmi KAI kepada admin WhatsApp.',
+          'Siapkan foto e-KTP dan SIM A aktif jika memilih layanan lepas kunci agar proses serah terima unit berlangsung cepat.',
+        ],
+      },
+    ],
+    relatedLinks: [
+      { label: 'Sewa Mobil Malang Lengkap', to: '/sewa-mobil-malang/' },
+      { label: 'Sewa Avanza / Mobilio Malang', to: '/sewa-avanza-malang/' },
+      { label: 'City Tour Malang Batu', to: '/city-tour-malang-batu/' },
+      { label: 'Paket Wisata Bromo', to: '/paket-wisata-bromo/' },
+    ],
+  },
+  {
+    slug: 'estimasi-biaya-jakarta-malang-lewat-bandara-juanda-dan-travel',
+    title: 'Terbang ke Malang Lewat Bandara Juanda Surabaya: Kenapa Sering Lebih Hemat & Praktis?',
+    metaTitle: 'Jakarta / Luar Pulau ke Malang via Bandara Juanda + Travel (Estimasi & Tips)',
+    metaDescription:
+      'Pertimbangan memilih tiket pesawat ke Bandara Juanda Surabaya (SUB) dibanding langsung ke Malang (MLG), lengkap dengan estimasi biaya dan waktu lanjutan travel Juanda–Malang.',
+    keywords:
+      'ke malang lewat bandara juanda, pesawat ke malang atau surabaya juanda, biaya travel bandara juanda ke malang, tips ke malang dari jakarta naik pesawat',
+    category: 'Travel & Bandara',
+    date: '2026-12-09',
+    readMinutes: 4,
+    lang: 'id',
+    image: '/malang-juanda.webp',
+    imageAlt: 'Penerbangan ke Bandara Juanda dilanjutkan travel via tol ke Malang dan Batu',
+    excerpt:
+      'Sedang mencari tiket pesawat dari Jakarta, Balikpapan, Makassar, atau Bali menuju Malang? Cek alasan banyak pelancong memilih mendarat di Bandara Juanda Surabaya lalu sambung travel tol.',
+    sections: [
+      {
+        heading: 'Perbandingan Mendarat di Bandara Malang (MLG) vs Bandara Juanda (SUB)',
+        paragraphs: [
+          'Malang memang memiliki Bandara Abdulrachman Saleh (MLG), namun rute dan frekuensi penerbangannya terbatas dari kota tertentu (umumnya hanya beberapa penerbangan harian Jakarta–Malang dengan harga tiket yang sering lebih tinggi pada akhir pekan).',
+          'Sebaliknya, Bandara Internasional Juanda Surabaya (SUB) memiliki puluhan jadwal penerbangan setiap hari dari Jakarta, Bali, Balikpapan, Banjarmasin, Makassar, Medan, hingga rute internasional (Singapura & Malaysia). Karena pilihan maskapai jauh lebih banyak, harga tiket pesawat ke Juanda sering lebih bersaing dan fleksibel dari pagi sampai tengah malam.',
+        ],
+      },
+      {
+        heading: 'Estimasi Biaya & Waktu Lanjutan dari Juanda ke Malang / Batu',
+        paragraphs: [
+          'Sejak Tol Malang–Pandaan–Waru terhubung penuh, perjalanan darat dari Terminal 1 atau Terminal 2 Bandara Juanda ke pusat Kota Malang rata-rata hanya memakan waktu sekitar 1,5 sampai 2,5 jam. Untuk melanjutkan perjalanan ke alamat tujuan, estimasi biayanya transparan:',
+        ],
+        bullets: [
+          'Travel Reguler Juanda → Malang / Batu: mulai Rp150.000 per kursi, sudah termasuk dijemput di terminal kedatangan dan diantar sampai alamat hotel/rumah.',
+          'Carter Drop Private (1 mobil isi keluarga 3–6 orang): mulai kisaran Rp450.000 per mobil menyesuaikan tipe unit (Avanza/Innova/Hiace) dan titik turun, bebas jam berangkat.',
+          'Tips cek harga tiket pesawat: pantau tarif penerbangan terbaru langsung melalui aplikasi maskapai atau OTA resmi karena harga tiket udara berubah dinamis setiap hari.',
+        ],
+      },
+      {
+        heading: 'Trik Memilih Jam Penerbangan yang Nyaman Disambung Travel',
+        bullets: [
+          'Jika berencana langsung menuju Kota Batu atau wisata Bromo di hari yang sama, pilih penerbangan pagi–siang ke Juanda agar tiba di Malang masih terang.',
+          'Jika hanya tersedia penerbangan malam ke Juanda, pastikan memesan slot travel Juanda Malang 24 jam sebelum pesawat berangkat agar driver sudah terjadwal menjemput Anda saat mendarat.',
+        ],
+      },
+    ],
+    relatedLinks: [
+      { label: 'Travel Juanda ke Malang 24 Jam', to: '/travel-juanda-malang/' },
+      { label: 'Travel Malang ke Bandara Juanda', to: '/travel-malang-juanda/' },
+      { label: 'Travel Batu ke Bandara Juanda', to: '/travel-batu-juanda/' },
+      { label: 'Jadwal Subuh & Pagi Malang–Juanda', to: '/blog/jadwal-travel-malang-juanda-subuh-pesawat-pagi/' },
+    ],
+  },
 ]
 
 export function getPostBySlug(slug) {

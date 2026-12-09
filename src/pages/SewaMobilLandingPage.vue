@@ -476,6 +476,9 @@ onUnmounted(() => {
             <router-link to="/blog/travel-reguler-vs-carter-drop-malang-juanda/" class="rounded-xl bg-brand-50 px-3.5 py-2 text-xs font-extrabold text-brand-800 ring-1 ring-brand-200 hover:bg-brand-100">
               {{ t('Travel Reguler vs Carter Drop', 'Regular Shuttle vs Private Charter') }}
             </router-link>
+            <router-link to="/blog/panduan-transportasi-dari-stasiun-malang-kota-baru-ke-batu-bromo/" class="rounded-xl bg-brand-50 px-3.5 py-2 text-xs font-extrabold text-brand-800 ring-1 ring-brand-200 hover:bg-brand-100">
+              {{ t('Dari Stasiun Malang ke Batu & Bromo', 'From Malang Station to Batu & Bromo') }}
+            </router-link>
             <router-link to="/blog/" class="rounded-xl bg-ink-900 px-3.5 py-2 text-xs font-extrabold text-white transition hover:bg-brand-600">
               {{ t('Semua Panduan Blog', 'All Travel Guides') }}
             </router-link>

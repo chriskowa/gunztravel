@@ -197,8 +197,13 @@ async function run() {
             appEl.setAttribute('data-server-rendered', 'true')
           }
 
-          // Remove any runtime Google analytics scripts injected dynamically
-          document.querySelectorAll('script[src*="googletagmanager.com"]').forEach((s) => s.remove())
+          // Remove only dynamically injected GTM container scripts, keep static AW-16762703567 Google tag
+          document.querySelectorAll('script[src*="googletagmanager.com"]').forEach((s) => {
+            const src = s.getAttribute('src') || ''
+            if (!src.includes('AW-16762703567')) {
+              s.remove()
+            }
+          })
 
           const title = document.title.trim()
           const desc = document.querySelector('meta[name="description"]')?.getAttribute('content')?.trim() || ''
