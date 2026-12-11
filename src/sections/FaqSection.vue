@@ -22,7 +22,7 @@ defineProps({
       </div>
       <div class="mt-6 divide-y divide-slate-200 overflow-hidden rounded-2xl border border-slate-200 bg-white">
         <details v-for="faq in faqs" :key="faq.q" class="group p-4 open:bg-slate-50/80 sm:p-6">
-          <summary class="flex cursor-pointer list-none items-center justify-between gap-4 text-sm font-extrabold text-slate-950 sm:text-base">
+          <summary class="flex min-h-[44px] cursor-pointer list-none items-center justify-between gap-4 text-sm font-extrabold text-slate-950 sm:text-base">
             <span>{{ faq.q }}</span>
             <span class="flex h-7 w-7 shrink-0 items-center justify-center rounded-xl bg-slate-100 text-slate-700 transition group-open:rotate-45">+</span>
           </summary>

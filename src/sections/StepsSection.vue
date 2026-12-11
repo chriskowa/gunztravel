@@ -15,23 +15,23 @@ const props = defineProps({
 
 const defaultStepsId = [
   {
-    title: 'Pilih Jadwal',
-    desc: 'Tentukan tanggal, jam, dan titik jemput.',
+    title: 'Kirim Rute & Jadwal',
+    desc: 'Informasikan tanggal, jam terbang/berangkat, dan share location alamat jemput.',
     icon: faCalendarCheck,
   },
   {
-    title: 'Chat Admin',
-    desc: 'Konfirmasi ketersediaan unit via WhatsApp.',
+    title: 'Cek Kursi & Tarif',
+    desc: 'Admin langsung mengonfirmasi ketersediaan kursi atau unit mobil beserta biayanya.',
     icon: faComments,
   },
   {
-    title: 'Konfirmasi',
-    desc: 'Kirim data penumpang & detail penjemputan.',
+    title: 'Catat Data Jemput',
+    desc: 'Nama penumpang dan titik jemput dikunci; kontak driver dikirim sebelum keberangkatan.',
     icon: faCircleCheck,
   },
   {
-    title: 'Berangkat',
-    desc: 'Driver jemput tepat waktu sesuai titik.',
+    title: 'Driver Menjemput',
+    desc: 'Driver datang ke rumah, hotel, stasiun, atau Terminal 1 & 2 Bandara Juanda.',
     icon: faCarSide,
   },
 ]
@@ -73,7 +73,7 @@ const resolvedSteps = computed(() => {
           {{ t('Cara Pemesanan', 'How to Book') }}
         </p>
         <h2 class="mt-1.5 text-xl font-black tracking-tight text-slate-950 sm:text-3xl lg:text-4xl">
-          {{ t('Pesan cepat tanpa ribet', 'Fast & simple 4-step booking') }}
+          {{ t('Dari WhatsApp sampai dijemput di lokasi', 'How booking & pickup work') }}
         </h2>
       </div>
       <div class="mt-6 grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-4">

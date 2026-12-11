@@ -89,6 +89,7 @@ const routes = [
       ],
       relatedGuides: [
         { label: 'Dari Stasiun Gubeng & Pasar Turi ke Malang', to: '/blog/cara-dari-stasiun-gubeng-surabaya-ke-malang-cepat-via-tol/' },
+        { label: 'Travel Malang ke Pelabuhan Tanjung Perak', to: '/blog/travel-malang-ke-pelabuhan-tanjung-perak-surabaya-kapal-laut/' },
         { label: 'Panduan Travel Malang Juanda Anti Telat', to: '/blog/panduan-travel-malang-juanda-24-jam-anti-telat/' },
         { label: 'Travel Reguler vs Carter Drop: Mana Lebih Hemat?', to: '/blog/travel-reguler-vs-carter-drop-malang-juanda/' },
         { label: 'Innova, Hiace, atau Elf untuk Rombongan?', to: '/blog/tips-memilih-armada-sewa-mobil-hiace-elf-malang-untuk-rombongan/' },

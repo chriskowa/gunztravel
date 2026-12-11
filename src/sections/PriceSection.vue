@@ -38,7 +38,7 @@ defineProps({
             :href="waHref"
             target="_blank"
             rel="noopener"
-            class="cta-glow mt-5 inline-flex min-h-[44px] w-full items-center justify-center rounded-xl bg-brand-500 px-6 py-3 text-sm font-extrabold text-ink-900 transition hover:bg-ink-900 hover:text-white sm:w-auto"
+            class="mt-5 inline-flex min-h-[44px] w-full items-center justify-center rounded-xl bg-brand-500 px-6 py-3 text-sm font-extrabold text-ink-900 transition hover:bg-ink-900 hover:text-white sm:w-auto"
           >
             {{ t('Cek Harga Sesuai Jadwal Anda', 'Check Rates for Your Schedule') }}
           </a>

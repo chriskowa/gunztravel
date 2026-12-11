@@ -11,7 +11,7 @@ import {
   faClock,
   faFolderOpen,
 } from '@fortawesome/free-solid-svg-icons'
-import { blogPosts, formatIndonesianDate, getPostBySlug } from '../data/blogPosts'
+import { formatIndonesianDate, getPostBySlug, getSortedBlogPosts } from '../data/blogPosts'
 import { tourCrossLinks } from '../data/tours'
 import { useLang } from '../composables/useLang'
 import { setRobotsMeta } from '../composables/useSeoSchema'
@@ -26,11 +26,12 @@ const heroOk = ref(true)
 const post = computed(() => getPostBySlug(String(route.params.slug || '')))
 
 const recentPosts = computed(() => {
-  const idx = blogPosts.findIndex((p) => p.slug === post.value?.slug)
-  if (idx === -1) return blogPosts.slice(0, 5)
+  const orderedAll = getSortedBlogPosts()
+  const idx = orderedAll.findIndex((p) => p.slug === post.value?.slug)
+  if (idx === -1) return orderedAll.slice(0, 5)
   const ordered = [
-    ...blogPosts.slice(idx + 1),
-    ...blogPosts.slice(0, idx),
+    ...orderedAll.slice(idx + 1),
+    ...orderedAll.slice(0, idx),
   ]
   const currentCat = post.value?.category
   const sameCat = ordered.filter((p) => p.category === currentCat)

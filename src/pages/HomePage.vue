@@ -77,19 +77,19 @@ function sendBooking(booking) {
 const services = computed(() => [
   {
     icon: faPlaneDeparture,
-    tier: t('Bandara 24 Jam', '24h Airport'),
+    tier: t('Bandara Juanda', 'Juanda Airport'),
     primary: true,
     title: t('Travel Malang Juanda 24 Jam', 'Malang – Juanda Airport 24h'),
-    desc: t('Jemput langsung di rumah, hotel, atau stasiun via tol sesuai jadwal takeoff/landing pesawat Anda.', 'Direct airport shuttle via toll road synced to your flight schedule.'),
+    desc: t('Dijemput di rumah, hotel, atau stasiun via tol menyesuaikan jam takeoff dan landing pesawat Anda.', 'Direct airport shuttle via toll road synced to your flight schedule.'),
     cta: t('Cek jadwal bandara', 'Airport schedule'),
     url: '/travel-malang-juanda/',
   },
   {
     icon: faCity,
-    tier: t('Harian via Tol', 'Daily via Toll'),
+    tier: t('Antar Kota', 'Intercity'),
     primary: true,
     title: t('Travel Malang Surabaya', 'Malang – Surabaya Shuttle'),
-    desc: t('Antar jemput alamat harian via tol untuk kerja, keluarga, stasiun, dan bisnis mulai Rp150.000.', 'Daily intercity direct shuttle for work, train stations, or business.'),
+    desc: t('Antar jemput pintu ke pintu via tol ke Surabaya Kota, Stasiun Gubeng, dan Pasar Turi mulai Rp150.000.', 'Daily intercity direct shuttle for work, train stations, or business.'),
     cta: t('Lihat rute Surabaya', 'Surabaya route'),
     url: '/travel-malang-surabaya/',
   },
@@ -98,7 +98,7 @@ const services = computed(() => [
     tier: t('Lepas Kunci / Driver', 'Self-Drive / Driver'),
     primary: false,
     title: t('Sewa Mobil Malang', 'Malang Car Rental'),
-    desc: t('Brio & Ayla mulai 300 ribuan (lepas kunci) hingga Avanza, Innova & Alphard dengan driver.', 'Brio & Ayla self-drive from IDR 300k range, plus Avanza, Innova & Alphard with driver.'),
+    desc: t('Brio dan Ayla mulai 300 ribuan (lepas kunci) hingga Avanza, Innova, dan Alphard dengan driver.', 'Brio & Ayla self-drive from IDR 300k range, plus Avanza, Innova & Alphard with driver.'),
     cta: t('Pilih armada', 'View fleet'),
     url: '/sewa-mobil-malang/',
   },
@@ -107,7 +107,7 @@ const services = computed(() => [
     tier: t('10–18 Kursi', '10–18 Seats'),
     primary: false,
     title: t('Hiace & Elf Rombongan', 'Hiace & Elf Group Vans'),
-    desc: t('Solusi perjalanan 10–18 penumpang untuk keluarga besar, kantor, dan wisata luar kota.', '10–18 seat vans with experienced driver for family trips and company outings.'),
+    desc: t('Hiace Commuter/Premio (10–14 kursi) dan Elf Long (14–18 kursi) lengkap dengan driver untuk rombongan.', '10–18 seat vans with experienced driver for family trips and company outings.'),
     cta: t('Lihat kapasitas', 'View capacity'),
     url: '/sewa-hiace-malang/',
   },
@@ -116,9 +116,9 @@ const services = computed(() => [
 const featuredTours = computed(() => [
   {
     icon: faMountain,
-    tag: t('Favorit Bule & Lokal', 'Top Bestseller'),
+    tag: t('Paling Banyak Dipesan', 'Most Booked'),
     title: t('Paket Wisata Bromo', 'Mount Bromo Sunrise Tour'),
-    desc: t('Open trip & private jeep Bromo dari Malang atau Surabaya. Penanjakan, Kawah, Pasir Berbisik & Savana.', 'Private or shared 4x4 Jeep tour from Malang/Surabaya: Sunrise viewpoint, Crater & Savana.'),
+    desc: t('Open trip dan private jeep Bromo dari Malang atau Surabaya. Penanjakan, Kawah, Pasir Berbisik, dan Savana.', 'Private or shared 4x4 Jeep tour from Malang/Surabaya: Sunrise viewpoint, Crater & Savana.'),
     priceFrom: t('Mulai Rp250.000/org', 'From IDR 250k/pax'),
     image: '/bromo.webp',
     url: '/paket-wisata-bromo/',
@@ -127,7 +127,7 @@ const featuredTours = computed(() => [
     icon: faCloudSun,
     tag: 'Sunrise View',
     title: t('Paket Wisata B29 Lumajang', 'B29 Peak Lumajang'),
-    desc: t('Nikmati Puncak B29 Negeri di Atas Awan 2.900 mdpl dengan akses nyaman via Tumpang - Malang.', 'Breathtaking 2,900m ridge above the clouds overlooking Bromo caldera via Tumpang.'),
+    desc: t('Puncak B29 Argosari (2.900 mdpl) di atas hamparan awan, berangkat nyaman dari Malang lewat jalur Tumpang.', 'Breathtaking 2,900m ridge above the clouds overlooking Bromo caldera via Tumpang.'),
     priceFrom: t('Mulai Rp1.500.000/grup', 'From IDR 1.5M/group'),
     image: 'https://upload.wikimedia.org/wikipedia/commons/thumb/a/ad/Argosari_negeri_di_atas_awan.jpg/1280px-Argosari_negeri_di_atas_awan.jpg',
     url: '/paket-wisata-b29-lumajang/',
@@ -210,13 +210,13 @@ const faqs = computed(() =>
         { q: 'Does Gunz Travel offer 24-hour Malang – Juanda Airport transfers?', a: 'Yes. We adjust pickup timing to match your flight departure or arrival at Juanda Terminal 1 & 2, 24/7 by reservation.' },
         { q: 'Is self-drive car rental available in Malang?', a: 'Yes! City cars (Honda Brio, Daihatsu Ayla) and family MPVs (Avanza, Innova) are available self-drive (subject to verification) or with driver. Self-drive rates start in the IDR 300k range — call or WhatsApp us for the latest daily quote.' },
         { q: 'Can international travelers book private tours to Bromo, Tumpak Sewu, Ijen & Bali?', a: 'Yes. We provide private car + Jeep transfers with English-friendly drivers for couples, solo travelers, and groups starting from Surabaya Airport/Hotels, Malang, or drop-off to Bali ferry / Ketapang.' },
-        { q: 'How do I book?', a: 'Use the Quick Booking form above or tap Chat WhatsApp. Share your travel date, pickup point, destination, and group size — our admin responds quickly.' },
+        { q: 'How do I book?', a: 'Use the Quick Booking form above or tap Chat WhatsApp. Share your travel date, pickup point, destination, and group size so our admin can reply with exact rates.' },
       ]
     : [
         { q: 'Apakah Gunz Travel melayani travel Malang Juanda 24 jam?', a: 'Ya. Penjemputan menyesuaikan jam penerbangan Anda, langsung dijemput dari rumah, hotel, atau stasiun 24 jam by reservation.' },
         { q: 'Apakah tersedia sewa mobil lepas kunci di Malang?', a: 'Ya, tersedia Honda Brio, Daihatsu Ayla, Avanza, dan Innova untuk sewa lepas kunci (S&K verifikasi KTP/SIM berlaku) maupun dengan driver. Tarif mulai 300 ribuan, silakan langsung Call atau WhatsApp untuk detail.' },
         { q: 'Apakah bisa pesan paket wisata Bromo, B29, Tumpak Sewu, dan Kawah Ijen sekaligus?', a: 'Bisa. Tersedia paket one-day maupun kombinasi 2H1M–3H2M dengan driver berpengalaman, pilihan antar-jemput Malang atau Surabaya, hingga drop Pelabuhan Ketapang / Bali.' },
-        { q: 'Bagaimana cara pemesanan paling cepat?', a: 'Isi form cek ketersediaan di atas atau klik tombol WhatsApp. Kirim tanggal, titik jemput, tujuan, dan jumlah penumpang — admin segera mengonfirmasi jadwal & tarif.' },
+        { q: 'Bagaimana cara pemesanan paling cepat?', a: 'Isi form cek ketersediaan di atas atau klik tombol WhatsApp. Kirim tanggal, titik jemput, tujuan, dan jumlah penumpang agar admin segera mengonfirmasi jadwal & tarif.' },
       ],
 )
 
@@ -319,8 +319,8 @@ onUnmounted(() => {
                   <dd class="mt-1">
                     {{
                       t(
-                        'Pilih Travel Reguler mulai Rp150.000/kursi. Praktis dijemput langsung dari rumah atau hotel tanpa perlu ganti kendaraan.',
-                        'Book our Shared Shuttle from IDR 150k/seat — convenient pickup directly from your hotel or home.',
+                        'Pilih Travel Reguler mulai Rp150.000/kursi. Dijemput langsung di rumah atau hotel tanpa perlu ganti kendaraan di terminal.',
+                        'Book our Shared Shuttle from IDR 150k/seat with direct pickup from your hotel or home.',
                       )
                     }}
                     <span class="mt-1.5 flex flex-wrap gap-x-3 gap-y-1 text-xs font-bold">
@@ -337,16 +337,16 @@ onUnmounted(() => {
                   <dd class="mt-1">
                     {{
                       t(
-                        'Lebih efisien memakai Carter Drop Private (1 mobil khusus tanpa gabung penumpang lain) sehingga jam berangkat 100% mengikuti Anda.',
+                        'Lebih efisien memakai Carter Drop Private (1 mobil khusus tanpa gabung penumpang lain) sehingga jam berangkat mengikuti jadwal Anda.',
                         'Private Car Charter gives you one dedicated vehicle with zero extra stops and departure timing set around your flight.',
                       )
                     }}
                     <span class="mt-1.5 flex flex-wrap gap-x-3 gap-y-1 text-xs font-bold">
                       <router-link to="/blog/travel-reguler-vs-carter-drop-malang-juanda/" class="text-brand-800 underline decoration-brand-300 underline-offset-2 hover:text-ink-900">
-                        {{ t('Bandingkan Reguler vs Carter →', 'Compare Regular vs Private →') }}
+                        {{ t('Bandingkan Reguler vs Carter', 'Compare Regular vs Private') }}
                       </router-link>
                       <router-link to="/blog/aturan-bagasi-travel-malang-juanda-koper-banyak/" class="text-brand-800 underline decoration-brand-300 underline-offset-2 hover:text-ink-900">
-                        {{ t('Info Bagasi Koper →', 'Luggage Rules →') }}
+                        {{ t('Info Bagasi Koper', 'Luggage Rules') }}
                       </router-link>
                     </span>
                   </dd>
@@ -364,10 +364,10 @@ onUnmounted(() => {
                     }}
                     <span class="mt-1.5 flex flex-wrap gap-x-3 gap-y-1 text-xs font-bold">
                       <router-link to="/sewa-mobil-malang/" class="text-brand-800 underline decoration-brand-300 underline-offset-2 hover:text-ink-900">
-                        {{ t('Lihat Daftar Armada →', 'View Fleet Options →') }}
+                        {{ t('Lihat Daftar Armada', 'View Fleet Options') }}
                       </router-link>
                       <router-link to="/blog/" class="text-brand-800 underline decoration-brand-300 underline-offset-2 hover:text-ink-900">
-                        {{ t('Baca Panduan Perjalanan →', 'Read Travel Guides →') }}
+                        {{ t('Baca Panduan Perjalanan', 'Read Travel Guides') }}
                       </router-link>
                     </span>
                   </dd>
@@ -377,16 +377,16 @@ onUnmounted(() => {
 
             <div class="rounded-2xl border border-brand-100 bg-brand-50/45 p-5 sm:p-6">
               <p class="text-xs font-extrabold uppercase tracking-wider text-brand-800">
-                {{ t('Lokasi Pool & Ulasan Penumpang', 'Pool Location & Guest Reviews') }}
+                {{ t('Lokasi Pool & Ulasan', 'Pool Location & Reviews') }}
               </p>
               <h3 class="mt-1.5 text-base font-black text-slate-950 sm:text-lg">
-                {{ t('Cek Ulasan Penumpang Asli di Google Maps', 'Read Real Guest Reviews on Google Maps') }}
+                {{ t('Ulasan Penumpang & Lokasi Pool di Google Maps', 'Guest Reviews & Office Pin on Google Maps') }}
               </h3>
               <p class="mt-2 text-sm leading-6 text-slate-600">
                 {{
                   t(
-                    'Lihat ulasan langsung dari penumpang, foto armada, serta lokasi pool resmi kami di Jl. Cokroaminoto No.43, Klojen, Malang melalui Google Maps.',
-                    'Check real passenger reviews, fleet photos, and our Malang office location (Jl. Cokroaminoto No.43, Klojen) directly on Google Maps.',
+                    'Lihat ulasan penumpang terdahulu, foto armada, serta titik pool kami di Jl. Cokroaminoto No.43, Klojen, Malang.',
+                    'Check passenger reviews, fleet photos, and our Malang office location (Jl. Cokroaminoto No.43, Klojen) on Google Maps.',
                   )
                 }}
               </p>
@@ -398,7 +398,7 @@ onUnmounted(() => {
                   rel="noopener"
                   class="inline-flex min-h-[44px] w-full items-center justify-center rounded-xl border border-slate-300 bg-white px-4 py-2.5 text-sm font-extrabold text-slate-900 transition hover:border-brand-700 hover:text-brand-800"
                 >
-                  {{ t('Buka Profil & Ulasan Google Maps →', 'Open Google Maps Reviews →') }}
+                  {{ t('Buka Profil Google Maps', 'Open Google Maps Profile') }}
                 </a>
                 <router-link
                   to="/tentang-kami/"

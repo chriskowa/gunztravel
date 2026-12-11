@@ -36,7 +36,7 @@ defineProps({
             to="/paket-wisata/"
             class="inline-flex min-h-[44px] w-full items-center justify-center gap-2 rounded-xl bg-brand-500 px-4 py-2.5 text-center text-sm font-extrabold text-ink-900 transition hover:bg-ink-900 hover:text-white sm:w-auto"
           >
-            {{ t('Filter Semua Wisata', 'Browse All Tours') }}
+            {{ t('Lihat Semua Wisata', 'Browse All Tours') }}
           </router-link>
           <router-link
             to="/paket-wisata-bromo/"
@@ -63,16 +63,16 @@ defineProps({
             <div class="absolute inset-0 bg-gradient-to-t from-ink-900/75 via-transparent to-transparent lg:bg-gradient-to-r lg:from-transparent lg:to-ink-900/40" />
             <span class="absolute left-3.5 top-3.5 inline-flex items-center gap-1.5 rounded-xl bg-brand-500 px-3 py-1 text-xs font-extrabold text-ink-900">
               <font-awesome-icon :icon="faGlobe" />
-              {{ t('Best Seller · Wisatawan Asing & VIP', 'Best Seller · International & VIP') }}
+              {{ t('Overland Jawa – Bali · 3H2M / Custom', 'Java – Bali Overland · 3D2N / Custom') }}
             </span>
           </div>
 
           <div class="flex flex-col justify-center p-5 sm:p-8 lg:p-10">
             <p class="text-xs font-extrabold uppercase tracking-[0.16em] text-brand-400">
-              {{ t('Private Custom Trip · Bahasa Inggris', 'Private Custom Trip · English Driver') }}
+              {{ t('Private Trip · Driver Berbahasa Inggris', 'Private Custom Trip · English Driver') }}
             </p>
             <h3 class="mt-1.5 text-xl font-black tracking-tight sm:text-3xl">
-              {{ t('Java Private Tour: Bromo, Ijen, Bali hingga Jakarta', 'Java Private Tour: Jakarta, Jogja, Bromo, Ijen & Bali') }}
+              {{ t('East Java Overland: Bromo, Tumpak Sewu, Ijen hingga Bali', 'Java Private Tour: Jakarta, Jogja, Bromo, Ijen & Bali') }}
             </h3>
             <p class="mt-2.5 text-sm leading-6 text-slate-300">
               {{

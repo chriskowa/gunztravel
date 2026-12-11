@@ -111,7 +111,7 @@ function submit() {
             {{ t('Cek ketersediaan via WhatsApp', 'Check availability on WhatsApp') }}
           </h2>
           <p class="mt-1 hidden text-sm leading-6 text-slate-600 sm:block">
-            {{ t('Isi data singkat untuk membuat format pesan otomatis ke admin Gunz Travel.', 'Fill in quick details to send an automated inquiry to our team.') }}
+            {{ t('Isi detail singkat di samping, lalu kirim ke WhatsApp admin untuk cek kursi dan tarif.', 'Fill in your trip details and send them straight to our WhatsApp admin to check availability.') }}
           </p>
         </div>
 
@@ -207,7 +207,7 @@ function submit() {
                 v-model="booking.pickup"
                 type="text"
                 list="quick-pickup-areas"
-                :placeholder="t('Ketik alamat atau klik Deteksi →', 'Type address or tap Detect →')"
+                :placeholder="t('Contoh: Jl. Soekarno Hatta, Malang', 'e.g. Jl. Soekarno Hatta, Malang')"
                 class="block h-11 w-full max-w-full min-w-0 flex-1 rounded-xl border border-slate-300 bg-slate-50 px-3 py-2 text-sm font-medium text-slate-900 outline-none transition focus:border-brand-700 focus:bg-white"
               />
               <button

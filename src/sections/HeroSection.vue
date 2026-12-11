@@ -110,14 +110,14 @@ onUnmounted(() => {
     <div class="relative z-10 mx-auto max-w-7xl px-4 pt-10 pb-14 sm:pt-16 sm:pb-20 lg:px-6 lg:pt-20 lg:pb-24">
       <div class="max-w-xl lg:max-w-2xl">
         <p class="mb-2 text-xs font-extrabold uppercase tracking-[0.16em] text-brand-400">
-          {{ t('Gunz Travel Malang · Antar Jemput Alamat via Tol', 'Gunz Travel Malang · 24/7 Direct Transfers') }}
+          {{ t('Malang · Batu · Bandara Juanda · Surabaya', 'Malang · Batu · Juanda Airport · Surabaya') }}
         </p>
 
         <h1 class="text-2xl font-extrabold leading-snug tracking-tight text-white sm:text-4xl lg:text-[3.1rem] lg:leading-[1.15]">
           {{
             t(
-              'Travel Malang Juanda & Surabaya 24 Jam, dan Sewa Mobil Malang',
-              'Malang – Juanda Airport Shuttle, Car Rental & East Java Tours'
+              'Travel Malang Juanda, Surabaya & Sewa Mobil',
+              'Malang – Juanda Airport Shuttle, Car Rental & Bromo Tours'
             )
           }}
         </h1>
@@ -125,8 +125,8 @@ onUnmounted(() => {
         <p class="mt-3 max-w-xl text-sm leading-6 text-slate-200 sm:mt-4 sm:text-lg sm:leading-7">
           {{
             t(
-              'Jemput langsung dari rumah, hotel, atau stasiun di Malang, Batu, dan Singosari mulai Rp150.000/kursi. Tersedia juga sewa mobil lepas kunci mulai 300 ribuan serta paket wisata Bromo & Jawa Timur.',
-              'Direct pickup from your hotel, home, or train station in Malang & Batu to Juanda Airport (SUB) and Surabaya from IDR 150k/seat, plus car rental and Mount Bromo – Ijen tours.'
+              'Dijemput langsung di rumah, hotel, atau stasiun di Malang, Batu & Singosari. Tarif reguler mulai Rp150.000/kursi, sewa mobil mulai 300 ribuan, serta paket wisata Bromo.',
+              'Pickup from your hotel, home, or train station in Malang & Batu to Juanda Airport (SUB) and Surabaya from IDR 150k/seat, plus car rental and Mount Bromo tours.'
             )
           }}
         </p>
@@ -165,7 +165,7 @@ onUnmounted(() => {
             v-for="(slide, index) in slides"
             :key="slide.id"
             type="button"
-            class="flex h-8 w-8 items-center justify-center rounded-lg"
+            class="flex h-11 w-9 items-center justify-center rounded-lg"
             :aria-label="`Tampilkan foto hero ${index + 1}`"
             @click="goToSlide(index)"
           >

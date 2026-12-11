@@ -45,15 +45,15 @@ const englishInfo = computed(() => tour.value.englishInfo || null)
 const faqs = computed(() => tour.value.faqs || [])
 
 const tourGuideMap = {
-  bromo: { label: 'Panduan Puncak B29 vs Penanjakan Bromo', to: '/blog/beda-sunrise-puncak-b29-lumajang-dan-penanjakan-bromo/' },
-  funTrailSavanaBromo: { label: 'Panduan Bromo & B29 Lumajang', to: '/blog/beda-sunrise-puncak-b29-lumajang-dan-penanjakan-bromo/' },
+  bromo: { label: 'Bromo via Tumpang Malang vs Probolinggo', to: '/blog/ke-bromo-lewat-tumpang-malang-vs-probolinggo-mana-lebih-nyaman/' },
+  funTrailSavanaBromo: { label: 'Rute Bromo via Tumpang & Savana Jemplang', to: '/blog/ke-bromo-lewat-tumpang-malang-vs-probolinggo-mana-lebih-nyaman/' },
   b29: { label: 'Beda Sunrise B29 Lumajang vs Bromo', to: '/blog/beda-sunrise-puncak-b29-lumajang-dan-penanjakan-bromo/' },
   ranuRegulo: { label: 'Panduan B29, Ranu Regulo & Bromo', to: '/blog/beda-sunrise-puncak-b29-lumajang-dan-penanjakan-bromo/' },
   tumpakSewu: { label: 'Panduan Trekking Tumpak Sewu dari Malang', to: '/blog/panduan-wisata-tumpak-sewu-dari-malang-rute-persiapan/' },
   eastJavaOverland: { label: 'East Java Overland Guide: Bromo, Tumpak Sewu & Ijen', to: '/blog/east-java-overland-guide-bromo-tumpak-sewu-ijen-to-bali/' },
   kawahIjen: { label: 'Panduan Overland Bromo – Tumpak Sewu – Ijen', to: '/blog/east-java-overland-guide-bromo-tumpak-sewu-ijen-to-bali/' },
   pantaiSelatan: { label: 'Rute 3 Pantai Selatan Malang 1 Hari via JLS', to: '/blog/rekomendasi-pantai-selatan-malang-jalur-jls-satu-hari/' },
-  cityTourMalangBatu: { label: 'Panduan Pilih Innova, Hiace & Elf Rombongan', to: '/blog/tips-memilih-armada-sewa-mobil-hiace-elf-malang-untuk-rombongan/' },
+  cityTourMalangBatu: { label: 'Itinerary Wisata Malang Batu 1 Hari Tanpa Menginap', to: '/blog/itinerary-wisata-malang-1-hari-tanpa-menginap-kayutangan-jodipan-batu/' },
   wisataReligi: { label: 'Panduan Pilih Hiace & Elf Long untuk Ziarah', to: '/blog/tips-memilih-armada-sewa-mobil-hiace-elf-malang-untuk-rombongan/' },
 }
 

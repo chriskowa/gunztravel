@@ -81,8 +81,8 @@ onBeforeUnmount(() => {
         <p class="mt-2.5 text-sm leading-6 text-slate-300">
           {{
             t(
-              'Area layanan meliputi penjemputan dalam kota hingga bandara dan destinasi wisata Jawa Timur.',
-              'Seamless hotel, airport, train station, and intercity transfers across Java and Bali ferry port.',
+              'Penjemputan melayani Malang Kota, Kota Batu, Singosari, Lawang, hingga Kepanjen menuju Surabaya, Bandara Juanda, dan destinasi Jawa Timur.',
+              'Pickup across Malang City, Batu, Singosari, Lawang, and Kepanjen to Juanda Airport, Surabaya, East Java landmarks, and Bali ferry port.',
             )
           }}
         </p>

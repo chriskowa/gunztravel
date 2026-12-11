@@ -8,7 +8,7 @@ import {
   faFolderOpen,
   faSearch,
 } from '@fortawesome/free-solid-svg-icons'
-import { blogPosts, formatIndonesianDate } from '../data/blogPosts'
+import { formatIndonesianDate, getSortedBlogPosts } from '../data/blogPosts'
 import { tourCrossLinks } from '../data/tours'
 import { useLang } from '../composables/useLang'
 
@@ -17,14 +17,16 @@ const searchQuery = ref('')
 const activeCategory = ref('Semua')
 const brokenImages = reactive({})
 
+const sortedPosts = computed(() => getSortedBlogPosts())
+
 const categories = computed(() => {
-  const unique = Array.from(new Set(blogPosts.map((p) => p.category)))
+  const unique = Array.from(new Set(sortedPosts.value.map((p) => p.category)))
   return ['Semua', ...unique]
 })
 
 const filteredPosts = computed(() => {
   const query = searchQuery.value.toLowerCase().trim()
-  return blogPosts.filter((post) => {
+  return sortedPosts.value.filter((post) => {
     const matchCategory = activeCategory.value === 'Semua' || post.category === activeCategory.value
     if (!matchCategory) return false
     if (!query) return true
@@ -61,7 +63,7 @@ onMounted(() => {
     description: 'Kumpulan panduan travel Malang Juanda, sewa mobil Malang, wisata Bromo, Puncak B29 Lumajang, Tumpak Sewu, dan Kawah Ijen.',
     mainEntity: {
       '@type': 'ItemList',
-      itemListElement: blogPosts.map((post, idx) => ({
+      itemListElement: sortedPosts.value.map((post, idx) => ({
         '@type': 'ListItem',
         position: idx + 1,
         url: `${baseUrl}/blog/${post.slug}/`,

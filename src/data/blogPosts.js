@@ -810,7 +810,231 @@ export const blogPosts = [
       { label: 'Jadwal Subuh & Pagi Malang–Juanda', to: '/blog/jadwal-travel-malang-juanda-subuh-pesawat-pagi/' },
     ],
   },
+  {
+    slug: 'itinerary-wisata-malang-1-hari-tanpa-menginap-kayutangan-jodipan-batu',
+    title: 'Itinerary Wisata Malang 1 Hari Tanpa Menginap: Kayutangan, Jodipan & Kota Batu dari Stasiun',
+    metaTitle: 'Itinerary Wisata Malang 1 Hari Tanpa Menginap (Rute Stasiun - Batu)',
+    metaDescription:
+      'Susunan rute city tour Malang dan Batu dalam 1 hari untuk wisatawan pulang-pergi atau baru turun kereta pagi di Stasiun Malang Kota Baru, tanpa ribet pindah angkutan.',
+    keywords:
+      'wisata malang 1 hari tanpa menginap, city tour malang batu 1 hari, rute kayutangan jodipan kota batu, sewa mobil city tour malang',
+    category: 'Wisata Malang',
+    date: '2026-12-11',
+    readMinutes: 4,
+    lang: 'id',
+    image: '/images/hero/malang-city.webp',
+    imageAlt: 'Rute City Tour Malang 1 Hari Kayutangan, Jodipan, dan Kota Batu',
+    excerpt:
+      'Hanya punya waktu seharian di Malang setelah turun kereta pagi atau sebelum penerbangan sore dari Juanda? Ini rute satu arah yang realistis tanpa habis waktu di jalan.',
+    sections: [
+      {
+        heading: 'Urutan Rute Searah Agar Tidak Terjebak Macet Bolak-Balik',
+        paragraphs: [
+          'Kesalahan umum saat wisata singkat di Malang adalah berpindah dari pusat kota ke Kota Batu lalu kembali ke Selatan. Jika waktu Anda hanya pukul 08.00 sampai 18.00 WIB, susun titik kunjungan searah dari kawasan Stasiun Malang menuju barat laut (Kota Batu):',
+        ],
+        bullets: [
+          '08.00 – 10.00 WIB: Foto pagi di Kampung Warna-Warni Jodipan dan jalan santai di Kayutangan Heritage (cukup dekat dari Stasiun Malang Kota Baru).',
+          '10.30 – 14.30 WIB: Meluncur ke Kota Batu untuk wisata keluarga di Jatim Park 2 / Jatim Park 3 atau Museum Angkut, plus makan siang di area Pujon/Batu.',
+          '15.00 – 17.00 WIB: Belanja oleh-oleh khas Batu (apel, keripik tempe, Pia Mangkok) lalu singgah di Alun-Alun Batu atau kafe pemandangan bukit.',
+          '17.30 WIB: Langsung menuju Stasiun Malang untuk kereta malam atau diantar ke Bandara Juanda via Tol Singosari.',
+        ],
+      },
+      {
+        heading: 'Kenapa Sewa Mobil 12 Jam + Driver Lebih Efisien untuk Trip Singkat?',
+        paragraphs: [
+          'Untuk trip 1 hari tanpa menginap, koper dan tas oleh-oleh perlu tempat penyimpanan aman di setiap pemberhentian. Dengan sewa mobil harian plus driver lokal (Avanza, Innova Reborn, atau Hiace untuk rombongan), barang tetap aman di bagasi, jadwal lebih fleksibel, dan driver hafal jalan tikus saat akhir pekan di Batu padat.',
+        ],
+      },
+    ],
+    relatedLinks: [
+      { label: 'Paket City Tour Malang Batu', to: '/city-tour-malang-batu/' },
+      { label: 'Sewa Avanza / Mobilio Malang', to: '/sewa-avanza-malang/' },
+      { label: 'Dari Stasiun Malang ke Batu', to: '/blog/panduan-transportasi-dari-stasiun-malang-kota-baru-ke-batu-bromo/' },
+      { label: 'Travel Batu – Bandara Juanda', to: '/travel-batu-juanda/' },
+    ],
+  },
+  {
+    slug: 'syarat-sewa-mobil-lepas-kunci-malang-untuk-wisatawan-luar-kota',
+    title: 'Syarat Sewa Mobil Lepas Kunci di Malang untuk Wisatawan & Mahasiswa Luar Kota (Transparan)',
+    metaTitle: 'Syarat Sewa Mobil Lepas Kunci Malang untuk KTP Luar Kota & Mahasiswa',
+    metaDescription:
+      'Ingin rental mobil lepas kunci di Malang pakai KTP luar kota atau kartu mahasiswa? Cek dokumen verifikasi yang perlu disiapkan agar serah terima Brio, Ayla, atau Avanza cepat.',
+    keywords:
+      'syarat sewa mobil lepas kunci malang luar kota, sewa mobil lepas kunci malang mahasiswa, rental mobil brio lepas kunci malang',
+    category: 'Tips Sewa Mobil',
+    date: '2026-12-11',
+    readMinutes: 4,
+    lang: 'id',
+    image: '/avanza.webp',
+    imageAlt: 'Unit sewa mobil lepas kunci Honda Brio, Ayla, dan Avanza di Malang',
+    excerpt:
+      'Banyak wisatawan luar kota maupun mahasiswa ragu apakah bisa sewa mobil lepas kunci di Malang tanpa KTP lokal. Ketahui dokumen verifikasi yang sebenarnya dibutuhkan sebelum booking.',
+    sections: [
+      {
+        heading: 'Apakah Penyewa Ber-KTP Luar Kota Bisa Lepas Kunci?',
+        paragraphs: [
+          'Bisa. Mayoritas penyewa lepas kunci di Malang justru berasal dari luar daerah yang turun di Stasiun Malang Kota Baru, Bandara Juanda, atau mahasiswa yang kuliah di UB, UM, UMM, dan Polinema. Perbedaannya hanya pada kelengkapan verifikasi identitas sebelum serah terima unit.',
+        ],
+      },
+      {
+        heading: 'Dokumen yang Perlu Disiapkan Sebelum Serah Terima Unit',
+        bullets: [
+          'e-KTP asli dan SIM A yang masih berlaku atas nama penanggung jawab sewa.',
+          'Bukti tiket kereta/pesawat pulang-pergi atau bukti pemesanan hotel/penginapan selama berada di Malang Raya.',
+          'Untuk mahasiswa luar kota: KTM aktif serta akun media sosial/kontak keluarga darurat yang bisa dikonfirmasi.',
+          'Pembayaran tarif sewa lunas di awal beserta ketentuan jaminan sesuai kesepakatan dengan admin.',
+        ],
+      },
+      {
+        heading: 'Tips Memilih Unit Lepas Kunci yang Paling Hemat',
+        paragraphs: [
+          'Jika berdua sampai berempat hanya berkeliling Malang Kota dan Batu, Honda Brio atau Daihatsu Ayla mulai kisaran 300 ribuan sudah sangat lincah dan irit bensin. Jika berlima sampai berenam membawa koper keluarga, pilih Toyota Avanza atau Innova Reborn.',
+          'Tidak mau repot mencari parkir atau menyiapkan syarat verifikasi? Anda tinggal beralih ke paket sewa mobil dengan driver agar langsung jalan tanpa dokumen tambahan.',
+        ],
+      },
+    ],
+    relatedLinks: [
+      { label: 'Sewa Brio / Ayla Lepas Kunci', to: '/sewa-brio-ayla-malang/' },
+      { label: 'Sewa Avanza / Mobilio Malang', to: '/sewa-avanza-malang/' },
+      { label: 'Katalog Sewa Mobil Malang', to: '/sewa-mobil-malang/' },
+      { label: 'Panduan Tentang & Kebijakan', to: '/tentang-kami/' },
+    ],
+  },
+  {
+    slug: 'travel-malang-ke-pelabuhan-tanjung-perak-surabaya-kapal-laut',
+    title: 'Travel Malang ke Pelabuhan Tanjung Perak & Gapura Surya Nusantara (Sesuaikan Jadwal Kapal)',
+    metaTitle: 'Travel Malang ke Pelabuhan Tanjung Perak Surabaya (Via Tol 24 Jam)',
+    metaDescription:
+      'Antar jemput langsung dari rumah atau hotel di Malang menuju Terminal Penumpang Gapura Surya Nusantara Pelabuhan Tanjung Perak Surabaya via tol untuk penumpang kapal laut.',
+    keywords:
+      'travel malang ke pelabuhan tanjung perak, travel malang gapura surya nusantara, antar jemput pelabuhan tanjung perak malang, sewa mobil ke tanjung perak dari malang',
+    category: 'Travel & Bandara',
+    date: '2026-12-11',
+    readMinutes: 4,
+    lang: 'id',
+    image: '/malang-surabaya.webp',
+    imageAlt: 'Travel Malang menuju Pelabuhan Tanjung Perak Surabaya via tol',
+    excerpt:
+      'Hendak naik kapal Pelni atau Dharma Lautan Utama dari Pelabuhan Tanjung Perak, Surabaya? Pastikan jam jemput dari Malang menyisakan waktu aman untuk proses check-in dan muat barang.',
+    sections: [
+      {
+        heading: 'Mengapa Penumpang Kapal Laut Sering Memilih Travel / Carter dari Malang?',
+        paragraphs: [
+          'Berbeda dengan naik kereta lokal ke Stasiun Gubeng yang masih mengharuskan Anda ganti angkutan menuju Surabaya Utara, penumpang kapal laut umumnya membawa koper besar, kardus oleh-oleh, atau barang keluarga. Dengan Travel Malang ke Surabaya (mulai Rp150.000/kursi) atau Carter Drop Private, mobil langsung menjemput dari alamat Malang/Batu/Singosari hingga area Terminal Penumpang Gapura Surya Nusantara di Tanjung Perak.',
+        ],
+      },
+      {
+        heading: 'Patokan Waktu Berangkat dari Malang ke Tanjung Perak',
+        bullets: [
+          'Lewat Tol Malang–Pandaan–Waru–Dupak, waktu tempuh ke Tanjung Perak rata-rata 2,5 sampai 3 jam pada lalu lintas normal (tambahkan 45 menit bila melewati jam kerja pagi atau sore di akses Perak).',
+          'Disarankan berangkat minimal 4,5 sampai 5 jam sebelum jadwal kapal lepas sandar agar tetap tenang saat antre boarding terminal.',
+          'Jika membawa lebih dari 1 koper besar atau kardus barang, konfirmasikan lebih dulu ke admin WhatsApp agar dialokasikan Innova Reborn atau Hiace.',
+        ],
+      },
+    ],
+    relatedLinks: [
+      { label: 'Travel Malang – Surabaya', to: '/travel-malang-surabaya/' },
+      { label: 'Sewa Innova Reborn Malang', to: '/sewa-innova-reborn-malang/' },
+      { label: 'Sewa Hiace Malang', to: '/sewa-hiace-malang/' },
+      { label: 'Ketentuan Bagasi Koper Travel', to: '/blog/aturan-bagasi-travel-malang-juanda-koper-banyak/' },
+    ],
+  },
+  {
+    slug: 'sewa-mobil-wisuda-lamaran-rombongan-di-malang-innova-hiace-alphard',
+    title: 'Sewa Mobil Wisuda & Lamaran Keluarga di Malang: Pilih Innova, Alphard, atau Hiace?',
+    metaTitle: 'Sewa Mobil Wisuda & Lamaran di Malang (Innova, Alphard, Hiace, Elf)',
+    metaDescription:
+      'Panduan keluarga luar kota memilih armada terbaik untuk menghadiri wisuda kampus Malang (UB, UM, UMM, Polinema, UIN) atau acara lamaran dan pengantin.',
+    keywords:
+      'sewa mobil wisuda malang, sewa mobil acara lamaran malang, sewa alphard pengantin malang, sewa hiace keluarga di malang',
+    category: 'Tips Sewa Mobil',
+    date: '2026-12-11',
+    readMinutes: 4,
+    lang: 'id',
+    image: '/innova.webp',
+    imageAlt: 'Pilihan mobil keluarga dan VIP untuk wisuda dan lamaran di Malang',
+    excerpt:
+      'Saat musim wisuda atau acara keluarga di Malang, kemacetan area kampus membuat koordinasi konvoi 3 mobil jadi melelahkan. Ini panduan memilih armada yang rapi dan pas jumlah kursi.',
+    sections: [
+      {
+        heading: 'Sesuaikan Armada dengan Jumlah Anggota Keluarga & Rundown Acara',
+        bullets: [
+          'Innova Reborn (5–6 orang): pilihan paling nyaman untuk orang tua dan wisudawan yang perlu mobilitas lincah antar hotel, gedung rektorat/graha, studio foto, dan tempat makan keluarga.',
+          'Alphard / Vellfire + Driver VIP (4–5 orang): ideal untuk mobil pengantin (wedding car), penyambutan orang tua/keluarga besar terhormat di Bandara Juanda, atau acara formal.',
+          'Hiace Commuter / Premio (10–14 orang) & Elf Long (14–18 orang): jauh lebih praktis untuk rombongan besan atau keluarga besar dari luar kota agar seluruh rombongan turun bersamaan tepat di depan lokasi acara tanpa pusing cari banyak slot parkir.',
+        ],
+      },
+      {
+        heading: 'Tips Booking Armada Acara Wisuda & Pernikahan di Malang',
+        bullets: [
+          'Kunci jadwal minimal 1–2 minggu sebelumnya, khususnya tanggal wisuda serentak UB, UM, UMM, UIN, dan Polinema saat unit Innova dan Hiace paling cepat habis.',
+          'Kirimkan daftar lokasi utama (bandara/hotel/kampus/restoran) ke admin WhatsApp agar estimasi sewa 12 jam atau full day disusun jelas dari awal.',
+        ],
+      },
+    ],
+    relatedLinks: [
+      { label: 'Sewa Alphard / Vellfire Malang', to: '/sewa-alphard-vellfire-malang/' },
+      { label: 'Sewa Innova Reborn Malang', to: '/sewa-innova-reborn-malang/' },
+      { label: 'Sewa Hiace Malang', to: '/sewa-hiace-malang/' },
+      { label: 'Sewa Elf Long Malang', to: '/sewa-elf-malang/' },
+    ],
+  },
+  {
+    slug: 'ke-bromo-lewat-tumpang-malang-vs-probolinggo-mana-lebih-nyaman',
+    title: 'Ke Bromo Lewat Tumpang Malang vs Lewat Probolinggo: Mana Lebih Nyaman dari Bandara Juanda?',
+    metaTitle: 'Bromo via Tumpang Malang vs Probolinggo: Rute, Viewpoint & Jeep',
+    metaDescription:
+      'Perbandingan jalur menuju Gunung Bromo lewat Tumpang Malang (Jemplang, Savana, Bukit Teletubbies) vs lewat Sukapura Probolinggo dari Bandara Juanda maupun Malang Kota.',
+    keywords:
+      'ke bromo lewat tumpang atau probolinggo, rute bromo dari malang lewat tumpang, ke bromo dari bandara juanda lewat mana, savana jemplang bromo',
+    category: 'Wisata Bromo & B29',
+    date: '2026-12-11',
+    readMinutes: 5,
+    lang: 'id',
+    image: '/bromo.webp',
+    imageAlt: 'Jalur wisata Gunung Bromo via Tumpang Malang menuju Savana dan Penanjakan',
+    excerpt:
+      'Banyak calon peserta bingung apakah sebaiknya berangkat ke Bromo dari pintu Tumpang Malang atau memutar lewat Probolinggo. Simak beda pemandangan, jarak tempuh, dan karakter jalurnya.',
+    sections: [
+      {
+        heading: '1. Jalur Tumpang / Poncokusumo (Dari Malang Kota, Batu & Juanda)',
+        paragraphs: [
+          'Jika Anda menginap di Malang Kota, Kota Batu, atau baru mendarat sore di Bandara Juanda lalu bermalam di Malang, pintu masuk Tumpang–Gubugklakah sangat dekat (sekitar 45–60 menit dari pusat Kota Malang).',
+          'Keunggulan utama jalur ini adalah akses langsung ke Jemplang dan hamparan Padang Savana / Bukit Teletubbies yang hijau asri sebelum atau sesudah menuju Lautan Pasir, Kawah Bromo, dan Penanjakan/Kingkong Hill. Selain itu, titik transit rest area Bromo di Tumpang juga merupakan jalur langsung menuju Puncak B29 Lumajang dan Ranu Regulo.',
+        ],
+      },
+      {
+        heading: '2. Jalur Sukapura / Cemoro Lawang (Via Probolinggo)',
+        paragraphs: [
+          'Jalur Probolinggo umumnya dipakai jika Anda mendarat di Surabaya dan langsung ingin melanjutkan overland ke arah timur menuju Kawah Ijen dan Pelabuhan Ketapang (Bali) setelah melihat sunrise Bromo, karena posisinya lebih dekat ke jalur Pantura timur.',
+        ],
+      },
+      {
+        heading: 'Kesimpulan Praktis Memilih Paket Bromo',
+        bullets: [
+          'Menginap di Malang / Batu atau datang via Stasiun Malang: pilih berangkat via Tumpang (juga cocok untuk paket Fun Trail Savana Bromo).',
+          'Langsung dari Bandara Juanda menuju Bali (Overland 3H2M Bromo–Ijen) atau ingin rute sunrise paling ringkas: diskusikan tanggal dan rute dengan admin WhatsApp kami agar jalur Jeep 4WD disiapkan paling efisien.',
+        ],
+      },
+    ],
+    relatedLinks: [
+      { label: 'Paket Wisata Bromo', to: '/paket-wisata-bromo/' },
+      { label: 'Paket Fun Trail Savana Bromo', to: '/paket-fun-trail-savana-bromo/' },
+      { label: 'Paket Wisata Puncak B29', to: '/paket-wisata-b29-lumajang/' },
+      { label: 'Travel Juanda ke Malang', to: '/travel-juanda-malang/' },
+    ],
+  },
 ]
+
+export function getSortedBlogPosts() {
+  return blogPosts
+    .map((post, idx) => ({ post, idx }))
+    .sort((a, b) => {
+      const byDate = (b.post.date || '').localeCompare(a.post.date || '')
+      return byDate !== 0 ? byDate : b.idx - a.idx
+    })
+    .map((entry) => entry.post)
+}
 
 export function getPostBySlug(slug) {
   return blogPosts.find((p) => p.slug === slug) || null

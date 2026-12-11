@@ -25,7 +25,7 @@ defineProps({
           </h2>
         </div>
         <p class="mt-2 hidden max-w-md text-sm leading-6 text-slate-600 sm:mt-0 sm:block">
-          {{ t('Pilih layanan sesuai kebutuhan perjalanan Anda — jemput langsung dari rumah, hotel, atau stasiun.', 'Choose the service that fits your trip — direct pickup from your hotel, home, or train station.') }}
+          {{ t('Pilih sesuai kebutuhan perjalanan Anda: antar jemput reguler, carter private, atau rental mobil.', 'Pick what fits your trip: shared airport shuttle, private charter, or car rental.') }}
         </p>
       </div>
 
