@@ -22,6 +22,7 @@ const phone = '6281805093192'
 const siteUrl = 'https://gunztravel.com'
 const siteName = 'Gunz Travel'
 const heroOk = ref(true)
+const brokenGallery = ref({})
 
 const post = computed(() => getPostBySlug(String(route.params.slug || '')))
 
@@ -139,6 +140,7 @@ function updateSeo(p) {
 
 watchEffect(() => {
   heroOk.value = true
+  brokenGallery.value = {}
   updateSeo(post.value)
 })
 
@@ -241,6 +243,28 @@ onUnmounted(() => {
                 </li>
               </ul>
             </section>
+          </div>
+
+          <div v-if="post.gallery?.length" class="mt-8 grid gap-3 sm:grid-cols-3">
+            <figure
+              v-for="(img, gIdx) in post.gallery"
+              v-show="!brokenGallery[gIdx]"
+              :key="img.src + gIdx"
+              class="overflow-hidden rounded-xl border border-slate-200 bg-slate-50"
+            >
+              <img
+                :src="$asset(img.src)"
+                :alt="img.alt || post.title"
+                class="h-40 w-full object-cover"
+                loading="lazy"
+                decoding="async"
+                referrerpolicy="no-referrer"
+                @error="brokenGallery[gIdx] = true"
+              />
+              <figcaption v-if="img.caption" class="px-3 py-2 text-xs font-semibold text-slate-600">
+                {{ img.caption }}
+              </figcaption>
+            </figure>
           </div>
 
           <div v-if="post.relatedLinks?.length" class="mt-8 rounded-2xl border border-slate-200 bg-slate-50 p-5">

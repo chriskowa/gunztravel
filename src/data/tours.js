@@ -1252,6 +1252,139 @@ export const toursData = {
       ],
     },
   },
+
+  tanjungPenyu: {
+    path: '/paket-wisata-tanjung-penyu/',
+    name: 'paket-wisata-tanjung-penyu',
+    meta: {
+      title: 'Travel & Paket Wisata Pantai Tanjung Penyu Malang via JLS',
+      description:
+        'Layanan travel antar jemput dan paket wisata Pantai Tanjung Penyu (Sitiarjo, Sumbermanjing Wetan, Malang Selatan) PP dari Malang & Batu via Jalur Lintas Selatan (JLS). Tersedia Avanza, Innova, Hiace & Elf.',
+      keywords:
+        'travel ke pantai tanjung penyu, paket wisata pantai tanjung penyu malang, antar jemput tanjung penyu sitiarjo, rute jls tanjung penyu malang selatan, sewa mobil ke tanjung penyu',
+      ogImage: 'https://www.tanjungpenyu.id/assets/images/hero/carousel-1.jpeg',
+    },
+    props: {
+      title: 'Travel & Wisata Pantai Tanjung Penyu Malang',
+      subtitle:
+        'Antar jemput langsung dari Malang, Batu, atau Stasiun Malang menuju Pantai Tanjung Penyu (Sitiarjo, Sumbermanjing Wetan) via Jalur Lintas Selatan (JLS). Cocok untuk liburan keluarga, camping, maupun kombinasi pantai selatan.',
+      heroImage: 'https://www.tanjungpenyu.id/assets/images/hero/carousel-1.jpeg',
+      badge: 'Hits Malang Selatan · JLS',
+      gallery: [
+        {
+          src: 'https://www.tanjungpenyu.id/assets/images/hero/carousel-1.jpeg',
+          alt: 'Pemandangan Pesisir Pasir Putih Pantai Tanjung Penyu Malang',
+          caption: 'Hamparan Pasir Putih & Air Jernih Pantai Tanjung Penyu',
+        },
+        {
+          src: 'https://www.tanjungpenyu.id/assets/images/destinasi/photospot-0.jpeg',
+          alt: 'Spot Foto Ikonik Pantai Tanjung Penyu Sumbermanjing Wetan',
+          caption: 'Spot Foto & Gardu Pandang Tebing Laut Tanjung Penyu',
+        },
+        {
+          src: 'https://www.tanjungpenyu.id/assets/images/hero/carousel-2.jpeg',
+          alt: 'Panorama Laut Biru Pantai Tanjung Penyu Malang Selatan',
+          caption: 'Suasana Ombak Tenang & Bukit Karang Pesisir Selatan',
+        },
+        {
+          src: 'https://www.tanjungpenyu.id/assets/images/destinasi/photospot-1.jpeg',
+          alt: 'Area Bersantai dan Pohon Rindang Pantai Tanjung Penyu Sitiarjo',
+          caption: 'Area Teduh & Gazebo Bersantai Keluarga',
+        },
+        {
+          src: 'https://www.tanjungpenyu.id/assets/images/destinasi/photospot-2.jpeg',
+          alt: 'Pemandangan Karang Tanjung Penyu Mas Malang',
+          caption: 'Lanskap Karang & Garis Pantai Jalur Lintas Selatan',
+        },
+        {
+          src: 'https://i0.wp.com/blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEiTLdRl1oqNvNeAHdhRMhr9LmqpGDeof4z5Twm3tewIcDmPUHnlePidol9KLD0CUlmJXUJTpu0Cplr5gF5OqUn62rZM_U9A3dpMriSC_Rh99nFuMrSerUNYFPPfbrUsCttFgZ8PhyphenhyphenoZTjsDfRBMTySLd3Ysj8XxrXsqtriA8Ien416Ktb2bwV2phQYisDeP/s16000/pemandangan-pantai-tanjung-penyu-malang.webp?ssl=1',
+          alt: 'Garis Pantai Tanjung Penyu dari Arah Perbukitan Malang Selatan',
+          caption: 'Panorama Pesisir Tanjung Penyu di Desa Sitiarjo',
+        },
+      ],
+      highlightMeta: {
+        duration: '1 Hari (PP) / Drop',
+        pickup: 'Malang, Batu & Juanda',
+        type: 'Private & Rombongan',
+      },
+      packages: [
+        {
+          name: 'Carter Drop / PP Malang – Tanjung Penyu (1 Hari)',
+          desc: 'Mobil private lengkap dengan driver & BBM jemput langsung di rumah, hotel, atau stasiun di Malang/Batu menuju Pantai Tanjung Penyu via JLS.',
+          price: 'Mulai Rp650.000/mobil',
+          priceNum: '650000',
+          tag: 'Paling Populer',
+          facilities: [
+            'Avanza / Mobilio + Driver + BBM (12 jam)',
+            'Jemput langsung di Malang Kota / Batu / Stasiun',
+            'Lewat rute mulus Jalur Lintas Selatan (JLS) Sitiarjo',
+            'Bebas atur jam berangkat pagi atau kejar sunset',
+          ],
+        },
+        {
+          name: 'Kombinasi Tanjung Penyu + Teluk Asmara / Pantai Tamban',
+          desc: 'Sekalian mampir ke pantai cantik lain di pesisir Sumbermanjing Wetan (Teluk Asmara, Pantai Tamban, atau Sendang Biru) dalam satu rute searah.',
+          price: 'Mulai Rp700.000/mobil',
+          priceNum: '700000',
+          tag: 'Kombinasi Searah',
+          facilities: [
+            'Mobil pribadi + Driver hafal jalur JLS + BBM',
+            'Mampir makan siang seafood segar di Sendang Biru',
+            'Jadwal santai tanpa buru-buru pindah kendaraan',
+            'Tersedia upgrade ke Innova Reborn agar lebih lega',
+          ],
+        },
+        {
+          name: 'Paket Rombongan Hiace / Elf Long Tanjung Penyu',
+          desc: 'Solusi perjalanan kompak 10–18 orang untuk arisan keluarga, gathering kantor, atau rombongan camping dari Malang maupun Surabaya.',
+          price: 'Hubungi admin',
+          priceNum: '',
+          tag: 'Rombongan 10–18 Org',
+          facilities: [
+            'Toyota Hiace Commuter/Premio (10–14 seat) atau Elf Long (18 seat)',
+            'Bagasi luas untuk tenda camping, tikar & perlengkapan keluarga',
+            'Bisa penjemputan dari Malang, Batu, maupun Surabaya/Juanda',
+          ],
+        },
+      ],
+      itinerary: [
+        { time: '06.30', activity: 'Penjemputan di alamat rumah, hotel, atau Stasiun Malang / Kota Batu' },
+        { time: '08.30', activity: 'Melintasi Bululawang – Turen – Sumbermanjing Wetan dan masuk Jalur Lintas Selatan (JLS)' },
+        { time: '09.15', activity: 'Tiba di Pantai Tanjung Penyu (Desa Sitiarjo): jalan santai di pasir putih, berfoto di spot penyu & tebing laut' },
+        { time: '12.00', activity: 'Makan siang di warung pesisir atau bergeser sejenak ke area Sendang Biru / Pantai Tamban' },
+        { time: '14.00', activity: 'Opsional mampir ke Pantai Teluk Asmara atau menikmati sore di gazebo rindang Tanjung Penyu' },
+        { time: '16.30', activity: 'Persiapan perjalanan kembali menuju Kota Malang / Batu' },
+        { time: '19.00', activity: 'Tiba kembali di penginapan atau alamat asal dengan selamat' },
+      ],
+      destinations: [
+        { name: 'Hamparan Pasir Putih Tanjung Penyu', desc: 'Garis pantai bersih berpasir putih dengan ombak relatif tenang di balik gugusan pulau karang.' },
+        { name: 'Ikon Penyu & Spot Foto Tebing', desc: 'Ornamen penyu khas pantai beserta spot gardu pandang menghadap birunya Samudra Hindia.' },
+        { name: 'Camping Ground Pohon Rindang', desc: 'Area tepi pantai yang teduh oleh pepohonan, favorit untuk piknik keluarga dan berkemah.' },
+        { name: 'Jalur Terhubung Teluk Asmara & Tamban', desc: 'Berlokasi berdekatan di koridor JLS Sitiarjo sehingga mudah digabung dengan pantai selatan lainnya.' },
+      ],
+      includes: [
+        'Unit mobil terawat (Avanza, Innova Reborn, Hiace, atau Elf Long) + Driver berpengalaman',
+        'BBM untuk rute pulang-pergi Malang – Tanjung Penyu via JLS',
+        'Antar jemput langsung di Malang Kota, Batu, atau Stasiun Malang',
+        'Konsultasi itinerary agar bisa menggabung 2–3 pantai searah',
+      ],
+      notes: [
+        'Tarif paket mobil belum termasuk tiket masuk pantai (sekitar Rp10.000–Rp15.000/orang) dan parkir lokal.',
+        'Disarankan membawa uang tunai secukupnya karena pembayaran retribusi dan warung pesisir banyak yang masih memakai tunai.',
+        'Jalur utama JLS sudah beraspal mulus; beberapa ratus meter menuju area parkir pantai berupa jalan perkerasan yang aman dilalui MPV dan minibus saat cuaca normal.',
+      ],
+      seoParagraphs: [
+        'Pantai Tanjung Penyu terletak di Dusun Tambak, Desa Sitiarjo, Kecamatan Sumbermanjing Wetan, Kabupaten Malang. Dengan tersambungnya Jalur Lintas Selatan (JLS), akses dari pusat Kota Malang menuju pantai ini kini jauh lebih mulus dan dapat ditempuh sekitar 2 hingga 2,5 jam perjalanan darat.',
+        'Karena belum tersedia angkutan umum langsung menuju gerbang pantai di koridor JLS, memesan layanan travel carter PP atau sewa mobil plus driver dari Gunz Travel menjadi cara paling praktis. Anda tidak perlu khawatir kelelahan menyetir pulang di malam hari dan bebas membawa perlengkapan piknik keluarga maupun rombongan.',
+      ],
+      faqs: [
+        { q: 'Berapa lama perjalanan dari Malang ke Pantai Tanjung Penyu?', a: 'Waktu tempuh normal dari pusat Kota Malang menuju Pantai Tanjung Penyu (Desa Sitiarjo, Sumbermanjing Wetan) sekitar 2 hingga 2,5 jam via Bululawang–Turen dan Jalur Lintas Selatan (JLS).' },
+        { q: 'Apakah bisa pesan antar jemput dari Bandara Juanda langsung ke Tanjung Penyu atau sebaliknya?', a: 'Bisa. Kami melayani penjemputan dari Malang Kota, Kota Batu, Stasiun Malang, maupun Bandara Juanda Surabaya (by reservation) menuju Pantai Tanjung Penyu dan pantai selatan lainnya.' },
+        { q: 'Apakah akses jalan ke Pantai Tanjung Penyu aman untuk Innova, Hiace, atau Elf?', a: 'Jalan utama JLS sangat mulus. Mendekati area parkir pantai terdapat akses perkerasan yang aman dilalui mobil keluarga seperti Avanza dan Innova; untuk Hiace/Elf driver menyesuaikan titik parkir aman di area pengelola.' },
+        { q: 'Pantai apa saja yang dekat dan bisa digabung dengan Tanjung Penyu?', a: 'Lokasinya satu kawasan JLS dengan Pantai Tamban, Sendang Biru, Pantai Tiga Warna (CMC), dan Pantai Teluk Asmara sehingga mudah dikunjungi 2 sampai 3 pantai dalam sehari.' },
+      ],
+    },
+  },
 }
 
 export const tourRoutes = Object.values(toursData).map((tour) => ({
@@ -1269,6 +1402,7 @@ export const tourCrossLinks = [
   { label: 'Paket Wisata Kawah Ijen', to: '/paket-wisata-kawah-ijen/' },
   { label: 'Tour Bromo - Tumpak Sewu - Ijen', to: '/paket-wisata-bromo-tumpak-sewu-ijen/' },
   { label: 'Wisata Pantai Selatan Malang', to: '/paket-wisata-pantai-selatan-malang/' },
+  { label: 'Travel & Wisata Tanjung Penyu', to: '/paket-wisata-tanjung-penyu/' },
   { label: 'Paket Wisata Ranu Regulo', to: '/paket-wisata-ranu-regulo/' },
   { label: 'City Tour Malang Batu', to: '/city-tour-malang-batu/' },
   { label: 'Wisata Religi Malang', to: '/wisata-religi-malang/' },

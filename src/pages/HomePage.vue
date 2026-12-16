@@ -169,6 +169,12 @@ const moreTours = computed(() => [
     url: '/paket-wisata-pantai-selatan-malang/',
   },
   {
+    icon: faUmbrellaBeach,
+    title: t('Travel & Wisata Tanjung Penyu', 'Tanjung Penyu Beach'),
+    shortNote: t('Pantai pasir putih Sitiarjo via JLS Malang Selatan', 'White-sand JLS beach in South Malang'),
+    url: '/paket-wisata-tanjung-penyu/',
+  },
+  {
     icon: faTree,
     title: t('Paket Wisata Ranu Regulo', 'Ranu Regulo Lake'),
     shortNote: t('Kabut pagi & danau asri kaki Gunung Semeru', 'Misty alpine lake at Mount Semeru foot'),

@@ -142,6 +142,7 @@ function submit() {
                 <option>Paket Wisata Kawah Ijen</option>
                 <option>Tour Bromo - Tumpak Sewu - Ijen</option>
                 <option>Paket Wisata Pantai Selatan Malang</option>
+                <option>Travel & Wisata Tanjung Penyu</option>
                 <option>Paket Wisata Ranu Regulo</option>
                 <option>City Tour Malang Batu</option>
                 <option>Wisata Religi Malang</option>

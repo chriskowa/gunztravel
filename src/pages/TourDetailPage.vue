@@ -53,6 +53,7 @@ const tourGuideMap = {
   eastJavaOverland: { label: 'East Java Overland Guide: Bromo, Tumpak Sewu & Ijen', to: '/blog/east-java-overland-guide-bromo-tumpak-sewu-ijen-to-bali/' },
   kawahIjen: { label: 'Panduan Overland Bromo – Tumpak Sewu – Ijen', to: '/blog/east-java-overland-guide-bromo-tumpak-sewu-ijen-to-bali/' },
   pantaiSelatan: { label: 'Rute 3 Pantai Selatan Malang 1 Hari via JLS', to: '/blog/rekomendasi-pantai-selatan-malang-jalur-jls-satu-hari/' },
+  tanjungPenyu: { label: 'Panduan Lengkap ke Pantai Tanjung Penyu (Rute & Tiket)', to: '/blog/panduan-travel-ke-pantai-tanjung-penyu-malang-rute-tiket-tips/' },
   cityTourMalangBatu: { label: 'Itinerary Wisata Malang Batu 1 Hari Tanpa Menginap', to: '/blog/itinerary-wisata-malang-1-hari-tanpa-menginap-kayutangan-jodipan-batu/' },
   wisataReligi: { label: 'Panduan Pilih Hiace & Elf Long untuk Ziarah', to: '/blog/tips-memilih-armada-sewa-mobil-hiace-elf-malang-untuk-rombongan/' },
 }

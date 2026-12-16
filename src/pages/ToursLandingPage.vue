@@ -63,6 +63,7 @@ const tourDirectoryMeta = {
   eastJavaOverland: { category: 'Overland & Bule', durationTag: '3D2N / 4D3N', durationTagEn: '3D2N / 4D3N', priceLabel: 'Finish Bali / Surabaya', priceLabelEn: 'Finish Bali / SBY' },
   kawahIjen: { category: 'Overland & Bule', durationTag: '2D1N / Drop Bali', durationTagEn: '2D1N / Bali Drop', priceLabel: 'Private & Overland', priceLabelEn: 'Private / Overland' },
   pantaiSelatan: { category: 'Pantai & Keluarga', durationTag: '1 Hari (12 Jam)', durationTagEn: '1 Day (12 Hrs)', priceLabel: 'Mulai Rp650.000/mobil', priceLabelEn: 'From IDR 650k/car' },
+  tanjungPenyu: { category: 'Pantai & Keluarga', durationTag: '1 Hari (PP) / Drop', durationTagEn: '1 Day / Drop', priceLabel: 'Mulai Rp650.000/mobil', priceLabelEn: 'From IDR 650k/car' },
   cityTourMalangBatu: { category: 'Pantai & Keluarga', durationTag: '1 Hari (12 Jam)', durationTagEn: '1 Day (12 Hrs)', priceLabel: 'Mulai Rp500.000/mobil', priceLabelEn: 'From IDR 500k/car' },
   wisataReligi: { category: 'Pantai & Keluarga', durationTag: '1 Hari / Multi-Day', durationTagEn: '1 Day / Multi-Day', priceLabel: 'Mulai Rp500.000/mobil', priceLabelEn: 'From IDR 500k/car' },
 }

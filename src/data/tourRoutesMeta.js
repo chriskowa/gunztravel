@@ -129,4 +129,17 @@ export const tourRouteMetaList = [
       ogImage: 'https://upload.wikimedia.org/wikipedia/commons/thumb/e/e0/Bukit_Teletubbies_Bromo%2C_Gunung_Bromo_-_Jawa_Timur.jpg/1280px-Bukit_Teletubbies_Bromo%2C_Gunung_Bromo_-_Jawa_Timur.jpg',
     },
   },
+  {
+    path: '/paket-wisata-tanjung-penyu/',
+    name: 'paket-wisata-tanjung-penyu',
+    tourKey: 'tanjungPenyu',
+    meta: {
+      title: 'Travel & Paket Wisata Pantai Tanjung Penyu Malang via JLS',
+      description:
+        'Layanan travel antar jemput dan paket wisata Pantai Tanjung Penyu (Sitiarjo, Sumbermanjing Wetan, Malang Selatan) PP dari Malang & Batu via Jalur Lintas Selatan (JLS). Tersedia Avanza, Innova, Hiace & Elf.',
+      keywords:
+        'travel ke pantai tanjung penyu, paket wisata pantai tanjung penyu malang, antar jemput tanjung penyu sitiarjo, rute jls tanjung penyu malang selatan, sewa mobil ke tanjung penyu',
+      ogImage: 'https://www.tanjungpenyu.id/assets/images/hero/carousel-1.jpeg',
+    },
+  },
 ]
