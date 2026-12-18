@@ -7,6 +7,57 @@ import { usePickupGeolocation } from '../composables/usePickupGeolocation'
 
 const { t } = useLang()
 const pickupInputRef = ref(null)
+const formError = ref('')
+let lastSubmitAt = 0
+
+const SERVICE_OPTIONS = [
+  'Travel Malang Juanda',
+  'Travel Juanda Malang',
+  'Travel Malang Surabaya',
+  'Travel Batu Juanda',
+  'Sewa Mobil Lepas Kunci',
+  'Sewa Mobil Malang (Dengan Driver)',
+  'Sewa Hiace Malang',
+  'Sewa Elf Malang',
+  'Paket Wisata Bromo',
+  'Paket Fun Trail Savana Bromo',
+  'Paket Wisata B29 Lumajang',
+  'Paket Wisata Tumpak Sewu',
+  'Paket Wisata Kawah Ijen',
+  'Tour Bromo - Tumpak Sewu - Ijen',
+  'Paket Wisata Pantai Selatan Malang',
+  'Travel & Wisata Tanjung Penyu',
+  'Paket Wisata Ranu Regulo',
+  'City Tour Malang Batu',
+  'Wisata Religi Malang',
+]
+
+function normalizeServiceValue(raw) {
+  const val = String(raw || '').trim()
+  if (!val) return 'Travel Malang Juanda'
+  if (SERVICE_OPTIONS.includes(val)) return val
+  const lower = val.toLowerCase()
+  if (lower.includes('tanjung penyu')) return 'Travel & Wisata Tanjung Penyu'
+  if (lower.includes('fun trail') || lower.includes('savana')) return 'Paket Fun Trail Savana Bromo'
+  if (lower.includes('b29')) return 'Paket Wisata B29 Lumajang'
+  if (lower.includes('tumpak sewu') && lower.includes('ijen')) return 'Tour Bromo - Tumpak Sewu - Ijen'
+  if (lower.includes('tumpak sewu')) return 'Paket Wisata Tumpak Sewu'
+  if (lower.includes('ijen')) return 'Paket Wisata Kawah Ijen'
+  if (lower.includes('bromo')) return 'Paket Wisata Bromo'
+  if (lower.includes('pantai selatan')) return 'Paket Wisata Pantai Selatan Malang'
+  if (lower.includes('ranu regulo')) return 'Paket Wisata Ranu Regulo'
+  if (lower.includes('city tour')) return 'City Tour Malang Batu'
+  if (lower.includes('religi') || lower.includes('ziarah')) return 'Wisata Religi Malang'
+  if (lower.includes('self-drive') || lower.includes('lepas kunci')) return 'Sewa Mobil Lepas Kunci'
+  if (lower.includes('hiace')) return 'Sewa Hiace Malang'
+  if (lower.includes('elf')) return 'Sewa Elf Malang'
+  if (lower.includes('sewa mobil')) return 'Sewa Mobil Malang (Dengan Driver)'
+  if (lower.includes('juanda malang')) return 'Travel Juanda Malang'
+  if (lower.includes('batu') && lower.includes('juanda')) return 'Travel Batu Juanda'
+  if (lower.includes('malang') && lower.includes('juanda')) return 'Travel Malang Juanda'
+  if (lower.includes('surabaya')) return 'Travel Malang Surabaya'
+  return val
+}
 
 const props = defineProps({
   defaultService: {
@@ -22,13 +73,23 @@ const props = defineProps({
 const emit = defineEmits(['submit'])
 
 const booking = reactive({
-  service: props.defaultService,
+  service: normalizeServiceValue(props.defaultService),
   car: 'Belum memilih',
   date: '',
   flightTime: '',
   passengers: '',
   pickup: '',
   destination: props.defaultDestination,
+})
+
+const hasCustomServiceOption = computed(() => Boolean(booking.service) && !SERVICE_OPTIONS.includes(booking.service))
+
+const todayIso = computed(() => {
+  const now = new Date()
+  const y = now.getFullYear()
+  const m = String(now.getMonth() + 1).padStart(2, '0')
+  const d = String(now.getDate()).padStart(2, '0')
+  return `${y}-${m}-${d}`
 })
 
 const flightTimeLabel = computed(() => {
@@ -47,7 +108,7 @@ const { locating, locationError, coords, clearCoords, formatMapsUrl, detectLocat
 watch(
   () => [props.defaultService, props.defaultDestination],
   ([srv, dest]) => {
-    if (srv) booking.service = srv
+    if (srv) booking.service = normalizeServiceValue(srv)
     if (dest !== undefined) booking.destination = dest
   }
 )
@@ -69,6 +130,33 @@ function handleDetectLocation() {
 }
 
 function submit() {
+  formError.value = ''
+  const now = Date.now()
+  if (now - lastSubmitAt < 800) return
+
+  if (booking.date && booking.date < todayIso.value) {
+    formError.value = t(
+      'Tanggal keberangkatan tidak boleh di masa lalu. Silakan pilih tanggal hari ini atau setelahnya.',
+      'Departure date cannot be in the past. Please pick today or a future date.',
+    )
+    return
+  }
+
+  let cleanPax = ''
+  if (booking.passengers !== '' && booking.passengers !== null && booking.passengers !== undefined) {
+    const num = Number(booking.passengers)
+    if (!Number.isFinite(num) || num < 1 || num > 50) {
+      formError.value = t(
+        'Jumlah penumpang harus antara 1 sampai 50 orang.',
+        'Passenger count must be between 1 and 50.',
+      )
+      return
+    }
+    cleanPax = String(Math.floor(num))
+  }
+
+  lastSubmitAt = now
+
   const pickupText = String(booking.pickup || '').trim()
   const mapsUrl = formatMapsUrl()
   const pickupForWa =
@@ -89,13 +177,19 @@ function submit() {
       page_path: window.location.pathname,
     })
     if (typeof window.gtag === 'function') {
+      window.gtag('event', 'quick_booking_whatsapp', {
+        service: booking.service,
+        car: booking.car,
+        page_path: window.location.pathname,
+        transport_type: 'beacon',
+      })
       window.gtag('event', 'conversion', {
         send_to: 'AW-16762703567/IFGfCPHe_PMaEM-dirk-',
         transport_type: 'beacon',
       })
     }
   }
-  emit('submit', { ...booking, pickup: pickupForWa, flightTimeLabel: flightTimeLabel.value })
+  emit('submit', { ...booking, passengers: cleanPax, pickup: pickupForWa, flightTimeLabel: flightTimeLabel.value })
 }
 </script>
 
@@ -122,6 +216,7 @@ function submit() {
               v-model="booking.service"
               class="block h-11 w-full max-w-full min-w-0 truncate rounded-xl border border-slate-300 bg-slate-50 px-3 py-2 text-sm font-medium text-slate-900 outline-none transition focus:border-brand-700 focus:bg-white"
             >
+              <option v-if="hasCustomServiceOption" :value="booking.service">{{ booking.service }}</option>
               <optgroup :label="t('Travel & Bandara', 'Airport & Shuttle')">
                 <option>Travel Malang Juanda</option>
                 <option>Travel Juanda Malang</option>
@@ -172,6 +267,7 @@ function submit() {
             <input
               v-model="booking.date"
               type="date"
+              :min="todayIso"
               class="block h-11 w-full max-w-full min-w-0 rounded-xl border border-slate-300 bg-slate-50 px-3 py-2 text-sm font-medium text-slate-900 outline-none transition focus:border-brand-700 focus:bg-white"
             />
           </label>
@@ -181,7 +277,9 @@ function submit() {
             <input
               v-model="booking.passengers"
               type="number"
+              inputmode="numeric"
               min="1"
+              max="50"
               :placeholder="t('Jumlah', 'Guests')"
               class="block h-11 w-full max-w-full min-w-0 rounded-xl border border-slate-300 bg-slate-50 px-3 py-2 text-sm font-medium text-slate-900 outline-none transition focus:border-brand-700 focus:bg-white"
             />
@@ -265,14 +363,19 @@ function submit() {
             />
           </label>
 
-          <p class="col-span-2 self-center text-xs leading-5 text-slate-500 lg:col-span-8">
-            {{
-              t(
-                'Isi jam keberangkatan / landing pesawat untuk rute Bandara Juanda agar admin merekomendasikan jam jemput paling aman.',
-                'Enter your flight departure or arrival time for Juanda Airport routes so we can suggest the safest pickup slot.',
-              )
-            }}
-          </p>
+          <div class="col-span-2 self-center lg:col-span-8">
+            <p v-if="formError" role="alert" class="text-xs font-bold leading-5 text-red-700">
+              {{ formError }}
+            </p>
+            <p v-else class="text-xs leading-5 text-slate-500">
+              {{
+                t(
+                  'Isi jam keberangkatan / landing pesawat untuk rute Bandara Juanda agar admin merekomendasikan jam jemput paling aman.',
+                  'Enter your flight departure or arrival time for Juanda Airport routes so we can suggest the safest pickup slot.',
+                )
+              }}
+            </p>
+          </div>
 
           <button
             class="cta-glow col-span-2 flex h-11 w-full items-center justify-center gap-2 rounded-xl bg-brand-500 px-5 py-2.5 text-sm font-extrabold text-ink-900 transition hover:bg-ink-900 hover:text-white lg:col-span-4"

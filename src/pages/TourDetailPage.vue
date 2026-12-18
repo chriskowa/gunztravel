@@ -18,6 +18,7 @@ import {
 } from '@fortawesome/free-solid-svg-icons'
 import { tourCrossLinks, toursData } from '../data/tours'
 import { useLang } from '../composables/useLang'
+import { openWhatsAppBooking } from '../utils/whatsappBooking'
 import OfficePoolMapSection from '../sections/OfficePoolMapSection.vue'
 import QuickBookingSection from '../sections/QuickBookingSection.vue'
 import StepsSection from '../sections/StepsSection.vue'
@@ -124,33 +125,11 @@ function waPackage(pkg) {
 }
 
 function sendBooking(booking) {
-  const flightTimeLine = booking.flightTime
-    ? `${booking.flightTimeLabel || (isEn.value ? 'Flight / Departure Time' : 'Jam Keberangkatan / Pesawat')}: ${booking.flightTime} WIB`
-    : null
-  const message = isEn.value
-    ? [
-        `Hello Gunz Travel, I would like to check availability for ${englishInfo.value?.title || title.value}.`,
-        `Service: ${booking.service}`,
-        `Pickup: ${booking.pickup || '-'}`,
-        `Destination: ${booking.destination || '-'}`,
-        `Date: ${booking.date || '-'}`,
-        flightTimeLine,
-        `Passengers: ${booking.passengers || '-'} pax`,
-      ]
-        .filter(Boolean)
-        .join('\n')
-    : [
-        `Halo Gunz Travel, saya ingin cek ketersediaan untuk ${title.value}.`,
-        `Layanan: ${booking.service}`,
-        `Jemput: ${booking.pickup || '-'}`,
-        `Tujuan: ${booking.destination || '-'}`,
-        `Tanggal: ${booking.date || '-'}`,
-        flightTimeLine,
-        `Penumpang: ${booking.passengers || '-'} orang`,
-      ]
-        .filter(Boolean)
-        .join('\n')
-  window.open(`https://wa.me/${phone}?text=${encodeURIComponent(message)}`, '_blank', 'noopener')
+  openWhatsAppBooking(booking, {
+    isEn: isEn.value,
+    introId: `Halo Gunz Travel, saya ingin cek ketersediaan untuk ${title.value}:`,
+    introEn: `Hello Gunz Travel, I would like to check availability for ${englishInfo.value?.title || title.value}:`,
+  })
 }
 
 const route = useRoute()

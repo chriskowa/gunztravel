@@ -42,6 +42,12 @@ if (typeof window !== 'undefined') {
     })
 
     if (typeof window.gtag === 'function') {
+      window.gtag('event', eventName, {
+        page_path: pagePath,
+        link_text: label,
+        destination_url: href,
+        transport_type: 'beacon',
+      })
       window.gtag('event', 'conversion', {
         send_to: GADS_WA_CONVERSION_SEND_TO,
         transport_type: 'beacon',

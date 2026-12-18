@@ -9,6 +9,7 @@ import StepsSection from '../sections/StepsSection.vue'
 import { fleets } from '../data/fleets'
 import { tourCrossLinks } from '../data/tours'
 import { useLang } from '../composables/useLang'
+import { openWhatsAppBooking } from '../utils/whatsappBooking'
 
 const { isEn, t } = useLang()
 const phone = '6281805093192'
@@ -28,33 +29,11 @@ function waPlan(planName) {
 }
 
 function sendBooking(booking) {
-  const flightTimeLine = booking.flightTime
-    ? `${booking.flightTimeLabel || (isEn.value ? 'Flight / Departure Time' : 'Jam Keberangkatan / Pesawat')}: ${booking.flightTime} WIB`
-    : null
-  const message = isEn.value
-    ? [
-        'Hello Gunz Travel, I want to check Malang car rental rates.',
-        `Service: ${booking.service}`,
-        `Pickup: ${booking.pickup || '-'}`,
-        `Destination: ${booking.destination || '-'}`,
-        `Date: ${booking.date || '-'}`,
-        flightTimeLine,
-        `Passengers: ${booking.passengers || '-'} pax`,
-      ]
-        .filter(Boolean)
-        .join('\n')
-    : [
-        'Halo Gunz Travel, saya ingin cek harga sewa mobil Malang.',
-        `Layanan: ${booking.service}`,
-        `Jemput: ${booking.pickup || '-'}`,
-        `Tujuan: ${booking.destination || '-'}`,
-        `Tanggal: ${booking.date || '-'}`,
-        flightTimeLine,
-        `Penumpang: ${booking.passengers || '-'} orang`,
-      ]
-        .filter(Boolean)
-        .join('\n')
-  window.open(`https://wa.me/${phone}?text=${encodeURIComponent(message)}`, '_blank', 'noopener')
+  openWhatsAppBooking(booking, {
+    isEn: isEn.value,
+    introId: 'Halo Gunz Travel, saya ingin cek harga sewa mobil Malang:',
+    introEn: 'Hello Gunz Travel, I want to check Malang car rental rates:',
+  })
 }
 
 const pricing = computed(() => [
@@ -306,7 +285,7 @@ onUnmounted(() => {
       </div>
     </section>
 
-    <QuickBookingSection :default-service="t('Sewa Mobil Lepas Kunci', 'Self-Drive Car Rental')" @submit="sendBooking" />
+    <QuickBookingSection default-service="Sewa Mobil Lepas Kunci" @submit="sendBooking" />
 
     <!-- Answer-First Quick Facts (AIO / GEO Extractable Summary) -->
     <section aria-labelledby="ringkasan-sewa" class="pt-8 lg:pt-12">

@@ -14,6 +14,7 @@ import {
 } from '@fortawesome/free-solid-svg-icons'
 import { fleets } from '../data/fleets'
 import { useLang } from '../composables/useLang'
+import { openWhatsAppBooking } from '../utils/whatsappBooking'
 import FleetSection from '../sections/FleetSection.vue'
 import OfficePoolMapSection from '../sections/OfficePoolMapSection.vue'
 import QuickBookingSection from '../sections/QuickBookingSection.vue'
@@ -57,35 +58,20 @@ function waOption(optName) {
   return `https://wa.me/${phone}?text=${encodeURIComponent(text)}`
 }
 
-function sendBooking(booking) {
-  const flightTimeLine = booking.flightTime
-    ? `${booking.flightTimeLabel || (isEn.value ? 'Flight Departure Time' : 'Jam Keberangkatan Pesawat')}: ${booking.flightTime} WIB`
-    : null
-  const message = isEn.value
-    ? [
-        `Hello Gunz Travel, I would like to book ${props.routeLabel}.`,
-        `Service: ${booking.service}`,
-        `Pickup point: ${booking.pickup || '-'}`,
-        `Destination: ${booking.destination || '-'}`,
-        `Date: ${booking.date || '-'}`,
-        flightTimeLine,
-        `Passengers: ${booking.passengers || '-'} pax`,
-      ]
-        .filter(Boolean)
-        .join('\n')
-    : [
-        `Halo Gunz Travel, saya ingin cek ketersediaan & harga untuk ${props.routeLabel}.`,
-        `Layanan: ${booking.service}`,
-        `Jemput: ${booking.pickup || '-'}`,
-        `Tujuan: ${booking.destination || '-'}`,
-        `Tanggal: ${booking.date || '-'}`,
-        flightTimeLine,
-        `Penumpang: ${booking.passengers || '-'} orang`,
-      ]
-        .filter(Boolean)
-        .join('\n')
+const defaultBookingDestination = computed(() => {
+  const srv = String(props.bookingService || '').toLowerCase()
+  if (srv.includes('juanda malang')) return 'Malang / Batu'
+  if (srv.includes('juanda')) return 'Bandara Juanda (T1 / T2)'
+  if (srv.includes('surabaya')) return 'Surabaya'
+  return ''
+})
 
-  window.open(`https://wa.me/${phone}?text=${encodeURIComponent(message)}`, '_blank', 'noopener')
+function sendBooking(booking) {
+  openWhatsAppBooking(booking, {
+    isEn: isEn.value,
+    introId: `Halo Gunz Travel, saya ingin cek ketersediaan & harga untuk ${props.routeLabel}:`,
+    introEn: `Hello Gunz Travel, I would like to book ${props.routeLabel}:`,
+  })
 }
 
 const resolvedPricingOptions = computed(() => {
@@ -365,7 +351,7 @@ onUnmounted(() => {
       </div>
     </section>
 
-    <QuickBookingSection :default-service="bookingService" @submit="sendBooking" />
+    <QuickBookingSection :default-service="bookingService" :default-destination="defaultBookingDestination" @submit="sendBooking" />
 
     <!-- Answer-First Quick Facts (AIO / GEO Extractable Summary) -->
     <section aria-labelledby="ringkasan-cepat" class="pt-8 lg:pt-12">

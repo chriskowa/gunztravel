@@ -4,6 +4,7 @@ import { faWhatsapp } from '@fortawesome/free-brands-svg-icons'
 import { faArrowRight, faClock, faLocationDot, faSearch } from '@fortawesome/free-solid-svg-icons'
 import { toursData } from '../data/tours'
 import { useLang } from '../composables/useLang'
+import { openWhatsAppBooking } from '../utils/whatsappBooking'
 import QuickBookingSection from '../sections/QuickBookingSection.vue'
 import OfficePoolMapSection from '../sections/OfficePoolMapSection.vue'
 
@@ -25,33 +26,11 @@ function waTour(tourTitle) {
 }
 
 function sendBooking(booking) {
-  const flightTimeLine = booking.flightTime
-    ? `${booking.flightTimeLabel || (isEn.value ? 'Flight / Departure Time' : 'Jam Keberangkatan / Pesawat')}: ${booking.flightTime} WIB`
-    : null
-  const message = isEn.value
-    ? [
-        'Hello Gunz Travel, I want to check tour package availability.',
-        `Package: ${booking.service}`,
-        `Pickup: ${booking.pickup || '-'}`,
-        `Destination: ${booking.destination || '-'}`,
-        `Date: ${booking.date || '-'}`,
-        flightTimeLine,
-        `Passengers: ${booking.passengers || '-'} pax`,
-      ]
-        .filter(Boolean)
-        .join('\n')
-    : [
-        'Halo Gunz Travel, saya ingin cek ketersediaan paket wisata.',
-        `Layanan: ${booking.service}`,
-        `Jemput: ${booking.pickup || '-'}`,
-        `Tujuan: ${booking.destination || '-'}`,
-        `Tanggal: ${booking.date || '-'}`,
-        flightTimeLine,
-        `Penumpang: ${booking.passengers || '-'} orang`,
-      ]
-        .filter(Boolean)
-        .join('\n')
-  window.open(`https://wa.me/${phone}?text=${encodeURIComponent(message)}`, '_blank', 'noopener')
+  openWhatsAppBooking(booking, {
+    isEn: isEn.value,
+    introId: 'Halo Gunz Travel, saya ingin cek ketersediaan paket wisata:',
+    introEn: 'Hello Gunz Travel, I want to check tour package availability:',
+  })
 }
 
 const tourDirectoryMeta = {
@@ -215,7 +194,7 @@ onUnmounted(() => {
       </div>
     </section>
 
-    <QuickBookingSection :default-service="t('Paket Wisata Bromo', 'Bromo Sunrise Tour')" @submit="sendBooking" />
+    <QuickBookingSection default-service="Paket Wisata Bromo" @submit="sendBooking" />
 
     <!-- Filter & Grid -->
     <section id="katalog-wisata" class="py-10 lg:py-16">

@@ -111,6 +111,9 @@ async function run() {
     if (!html.includes('gtag/js?id=AW-16762703567')) {
       errors.push(`${route.path}: Missing Google Ads gtag.js script (AW-16762703567)`)
     }
+    if (html.includes('GTM-K27KWHGZ')) {
+      errors.push(`${route.path}: Broken 404 GTM container GTM-K27KWHGZ still present`)
+    }
   }
 
   // 2. Verify dist/404.html
