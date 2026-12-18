@@ -25,7 +25,7 @@ const waHref = computed(() => {
           <div class="flex items-center gap-3">
             <div class="flex h-10 w-10 items-center justify-center overflow-hidden rounded-xl bg-white ring-2 ring-brand-300">
               <img
-                :src="$asset('logo-gunz-travel.webp')"
+                :src="$asset('logo-gunz-travel-sm.webp')"
                 alt="Logo Gunz Travel"
                 class="h-full w-full object-contain p-1"
                 width="40"
@@ -86,6 +86,7 @@ const waHref = computed(() => {
             <router-link class="hover:text-brand-800 hover:underline" to="/sewa-pajero-fortuner-malang/">Sewa Pajero Malang</router-link>
             <router-link class="hover:text-brand-800 hover:underline" to="/sewa-hiace-malang/">Sewa Hiace Malang</router-link>
             <router-link class="hover:text-brand-800 hover:underline" to="/sewa-elf-malang/">Sewa Elf Malang</router-link>
+            <router-link class="hover:text-brand-800 hover:underline" to="/sewa-bus-pariwisata-malang/">Sewa Bus Pariwisata Malang</router-link>
           </nav>
         </div>
 

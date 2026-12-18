@@ -68,7 +68,7 @@ export const blogPosts = [
     date: '2026-11-19',
     readMinutes: 5,
     lang: 'id',
-    image: 'https://upload.wikimedia.org/wikipedia/commons/thumb/a/ad/Argosari_negeri_di_atas_awan.jpg/1280px-Argosari_negeri_di_atas_awan.jpg',
+    image: '/images/tours/b29-lumajang.webp',
     imageAlt: 'Pemandangan Negeri di Atas Awan Puncak B29 Argosari Lumajang',
     excerpt:
       'Sama-sama menghadap Kaldera Tengger dan Gunung Semeru, tapi sensasi sunrise di Puncak B29 Argosari dan Penanjakan Bromo sangat berbeda. Ini perbandingan lengkapnya.',
@@ -120,7 +120,7 @@ export const blogPosts = [
     date: '2026-11-20',
     readMinutes: 5,
     lang: 'id',
-    image: 'https://upload.wikimedia.org/wikipedia/commons/thumb/2/25/Tumpak_sewu_waterfall.jpg/1280px-Tumpak_sewu_waterfall.jpg',
+    image: '/images/tours/tumpak-sewu.webp',
     imageAlt: 'Panorama Air Terjun Tumpak Sewu di perbatasan Malang dan Lumajang',
     excerpt:
       'Ingin berkunjung ke Tumpak Sewu dan Goa Tetes dalam satu hari dari Malang? Cek jam berangkat terbaik, tingkat kesulitan trekking, dan barang yang wajib dibawa.',
@@ -281,8 +281,8 @@ export const blogPosts = [
     date: '2026-11-22',
     readMinutes: 4,
     lang: 'id',
-    image: '/hiace-premio.webp',
-    imageAlt: 'Armada Toyota Hiace Premio Gunz Travel Malang untuk rombongan',
+    image: '/images/armada/deretan-hiace-gunz.webp',
+    imageAlt: 'Deretan Armada Hiace Gunz Travel Malang untuk rombongan',
     excerpt:
       'Jangan hanya hitung jumlah kepala, hitung juga jumlah koper dan rute tujuan. Ini panduan cepat memilih Innova Reborn, Hiace, atau Elf Long agar perjalanan rombongan tetap lega.',
     sections: [
@@ -385,8 +385,8 @@ export const blogPosts = [
     date: '2026-11-28',
     readMinutes: 4,
     lang: 'id',
-    image: '/malang-juanda.webp',
-    imageAlt: 'Jadwal Travel Malang Juanda subuh untuk penerbangan pagi via tol',
+    image: '/images/armada/dashboard-innova-zenix-gunz.webp',
+    imageAlt: 'Perjalanan subuh Innova Zenix Gunz Travel ke Bandara Juanda via tol',
     excerpt:
       'Punya jadwal pesawat pertama pukul 05.30 atau 06.30 WIB dari Juanda? Ini patokan jam penjemputan subuh dari Malang, Singosari, dan Batu via tol.',
     sections: [
@@ -435,8 +435,8 @@ export const blogPosts = [
     date: '2026-11-29',
     readMinutes: 4,
     lang: 'id',
-    image: '/innova.webp',
-    imageAlt: 'Perbandingan Travel Reguler dan Carter Drop Innova Malang Juanda',
+    image: '/images/armada/innova-zenix-gunz.webp',
+    imageAlt: 'Armada Innova Zenix Gunz Travel untuk carter drop Malang Juanda',
     excerpt:
       'Berangkat ke Bandara Juanda bertiga atau berempat bareng keluarga? Cek kapan sebaiknya pilih tiket travel reguler Rp150.000/kursi dan kapan lebih hemat pakai carter drop private.',
     sections: [
@@ -535,8 +535,8 @@ export const blogPosts = [
     date: '2026-11-29',
     readMinutes: 3,
     lang: 'id',
-    image: '/hiace-premio.webp',
-    imageAlt: 'Kapasitas bagasi armada travel Bandara Juanda Malang Gunz Travel',
+    image: '/images/armada/penjemputan-city-tour-gunz.webp',
+    imageAlt: 'Driver Gunz Travel membantu muat bagasi koper ke dalam armada',
     excerpt:
       'Membawa koper bagasi pesawat ukuran besar atau kardus oleh-oleh khas Malang ke Bandara Juanda? Pahami kapasitas bagasi unit travel sebelum berangkat.',
     sections: [
@@ -953,8 +953,8 @@ export const blogPosts = [
     date: '2026-12-11',
     readMinutes: 4,
     lang: 'id',
-    image: '/innova.webp',
-    imageAlt: 'Pilihan mobil keluarga dan VIP untuk wisuda dan lamaran di Malang',
+    image: '/images/armada/penjemputan-innova-gunz.webp',
+    imageAlt: 'Armada Innova Gunz Travel untuk wisuda dan acara keluarga di Malang',
     excerpt:
       'Saat musim wisuda atau acara keluarga di Malang, kemacetan area kampus membuat koordinasi konvoi 3 mobil jadi melelahkan. Ini panduan memilih armada yang rapi dan pas jumlah kursi.',
     sections: [

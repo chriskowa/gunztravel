@@ -19,6 +19,7 @@ const SERVICE_OPTIONS = [
   'Sewa Mobil Malang (Dengan Driver)',
   'Sewa Hiace Malang',
   'Sewa Elf Malang',
+  'Sewa Bus Pariwisata Malang',
   'Paket Wisata Bromo',
   'Paket Fun Trail Savana Bromo',
   'Paket Wisata B29 Lumajang',
@@ -51,6 +52,7 @@ function normalizeServiceValue(raw) {
   if (lower.includes('self-drive') || lower.includes('lepas kunci')) return 'Sewa Mobil Lepas Kunci'
   if (lower.includes('hiace')) return 'Sewa Hiace Malang'
   if (lower.includes('elf')) return 'Sewa Elf Malang'
+  if (lower.includes('bus') || lower.includes('bis')) return 'Sewa Bus Pariwisata Malang'
   if (lower.includes('sewa mobil')) return 'Sewa Mobil Malang (Dengan Driver)'
   if (lower.includes('juanda malang')) return 'Travel Juanda Malang'
   if (lower.includes('batu') && lower.includes('juanda')) return 'Travel Batu Juanda'
@@ -145,10 +147,10 @@ function submit() {
   let cleanPax = ''
   if (booking.passengers !== '' && booking.passengers !== null && booking.passengers !== undefined) {
     const num = Number(booking.passengers)
-    if (!Number.isFinite(num) || num < 1 || num > 50) {
+    if (!Number.isFinite(num) || num < 1 || num > 200) {
       formError.value = t(
-        'Jumlah penumpang harus antara 1 sampai 50 orang.',
-        'Passenger count must be between 1 and 50.',
+        'Jumlah penumpang harus antara 1 sampai 200 orang.',
+        'Passenger count must be between 1 and 200.',
       )
       return
     }
@@ -223,11 +225,12 @@ function submit() {
                 <option>Travel Malang Surabaya</option>
                 <option>Travel Batu Juanda</option>
               </optgroup>
-              <optgroup :label="t('Sewa Mobil (Lepas Kunci / Driver)', 'Car Rental')">
+              <optgroup :label="t('Sewa Mobil & Bus Pariwisata', 'Car & Bus Rental')">
                 <option>Sewa Mobil Lepas Kunci</option>
                 <option>Sewa Mobil Malang (Dengan Driver)</option>
                 <option>Sewa Hiace Malang</option>
                 <option>Sewa Elf Malang</option>
+                <option>Sewa Bus Pariwisata Malang</option>
               </optgroup>
               <optgroup :label="t('Paket Wisata Jawa Timur', 'East Java Tours')">
                 <option>Paket Wisata Bromo</option>
@@ -259,6 +262,7 @@ function submit() {
               <option>Pajero / Fortuner VRZ</option>
               <option>Hiace Commuter / Premio</option>
               <option>Elf Long 18 Seat / 14 Seat</option>
+              <option>Bus Pariwisata (Medium 30–35 / Big Bus 45–59 Seat)</option>
             </select>
           </label>
 
@@ -279,7 +283,7 @@ function submit() {
               type="number"
               inputmode="numeric"
               min="1"
-              max="50"
+              max="200"
               :placeholder="t('Jumlah', 'Guests')"
               class="block h-11 w-full max-w-full min-w-0 rounded-xl border border-slate-300 bg-slate-50 px-3 py-2 text-sm font-medium text-slate-900 outline-none transition focus:border-brand-700 focus:bg-white"
             />

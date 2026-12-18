@@ -17,6 +17,7 @@ export const CORE_ROUTES = [
   { path: '/sewa-pajero-fortuner-malang/', priority: '0.7', changefreq: 'monthly' },
   { path: '/sewa-hiace-malang/', priority: '0.7', changefreq: 'monthly' },
   { path: '/sewa-elf-malang/', priority: '0.7', changefreq: 'monthly' },
+  { path: '/sewa-bus-pariwisata-malang/', priority: '0.8', changefreq: 'weekly' },
   { path: '/paket-wisata/', priority: '0.9', changefreq: 'weekly' },
 ]
 

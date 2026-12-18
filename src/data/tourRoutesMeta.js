@@ -22,7 +22,7 @@ export const tourRouteMetaList = [
         'Paket wisata Puncak B29 Lumajang (Negeri di Atas Awan) dari Malang & Surabaya. Private trip & open trip B29 Argosari, sunrise 2.900 mdpl, view Kaldera Bromo & Semeru. Booking via WhatsApp.',
       keywords:
         'paket wisata b29 lumajang, puncak b29 argosari, negeri di atas awan lumajang, trip b29 dari malang, b29 sunrise tour, camping b29 lumajang, wisata b29 bromo',
-      ogImage: 'https://upload.wikimedia.org/wikipedia/commons/thumb/a/ad/Argosari_negeri_di_atas_awan.jpg/1280px-Argosari_negeri_di_atas_awan.jpg',
+      ogImage: '/images/tours/b29-lumajang.webp',
     },
   },
   {
@@ -35,7 +35,7 @@ export const tourRouteMetaList = [
         'Paket wisata Air Terjun Tumpak Sewu (Coban Sewu) dari Malang & Surabaya. Private trip Tumpak Sewu, Panorama Viewpoint, Goa Tetes, Telaga Biru & Kapas Biru. English-speaking driver tersedia.',
       keywords:
         'paket wisata tumpak sewu, trip tumpak sewu dari malang, tumpak sewu waterfall tour, coban sewu lumajang, tumpak sewu tour from surabaya, wisata goa tetes tumpak sewu',
-      ogImage: 'https://upload.wikimedia.org/wikipedia/commons/thumb/2/25/Tumpak_sewu_waterfall.jpg/1280px-Tumpak_sewu_waterfall.jpg',
+      ogImage: '/images/tours/tumpak-sewu.webp',
     },
   },
   {
@@ -100,7 +100,7 @@ export const tourRouteMetaList = [
         'Paket city tour Malang Batu dengan driver. Kunjungi Jatim Park 1-3, Museum Angkut, Batu Night Spectacular, Coban Rondo, Santerra de Laponte, dan Kampung Warna-Warni. Booking via WhatsApp.',
       keywords:
         'city tour malang batu, paket wisata malang batu 1 hari, sewa mobil wisata batu, paket wisata jatim park museum angkut, tour keluarga malang batu',
-      ogImage: '/wisata-malang-batu.jpg',
+      ogImage: '/wisata-malang-batu.webp',
     },
   },
   {

@@ -74,12 +74,12 @@ const services = computed(() => [
   },
   {
     icon: faVanShuttle,
-    tier: t('10–18 Kursi', '10–18 Seats'),
+    tier: t('10–59 Kursi', '10–59 Seats'),
     primary: false,
-    title: t('Hiace & Elf Rombongan', 'Hiace & Elf Group Vans'),
-    desc: t('Hiace Commuter/Premio (10–14 kursi) dan Elf Long (14–18 kursi) lengkap dengan driver untuk rombongan.', '10–18 seat vans with experienced driver for family trips and company outings.'),
-    cta: t('Lihat kapasitas', 'View capacity'),
-    url: '/sewa-hiace-malang/',
+    title: t('Hiace, Elf & Bus Pariwisata', 'Hiace, Elf & Tour Bus'),
+    desc: t('Hiace (10–14 seat), Elf Long (14–18 seat), dan Bus Pariwisata (30–59 seat) untuk outing & wisata Batu, Bromo, Jogja, Bali.', '10–59 seat vans and tour buses with crew for company outings, Batu, Bromo, Yogyakarta & Bali.'),
+    cta: t('Lihat bus & rombongan', 'View group buses'),
+    url: '/sewa-bus-pariwisata-malang/',
   },
 ])
 
@@ -99,7 +99,7 @@ const featuredTours = computed(() => [
     title: t('Paket Wisata B29 Lumajang', 'B29 Peak Lumajang'),
     desc: t('Puncak B29 Argosari (2.900 mdpl) di atas hamparan awan, berangkat nyaman dari Malang lewat jalur Tumpang.', 'Breathtaking 2,900m ridge above the clouds overlooking Bromo caldera via Tumpang.'),
     priceFrom: t('Mulai Rp1.500.000/grup', 'From IDR 1.5M/group'),
-    image: 'https://upload.wikimedia.org/wikipedia/commons/thumb/a/ad/Argosari_negeri_di_atas_awan.jpg/1280px-Argosari_negeri_di_atas_awan.jpg',
+    image: '/images/tours/b29-lumajang.webp',
     url: '/paket-wisata-b29-lumajang/',
   },
   {
@@ -108,7 +108,7 @@ const featuredTours = computed(() => [
     title: t('Paket Wisata Tumpak Sewu', 'Tumpak Sewu Waterfall'),
     desc: t('Panorama Viewpoint, trekking dasar lembah air terjun, Telaga Biru, dan Goa Tetes dalam satu hari.', 'Panorama viewpoint, valley trek, Blue Lagoon & Tetes Cave guided day trip.'),
     priceFrom: t('Mulai Rp850.000/grup', 'From IDR 850k/group'),
-    image: 'https://upload.wikimedia.org/wikipedia/commons/thumb/2/25/Tumpak_sewu_waterfall.jpg/1280px-Tumpak_sewu_waterfall.jpg',
+    image: '/images/tours/tumpak-sewu.webp',
     url: '/paket-wisata-tumpak-sewu/',
   },
 ])
@@ -169,6 +169,7 @@ const prices = computed(() => [
   { name: t('Travel Malang Surabaya', 'Malang – Surabaya City'), price: t('Rp150.000/orang', 'IDR 150k / seat'), best: t('Perjalanan reguler', 'Daily door-to-door'), url: '/travel-malang-surabaya/' },
   { name: t('Sewa Mobil Lepas Kunci (Brio / Ayla)', 'Self-Drive City Car (Brio / Ayla)'), price: t('Mulai 300 ribuan', 'From IDR 300k range'), best: t('Call / WA untuk detail', 'Call / WA for quote'), url: '/sewa-brio-ayla-malang/' },
   { name: t('Sewa Innova / Hiace / Elf Long', 'Innova / Hiace / Elf Charter'), price: t('Hubungi Call / WA', 'Inquire via Call / WA'), best: t('Keluarga & rombongan', 'Family & group van'), url: '/sewa-mobil-malang/' },
+  { name: t('Sewa Bus Pariwisata (30–59 Seat)', 'Tour Bus Charter (30–59 Seat)'), price: t('Hubungi Call / WA', 'Inquire via Call / WA'), best: t('Outing, Batu, Bromo, Jogja & Bali', 'Company outings, Bromo, Jogja & Bali'), url: '/sewa-bus-pariwisata-malang/' },
   { name: t('Open Trip Bromo Sunrise', 'Open Trip Bromo Sunrise'), price: t('Mulai Rp250.000/orang', 'From IDR 250k / pax'), best: t('Wisata Bromo', 'Shared Jeep sunrise'), url: '/paket-wisata-bromo/' },
   { name: t('Private Trip Tumpak Sewu', 'Private Tumpak Sewu Tour'), price: t('Mulai Rp850.000/grup', 'From IDR 850k / group'), best: t('Air terjun & Goa Tetes', 'Waterfall & cave trek'), url: '/paket-wisata-tumpak-sewu/' },
   { name: t('Private Trip Puncak B29', 'Private B29 Peak Tour'), price: t('Mulai Rp1.500.000/grup', 'From IDR 1.5M / group'), best: t('Negeri di Atas Awan', '2,900m viewpoint'), url: '/paket-wisata-b29-lumajang/' },
@@ -269,14 +270,14 @@ onUnmounted(() => {
     <HeroSection :wa-href="waHref" />
     <QuickBookingSection @submit="sendBooking" />
     <ServicesSection :services="services" />
-    <ToursSection :featured-tours="featuredTours" :more-tours="moreTours" />
-    <FleetSection :fleets="fleets" />
-    <PriceSection :prices="prices" :wa-href="waHref" />
-    <AreaSection :areas="areas" />
-    <StepsSection />
+    <ToursSection class="cv-auto" :featured-tours="featuredTours" :more-tours="moreTours" />
+    <FleetSection class="cv-auto" :fleets="fleets" />
+    <PriceSection class="cv-auto" :prices="prices" :wa-href="waHref" />
+    <AreaSection class="cv-auto" :areas="areas" />
+    <StepsSection class="cv-auto" />
 
     <!-- Helpful Customer Decision Guide & Verified Google Maps Reviews -->
-    <section class="py-10 lg:py-16">
+    <section class="cv-auto py-10 lg:py-16">
       <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div class="rounded-2xl border border-slate-200 bg-white p-5 shadow-soft sm:p-8 lg:p-10">
           <div class="grid gap-6 lg:grid-cols-[1.15fr_0.85fr] lg:items-start lg:gap-8">

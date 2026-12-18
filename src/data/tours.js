@@ -37,6 +37,21 @@ export const toursData = {
           alt: 'Lautan Pasir & Kawah Bromo',
           caption: 'Eksplorasi Bibir Kawah & Lautan Pasir',
         },
+        {
+          src: '/images/armada/tour-bromo-gunz-1.webp',
+          alt: 'Dokumentasi Keluarga Tour Bromo Jeep Gunz Travel',
+          caption: 'Dokumentasi Trip Keluarga Jeep 4WD Gunz Travel',
+        },
+        {
+          src: '/images/armada/tour-bromo-gunz-2.webp',
+          alt: 'Keseruan Wisatawan Anak di Lautan Pasir Bromo Gunz Travel',
+          caption: 'Trip Keluarga Ramah Anak di Lautan Pasir Bromo',
+        },
+        {
+          src: '/images/armada/tour-bromo-gunz-3.webp',
+          alt: 'Dokumentasi Wisata Padang Savana Bromo Gunz Travel',
+          caption: 'Momen Seru di Padang Savana Gunung Bromo',
+        },
       ],
       highlightMeta: {
         duration: '12 Jam / 2D1N',
@@ -178,17 +193,17 @@ export const toursData = {
         'Paket wisata Puncak B29 Lumajang (Negeri di Atas Awan) dari Malang & Surabaya. Private trip & open trip B29 Argosari, sunrise 2.900 mdpl, view Kaldera Bromo & Semeru. Booking via WhatsApp.',
       keywords:
         'paket wisata b29 lumajang, puncak b29 argosari, negeri di atas awan lumajang, trip b29 dari malang, b29 sunrise tour, camping b29 lumajang, wisata b29 bromo',
-      ogImage: 'https://upload.wikimedia.org/wikipedia/commons/thumb/a/ad/Argosari_negeri_di_atas_awan.jpg/1280px-Argosari_negeri_di_atas_awan.jpg',
+      ogImage: '/images/tours/b29-lumajang.webp',
     },
     props: {
       title: 'Paket Wisata Puncak B29 Lumajang (Negeri di Atas Awan)',
       subtitle:
         'Nikmati panorama lautan awan dari ketinggian 2.900 mdpl di Desa Argosari, Lumajang. View megah Kaldera Bromo dan Gunung Semeru dari sisi tertinggi kawasan Tengger.',
-      heroImage: 'https://upload.wikimedia.org/wikipedia/commons/thumb/a/ad/Argosari_negeri_di_atas_awan.jpg/1280px-Argosari_negeri_di_atas_awan.jpg',
+      heroImage: '/images/tours/b29-lumajang.webp',
       badge: 'Negeri di Atas Awan',
       gallery: [
         {
-          src: 'https://upload.wikimedia.org/wikipedia/commons/thumb/a/ad/Argosari_negeri_di_atas_awan.jpg/1280px-Argosari_negeri_di_atas_awan.jpg',
+          src: '/images/tours/b29-lumajang.webp',
           alt: 'Negeri di Atas Awan Desa Argosari Puncak B29 Lumajang',
           caption: 'Lautan Awan Puncak B29 Argosari (2.900 mdpl)',
         },
@@ -314,17 +329,17 @@ export const toursData = {
         'Paket wisata Air Terjun Tumpak Sewu (Coban Sewu) dari Malang & Surabaya. Private trip Tumpak Sewu, Panorama Viewpoint, Goa Tetes, Telaga Biru & Kapas Biru. English-speaking driver tersedia.',
       keywords:
         'paket wisata tumpak sewu, trip tumpak sewu dari malang, tumpak sewu waterfall tour, coban sewu lumajang, tumpak sewu tour from surabaya, wisata goa tetes tumpak sewu',
-      ogImage: 'https://upload.wikimedia.org/wikipedia/commons/thumb/2/25/Tumpak_sewu_waterfall.jpg/1280px-Tumpak_sewu_waterfall.jpg',
+      ogImage: '/images/tours/tumpak-sewu.webp',
     },
     props: {
       title: 'Paket Wisata Tumpak Sewu (Coban Sewu) dari Malang & Surabaya',
       subtitle:
         'Jelajahi "Niagara-nya Indonesia" di perbatasan Malang dan Lumajang. Paket lengkap meliputi Panorama Viewpoint, trekking ke dasar air terjun, Telaga Biru, dan Goa Tetes.',
-      heroImage: 'https://upload.wikimedia.org/wikipedia/commons/thumb/2/25/Tumpak_sewu_waterfall.jpg/1280px-Tumpak_sewu_waterfall.jpg',
+      heroImage: '/images/tours/tumpak-sewu.webp',
       badge: 'Top Destinasi Bule & Lokal',
       gallery: [
         {
-          src: 'https://upload.wikimedia.org/wikipedia/commons/thumb/2/25/Tumpak_sewu_waterfall.jpg/1280px-Tumpak_sewu_waterfall.jpg',
+          src: '/images/tours/tumpak-sewu.webp',
           alt: 'Panorama Viewpoint Air Terjun Tumpak Sewu',
           caption: 'Panorama Viewpoint Air Terjun Tumpak Sewu',
         },
@@ -596,7 +611,7 @@ export const toursData = {
           caption: '1. Sunrise Gunung Bromo (Penanjakan & Kawah)',
         },
         {
-          src: 'https://upload.wikimedia.org/wikipedia/commons/thumb/2/25/Tumpak_sewu_waterfall.jpg/1280px-Tumpak_sewu_waterfall.jpg',
+          src: '/images/tours/tumpak-sewu.webp',
           alt: 'Tumpak Sewu Waterfall - East Java Overland',
           caption: '2. Air Terjun Tumpak Sewu & Goa Tetes',
         },
@@ -929,19 +944,34 @@ export const toursData = {
         'Paket city tour Malang Batu dengan driver. Kunjungi Jatim Park 1-3, Museum Angkut, Batu Night Spectacular, Coban Rondo, Santerra de Laponte, dan Kampung Warna-Warni. Booking via WhatsApp.',
       keywords:
         'city tour malang batu, paket wisata malang batu 1 hari, sewa mobil wisata batu, paket wisata jatim park museum angkut, tour keluarga malang batu',
-      ogImage: '/wisata-malang-batu.jpg',
+      ogImage: '/wisata-malang-batu.webp',
     },
     props: {
       title: 'City Tour Malang Batu',
       subtitle:
         'Paket wisata harian untuk keluarga, kantor, dan tamu luar kota. Kunjungi destinasi populer di Malang dan Batu dengan armada nyaman dan driver yang paham rute wisata.',
-      heroImage: '/wisata-malang-batu.jpg',
+      heroImage: '/wisata-malang-batu.webp',
       badge: 'Wisata Keluarga',
       gallery: [
         {
-          src: '/wisata-malang-batu.jpg',
+          src: '/wisata-malang-batu.webp',
           alt: 'City Tour Malang Batu - Gunz Travel',
           caption: 'Wisata Keluarga Kota Malang & Batu',
+        },
+        {
+          src: '/images/armada/penjemputan-hiace-premio-gunz.webp',
+          alt: 'Penjemputan City Tour Menggunakan Hiace Premio Gunz Travel',
+          caption: 'Penjemputan City Tour Rombongan dengan Hiace Premio',
+        },
+        {
+          src: '/images/armada/penjemputan-city-tour-gunz.webp',
+          alt: 'Penjemputan City Tour Armada Innova Gunz Travel',
+          caption: 'Driver Membantu Bagasi saat Penjemputan City Tour',
+        },
+        {
+          src: '/images/armada/penjemputan-innova-gunz.webp',
+          alt: 'Armada Innova Gunz Travel di Hotel Malang',
+          caption: 'Penjemputan Langsung di Hotel Malang & Batu',
         },
         {
           src: 'https://upload.wikimedia.org/wikipedia/commons/thumb/a/a5/Coban_Rondo_74.jpg/1280px-Coban_Rondo_74.jpg',

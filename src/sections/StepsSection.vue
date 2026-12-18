@@ -1,6 +1,5 @@
 <script setup>
 import { computed } from 'vue'
-import { FontAwesomeIcon } from '@fortawesome/vue-fontawesome'
 import { faCalendarCheck, faComments, faCircleCheck, faCarSide } from '@fortawesome/free-solid-svg-icons'
 import { useLang } from '../composables/useLang'
 

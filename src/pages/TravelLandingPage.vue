@@ -107,9 +107,12 @@ const resolvedPricingOptions = computed(() => {
 const resolvedGallery = computed(() => {
   if (props.gallery?.length) return props.gallery
   return [
-    { src: '/innova.webp', alt: `${props.title} - Armada Innova Reborn`, caption: t('Toyota Innova Reborn Nyaman & Bersih', 'Clean & Comfortable Toyota Innova Reborn') },
-    { src: '/hiace-premio.webp', alt: `${props.title} - Armada Hiace Premio`, caption: t('Hiace Premio untuk Rombongan & Keluarga', 'Hiace Premio for Groups & Families') },
-    { src: '/images/hero/juanda-airport.webp', alt: t('Layanan Antar Jemput Bandara Juanda', 'Juanda Airport Shuttle Service'), caption: t('Antar Jemput Bandara Juanda Terminal 1 & 2', 'Juanda Airport Terminal 1 & 2 Transfers') },
+    { src: '/images/armada/innova-reborn-gunz.webp', alt: `${props.title} - Armada Innova Reborn Gunz Travel`, caption: t('Toyota Innova Reborn Siap Jalan', 'Ready Toyota Innova Reborn Fleet') },
+    { src: '/images/armada/innova-zenix-gunz.webp', alt: `${props.title} - Armada Innova Zenix Gunz Travel`, caption: t('Toyota Innova Zenix Nyaman & Senyap', 'Quiet & Modern Toyota Innova Zenix') },
+    { src: '/images/armada/penjemputan-innova-gunz.webp', alt: `${props.title} - Penjemputan Driver Gunz Travel`, caption: t('Penjemputan Langsung di Hotel & Alamat', 'Direct Hotel & Doorstep Pickup') },
+    { src: '/images/armada/deretan-hiace-gunz.webp', alt: `${props.title} - Deretan Armada Hiace Gunz Travel`, caption: t('Deretan Hiace Siap Rombongan & Bandara', 'Hiace Fleet for Groups & Airport Transfers') },
+    { src: '/images/armada/penjemputan-hiace-premio-gunz.webp', alt: `${props.title} - Penjemputan Hiace Premio`, caption: t('Penjemputan Rombongan Hiace Premio', 'Hiace Premio Group Boarding') },
+    { src: '/images/armada/dashboard-innova-zenix-gunz.webp', alt: `${props.title} - Perjalanan Tol Subuh Juanda`, caption: t('Siaga 24 Jam via Tol Menuju Bandara', '24/7 Toll-Road Airport Departures') },
   ]
 })
 

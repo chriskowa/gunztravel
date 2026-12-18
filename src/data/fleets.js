@@ -35,14 +35,17 @@ export const fleets = [
   },
   {
     icon: faCarSide,
-    name: 'Innova Reborn',
+    name: 'Innova Reborn / Zenix',
     desc: 'Nyaman untuk keluarga, tamu kantor, perjalanan luar kota, dan airport transfer. Bisa lepas kunci (S&K) atau dengan driver.',
     capacity: '5 sampai 7 penumpang',
     rentalModes: ['Lepas kunci', 'Dengan driver'],
     priceLabel: 'Hubungi via Call / WA',
     url: '/sewa-innova-reborn-malang/',
     images: [
-      { src: '/innova.webp', alt: 'Sewa Innova Reborn Malang Gunz Travel' },
+      { src: '/images/armada/innova-reborn-gunz.webp', alt: 'Armada Toyota Innova Reborn Gunz Travel Malang' },
+      { src: '/images/armada/innova-zenix-gunz.webp', alt: 'Armada Toyota Innova Zenix Hybrid Gunz Travel Malang' },
+      { src: '/images/armada/penjemputan-innova-gunz.webp', alt: 'Penjemputan Hotel dengan Armada Innova Gunz Travel' },
+      { src: '/images/armada/armada-innova-gunz.webp', alt: 'Barisan Armada Innova Hitam Gunz Travel Malang' },
     ],
   },
   {
@@ -79,8 +82,10 @@ export const fleets = [
     priceLabel: 'Hubungi via Call / WA',
     url: '/sewa-hiace-malang/',
     images: [
-      { src: '/hiace-commuter.webp', alt: 'Sewa Hiace Commuter Malang Gunz Travel' },
-      { src: '/hiace-premio.webp', alt: 'Sewa Hiace Premio Malang Gunz Travel' },
+      { src: '/images/armada/hiace-commuter-gunz.webp', alt: 'Armada Toyota Hiace Commuter Gunz Travel Malang' },
+      { src: '/images/armada/hiace-premio-gunz.webp', alt: 'Armada Toyota Hiace Premio Gunz Travel Malang' },
+      { src: '/images/armada/deretan-hiace-gunz.webp', alt: 'Deretan Armada Hiace Gunz Travel Siap Berangkat' },
+      { src: '/images/armada/penjemputan-hiace-premio-gunz.webp', alt: 'Penjemputan Rombongan dengan Hiace Premio Gunz Travel' },
     ],
   },
   {
@@ -92,8 +97,22 @@ export const fleets = [
     priceLabel: 'Hubungi via Call / WA',
     url: '/sewa-elf-malang/',
     images: [
+      { src: '/images/armada/sewa-elf-gunz.webp', alt: 'Armada Isuzu Elf Pariwisata Gunz Travel Malang' },
       { src: '/elf-18-seat.webp', alt: 'Sewa Elf Long 18 Seat Malang Gunz Travel' },
       { src: '/elf-14-seat.webp', alt: 'Sewa Elf 14 Seat Malang Gunz Travel' },
+    ],
+  },
+  {
+    icon: faBus,
+    name: 'Bus Pariwisata (Medium / Big Bus)',
+    desc: 'Medium Bus 30–35 seat dan Big Bus 45–59 seat lengkap dengan driver & kru untuk outing kantor, study tour, ziarah, serta wisata Batu, Bromo, Jogja & Bali.',
+    capacity: '30 sampai 59 penumpang',
+    rentalModes: ['Dengan driver'],
+    priceLabel: 'Hubungi via Call / WA',
+    url: '/sewa-bus-pariwisata-malang/',
+    images: [
+      { src: '/images/armada/sewa-bus-pariwisata-malang.webp', alt: 'Sewa Bus Pariwisata Malang Gunz Travel' },
+      { src: '/images/armada/sewa-bus-jetbus-outing-malang.webp', alt: 'Sewa Big Bus Jetbus Outing Bromo Batu Jogja Bali Gunz Travel' },
     ],
   },
 ]

@@ -1,7 +1,7 @@
 import { createApp } from 'vue'
 import './style.css'
 import App from './App.vue'
-import { FontAwesomeIcon } from '@fortawesome/vue-fontawesome'
+import FaIcon from './components/FaIcon.vue'
 import router from './router'
 
 const app = createApp(App)
@@ -56,7 +56,7 @@ if (typeof window !== 'undefined') {
   })
 }
 
-app.component('font-awesome-icon', FontAwesomeIcon).use(router)
+app.component('font-awesome-icon', FaIcon).use(router)
 
 router.isReady().then(() => {
   app.mount('#app')

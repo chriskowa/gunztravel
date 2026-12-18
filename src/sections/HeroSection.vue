@@ -1,6 +1,7 @@
 <script setup>
 import { ref, onMounted, onUnmounted } from 'vue'
 import { faWhatsapp } from '@fortawesome/free-brands-svg-icons'
+import { faCheck, faStar } from '@fortawesome/free-solid-svg-icons'
 import { useLang } from '../composables/useLang'
 
 const { t } = useLang()
@@ -16,6 +17,7 @@ const slides = [
   {
     id: 1,
     image: '/images/hero/bromo-mountain.webp',
+    srcset: '/images/hero/bromo-mountain-sm.webp 640w, /images/hero/bromo-mountain.webp 1024w',
     alt: 'Paket Wisata Bromo, B29 dan Tumpak Sewu dari Malang - Gunz Travel',
     width: 1024,
     height: 1024,
@@ -93,6 +95,8 @@ onUnmounted(() => {
         >
           <img
             :src="$asset(slide.image)"
+            :srcset="slide.srcset || undefined"
+            :sizes="slide.srcset ? '100vw' : undefined"
             :alt="slide.alt"
             :width="slide.width"
             :height="slide.height"
@@ -109,15 +113,11 @@ onUnmounted(() => {
     <!-- Content -->
     <div class="relative z-10 mx-auto max-w-7xl px-4 pt-10 pb-14 sm:pt-16 sm:pb-20 lg:px-6 lg:pt-20 lg:pb-24">
       <div class="max-w-xl lg:max-w-2xl">
-        <p class="mb-2 text-xs font-extrabold uppercase tracking-[0.16em] text-brand-400">
-          {{ t('Malang · Batu · Bandara Juanda · Surabaya', 'Malang · Batu · Juanda Airport · Surabaya') }}
-        </p>
-
         <h1 class="text-2xl font-extrabold leading-snug tracking-tight text-white sm:text-4xl lg:text-[3.1rem] lg:leading-[1.15]">
           {{
             t(
-              'Travel Malang Juanda, Surabaya & Sewa Mobil',
-              'Malang – Juanda Airport Shuttle, Car Rental & Bromo Tours'
+              'Travel Malang Juanda & Surabaya 24 Jam',
+              'Malang – Juanda Airport & Surabaya 24h Shuttle'
             )
           }}
         </h1>
@@ -125,42 +125,55 @@ onUnmounted(() => {
         <p class="mt-3 max-w-xl text-sm leading-6 text-slate-200 sm:mt-4 sm:text-lg sm:leading-7">
           {{
             t(
-              'Dijemput langsung di rumah, hotel, atau stasiun di Malang, Batu & Singosari. Tarif reguler mulai Rp150.000/kursi, sewa mobil mulai 300 ribuan, serta paket wisata Bromo.',
-              'Pickup from your hotel, home, or train station in Malang & Batu to Juanda Airport (SUB) and Surabaya from IDR 150k/seat, plus car rental and Mount Bromo tours.'
+              'Antar jemput langsung dari rumah, hotel, dan stasiun. Perjalanan via tol dengan driver berpengalaman.',
+              'Door-to-door pickup from your home, hotel, or train station. Direct toll-road trips with experienced drivers.'
             )
           }}
         </p>
 
-        <div class="mt-6 flex flex-col gap-2.5 sm:flex-row sm:items-center sm:gap-3">
-          <!-- Desktop-only primary WA button (Mobile already has bottom sticky WA bar) -->
+        <p class="mt-4 text-lg font-extrabold tracking-tight text-brand-400 sm:text-xl">
+          {{ t('Mulai Rp150.000/orang', 'From IDR 150,000/person') }}
+        </p>
+
+        <ul class="mt-3.5 flex flex-col gap-2 text-sm font-semibold text-slate-100 sm:flex-row sm:flex-wrap sm:items-center sm:gap-x-5 sm:gap-y-2">
+          <li class="inline-flex items-center gap-2">
+            <font-awesome-icon :icon="faCheck" class="text-xs text-brand-400" />
+            <span>{{ t('Jemput di alamat', 'Door-to-door pickup') }}</span>
+          </li>
+          <li class="inline-flex items-center gap-2">
+            <font-awesome-icon :icon="faCheck" class="text-xs text-brand-400" />
+            <span>{{ t('Reservasi 24 jam', '24-hour reservation') }}</span>
+          </li>
+          <li class="inline-flex items-center gap-2">
+            <font-awesome-icon :icon="faCheck" class="text-xs text-brand-400" />
+            <span>{{ t('Reguler dan carter pribadi', 'Shared & private charter') }}</span>
+          </li>
+        </ul>
+
+        <div class="mt-6 flex flex-col items-start gap-3">
           <a
             :href="waHref"
             target="_blank"
             rel="noopener"
-            class="cta-glow hidden min-h-[46px] items-center justify-center gap-2 rounded-xl bg-brand-500 px-6 py-3 text-sm font-extrabold text-ink-900 transition hover:bg-white md:inline-flex"
+            class="cta-glow inline-flex min-h-[48px] w-full items-center justify-center gap-2 rounded-xl bg-brand-500 px-6 py-3 text-sm font-extrabold text-ink-900 transition hover:bg-white sm:w-auto sm:text-base"
           >
-            <font-awesome-icon :icon="faWhatsapp" class="text-base" />
-            <span>{{ t('Pesan via WhatsApp', 'Book via WhatsApp') }}</span>
+            <font-awesome-icon :icon="faWhatsapp" class="text-lg" />
+            <span>{{ t('Cek Harga & Jadwal via WhatsApp', 'Check Rates & Schedule on WhatsApp') }}</span>
           </a>
 
-          <!-- Mobile primary action: scroll to quick price/schedule form -->
           <a
-            href="#cek-harga"
-            class="cta-glow inline-flex min-h-[44px] items-center justify-center rounded-xl bg-brand-500 px-5 py-2.5 text-sm font-extrabold text-ink-900 transition hover:bg-white md:hidden"
+            href="https://share.google/XVfAGbT1kTYnMESGD"
+            target="_blank"
+            rel="noopener"
+            class="inline-flex min-h-[36px] items-center gap-2 text-sm font-semibold text-slate-200 underline decoration-white/40 underline-offset-4 transition hover:text-brand-300 hover:decoration-brand-300"
           >
-            {{ t('Cek Harga & Jadwal', 'Check Rates & Schedule') }}
+            <font-awesome-icon :icon="faStar" class="text-xs text-brand-400" />
+            <span>{{ t('Lihat ulasan pelanggan di Google', 'Read customer reviews on Google') }}</span>
           </a>
-
-          <router-link
-            to="/paket-wisata/"
-            class="inline-flex min-h-[44px] items-center justify-center rounded-xl border border-white/40 bg-ink-900/45 px-5 py-2.5 text-sm font-bold text-white backdrop-blur-sm transition hover:bg-white hover:text-ink-900 md:min-h-[46px]"
-          >
-            {{ t('Lihat Paket Wisata', 'Explore Tour Packages') }}
-          </router-link>
         </div>
 
         <!-- Compact Slider Dots -->
-        <div class="mt-6 flex items-center gap-1 sm:mt-8">
+        <div class="mt-5 flex items-center gap-1 sm:mt-7">
           <button
             v-for="(slide, index) in slides"
             :key="slide.id"

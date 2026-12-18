@@ -368,4 +368,57 @@ export const vehicleGuides = {
       },
     ],
   },
+
+  '/sewa-bus-pariwisata-malang/': {
+    specs: [
+      { label: 'Kapasitas Kursi', value: 'Medium Bus 30–35 seat · Big Bus (SHD/HDD/Jetbus) 45–59 seat' },
+      { label: 'Fasilitas Kabin', value: 'Full AC, reclining seat, audio/karaoke, TV, charger & bagasi bawah lega' },
+      { label: 'Opsi Sewa', value: 'All-in dengan Driver & Kru Pariwisata berpengalaman Jawa–Bali' },
+      { label: 'Rute Favorit', value: 'Outing Malang–Batu, Bromo (transfer Jeep), Yogyakarta, Bali & Ziarah' },
+    ],
+    bestFor: [
+      'Company outing, gathering perusahaan, dan rapat kerja instansi dari Malang ke Batu, Bromo, Jogja, atau Bali.',
+      'Study tour sekolah, kunjungan industri mahasiswa, serta wisata rombongan besar (30–59 orang per bus).',
+      'Rombongan wisata religi / ziarah Wali Songo Jawa Timur, Jawa Tengah, hingga Jawa Barat.',
+      'Penjemputan rombongan tamu perusahaan atau keluarga besar dari Bandara Juanda Surabaya ke hotel Malang & Batu.',
+    ],
+    guideSections: [
+      {
+        heading: 'Pilihan Medium Bus (30–35 Seat) vs Big Bus Pariwisata (45–59 Seat)',
+        paragraphs: [
+          'Menyesuaikan ukuran bus dengan jumlah peserta serta karakter jalan lokasi wisata membuat biaya lebih hemat sekaligus perjalanan lebih nyaman:',
+        ],
+        bullets: [
+          'Medium Bus Pariwisata (30–35 kursi): lincah menjangkau kawasan hotel dan objek wisata di Kota Batu, jalur perbukitan, maupun area parkir yang tidak bisa dimasuki bus besar.',
+          'Big Bus Pariwisata Jetbus / SHD / HDD (45–59 kursi): pilihan paling efisien secara biaya per orang untuk perjalanan jarak jauh seperti Malang–Yogyakarta, Malang–Bali, study tour sekolah, dan outing perusahaan skala besar.',
+          'Tersedia juga kombinasi beberapa unit bus sekaligus apabila peserta melebihi 60 orang, lengkap dengan koordinasi jadwal dan titik jemput.',
+        ],
+      },
+      {
+        heading: 'Alur Outing & Wisata Bromo, Batu, Jogja hingga Bali dari Malang',
+        paragraphs: [
+          'Untuk perjalanan wisata ke Gunung Bromo (seperti rute Probolinggo–Bromo–Batu), bus pariwisata mengantar rombongan dengan nyaman sampai rest area parkir bus (Sukapura / Wonokitri), kemudian rombongan melanjutkan naik Jeep 4WD resmi lokal ke area Penanjakan Sunrise, Kawah, dan Savana.',
+          'Sementara untuk perjalanan multi-hari Malang–Yogyakarta (2H1M–3H2M) dan Malang–Bali (3H2M–4H3M), tim Gunz Travel membantu menyusun estimasi paket bus all-in (unit, driver, kru, BBM, tol, serta penyebrangan feri Ketapang–Gilimanuk) agar panitia tidak kerepotan menghitung biaya terpisah di jalan.',
+        ],
+      },
+    ],
+    faqs: [
+      {
+        q: 'Berapa pilihan kapasitas kursi sewa bus pariwisata di Gunz Travel Malang?',
+        a: 'Tersedia Medium Bus berkapasitas 30 hingga 35 kursi dan Big Bus Pariwisata (Jetbus SHD/HDD) berkapasitas 45, 50, hingga 59 kursi (konfigurasi 2-2 maupun 2-3).',
+      },
+      {
+        q: 'Apakah melayani sewa bus dari Malang untuk acara outing ke Jogja, Bali, Bromo, dan Batu?',
+        a: 'Ya. Kami rutin melayani sewa bus pariwisata dari Malang, Batu, dan Surabaya untuk company outing, study tour, dan wisata keluarga menuju Kota Batu, rest area Bromo (termasuk koordinasi Jeep 4WD), Yogyakarta, hingga Bali.',
+      },
+      {
+        q: 'Apa saja yang biasanya termasuk dalam tarif sewa bus pariwisata?',
+        a: 'Tarif standar mencakup unit bus pariwisata ber-AC, driver, kru/kernet, dan BBM sesuai rute yang disepakati. Untuk tol, parkir, tiket penyeberangan feri Bali, dan tips kru dapat dibuatkan paket all-in agar transparan untuk panitia.',
+      },
+      {
+        q: 'Kapan waktu terbaik booking sewa bus pariwisata untuk rombongan outing atau study tour?',
+        a: 'Untuk akhir pekan, musim liburan sekolah, atau pemesanan lebih dari 1 unit bus, disarankan booking 2 hingga 4 minggu sebelumnya via WhatsApp agar ketersediaan unit dan tahun armada terbaik bisa dikunci lebih awal.',
+      },
+    ],
+  },
 }

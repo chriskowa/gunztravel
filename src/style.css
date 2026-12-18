@@ -54,3 +54,16 @@ canvas {
 .cta-glow {
   box-shadow: 0 12px 28px rgba(255, 159, 28, 0.28);
 }
+
+.svg-inline--fa {
+  display: inline-block;
+  height: 1em;
+  overflow: visible;
+  vertical-align: -0.125em;
+  width: auto;
+}
+
+.cv-auto {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 520px;
+}

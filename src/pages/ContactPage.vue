@@ -1,6 +1,5 @@
 <script setup>
 import { computed, onMounted, onUnmounted } from 'vue'
-import { FontAwesomeIcon } from '@fortawesome/vue-fontawesome'
 import { faWhatsapp } from '@fortawesome/free-brands-svg-icons'
 import { faArrowUpRightFromSquare, faMapMarkerAlt, faPhone } from '@fortawesome/free-solid-svg-icons'
 import { tourCrossLinks } from '../data/tours'

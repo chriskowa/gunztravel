@@ -2,8 +2,15 @@
 <html lang="id">
 
 <head>
-  <!-- Preload Critical Hero LCP Image -->
-  <link rel="preload" as="image" href="/images/hero/bromo-mountain.webp" fetchpriority="high" />
+  <!-- Preload Critical Hero LCP Image (responsive mobile/desktop WebP) -->
+  <link
+    rel="preload"
+    as="image"
+    href="/images/hero/bromo-mountain.webp"
+    imagesrcset="/images/hero/bromo-mountain-sm.webp 640w, /images/hero/bromo-mountain.webp 1024w"
+    imagesizes="100vw"
+    fetchpriority="high"
+  />
   <!-- Google tag (gtag.js) - Google Ads AW-16762703567 -->
   <script async src="https://www.googletagmanager.com/gtag/js?id=AW-16762703567"></script>
   <script>
@@ -49,10 +56,10 @@
   <meta name="twitter:image" content="https://gunztravel.com/logo-gunz-travel.webp" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;800&display=swap"
     rel="stylesheet" media="print" onload="this.media='all'" />
   <noscript>
-    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;800&display=swap"
       rel="stylesheet" />
   </noscript>
   <meta name="author" content="Gunz Travel" />

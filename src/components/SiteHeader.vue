@@ -64,7 +64,7 @@ onBeforeUnmount(() => {
           <router-link to="/" class="flex items-center gap-2.5" aria-label="Gunz Travel beranda" @click="closeMobileMenu">
             <div class="flex h-9 w-9 items-center justify-center overflow-hidden rounded-xl bg-white ring-2 ring-brand-300 sm:h-10 sm:w-10">
               <img
-                :src="$asset('logo-gunz-travel.webp')"
+                :src="$asset('logo-gunz-travel-sm.webp')"
                 alt="Logo Gunz Travel"
                 class="h-full w-full object-contain p-1"
                 width="40"
@@ -155,12 +155,12 @@ onBeforeUnmount(() => {
           <div class="flex items-center gap-2.5">
             <div class="flex h-9 w-9 items-center justify-center overflow-hidden rounded-xl bg-white ring-2 ring-brand-300">
               <img
-                :src="$asset('logo-gunz-travel.webp')"
+                :src="$asset('logo-gunz-travel-sm.webp')"
                 alt="Logo Gunz Travel"
                 class="h-full w-full object-contain p-1"
                 width="36"
                 height="36"
-                loading="eager"
+                loading="lazy"
                 decoding="async"
               />
             </div>

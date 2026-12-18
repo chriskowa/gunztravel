@@ -50,11 +50,12 @@ function cardDescription(car) {
   const map = {
     'Brio / Ayla / City Car': 'Nimble and fuel-efficient city car for Malang & Batu trips. Available self-drive or with driver.',
     'Avanza / Mobilio': 'Practical MPV for small families, airport shuttles, and intercity transfers. Self-drive or with driver.',
-    'Innova Reborn': 'Spacious and comfortable MPV for VIP guests, families, and long Java transfers.',
+    'Innova Reborn / Zenix': 'Spacious and comfortable MPV (Reborn & Zenix Hybrid) for VIP guests, families, and long Java transfers.',
     'Alphard / Vellfire': 'Executive luxury MPV with professional chauffeur for weddings, corporate & VIP trips.',
     'Pajero / Fortuner VRZ': 'High-clearance SUV built for mountain terrain, Bromo routes, and executive travel.',
     'Hiace Commuter / Premio': 'Spacious 10–14 seat van ideal for Bromo, Batu, Bali, and Jogja group tours.',
     'Elf Long 18 Seat / 14 Seat': 'Large minibus for group tours, study visits, company outings, and overland travel.',
+    'Bus Pariwisata (Medium / Big Bus)': '30–59 seat Medium & Big Tour Bus with professional driver & crew for company outings, Batu, Bromo, Yogyakarta & Bali.',
   }
   return map[car.name] || car.desc
 }
