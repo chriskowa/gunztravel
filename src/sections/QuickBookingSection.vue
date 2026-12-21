@@ -1,4 +1,6 @@
 <script setup>
+import { cityTransfers } from '../data/cityTransfers'
+const routeServices = cityTransfers.map(({ from, to }) => 'Travel ' + from + ' ' + to)
 import { computed, reactive, ref, watch } from 'vue'
 import { faWhatsapp } from '@fortawesome/free-brands-svg-icons'
 import { faLocationCrosshairs, faLocationDot, faSpinner, faXmark } from '@fortawesome/free-solid-svg-icons'
@@ -15,6 +17,7 @@ const SERVICE_OPTIONS = [
   'Travel Juanda Malang',
   'Travel Malang Surabaya',
   'Travel Batu Juanda',
+  ...routeServices,
   'Sewa Mobil Lepas Kunci',
   'Sewa Mobil Malang (Dengan Driver)',
   'Sewa Hiace Malang',
@@ -96,12 +99,13 @@ const todayIso = computed(() => {
 
 const flightTimeLabel = computed(() => {
   const srv = String(booking.service || '').toLowerCase()
-  if (srv.includes('juanda malang')) {
+  if (srv.startsWith('travel juanda ')) {
     return t('Jam Landing Pesawat', 'Flight Arrival Time')
   }
   if (srv.includes('juanda')) {
     return t('Jam Keberangkatan Pesawat', 'Flight Departure Time')
   }
+  if (srv.startsWith('travel ')) return t('Jam Jemput', 'Pickup Time')
   return t('Jam Keberangkatan / Pesawat', 'Departure / Flight Time')
 })
 
@@ -224,6 +228,7 @@ function submit() {
                 <option>Travel Juanda Malang</option>
                 <option>Travel Malang Surabaya</option>
                 <option>Travel Batu Juanda</option>
+                <option v-for="service in routeServices" :key="service">{{ service }}</option>
               </optgroup>
               <optgroup :label="t('Sewa Mobil & Bus Pariwisata', 'Car & Bus Rental')">
                 <option>Sewa Mobil Lepas Kunci</option>
@@ -310,7 +315,7 @@ function submit() {
                 v-model="booking.pickup"
                 type="text"
                 list="quick-pickup-areas"
-                :placeholder="t('Contoh: Jl. Soekarno Hatta, Malang', 'e.g. Jl. Soekarno Hatta, Malang')"
+                :placeholder="t('Alamat atau lokasi jemput', 'Pickup address or location')"
                 class="block h-11 w-full max-w-full min-w-0 flex-1 rounded-xl border border-slate-300 bg-slate-50 px-3 py-2 text-sm font-medium text-slate-900 outline-none transition focus:border-brand-700 focus:bg-white"
               />
               <button
@@ -373,10 +378,10 @@ function submit() {
             </p>
             <p v-else class="text-xs leading-5 text-slate-500">
               {{
-                t(
+                booking.service.includes('Juanda') ? t(
                   'Isi jam keberangkatan / landing pesawat untuk rute Bandara Juanda agar admin merekomendasikan jam jemput paling aman.',
                   'Enter your flight departure or arrival time for Juanda Airport routes so we can suggest the safest pickup slot.',
-                )
+                ) : t('Isi jam jemput yang diinginkan. Admin akan mengonfirmasi jadwal.', 'Enter your preferred pickup time for confirmation.')
               }}
             </p>
           </div>

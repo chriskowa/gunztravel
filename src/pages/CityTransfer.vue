@@ -1,50 +1,46 @@
 <script setup>
 import { computed } from 'vue'
-import { useRoute } from 'vue-router'
+import TravelLandingPage from './TravelLandingPage.vue'
 import { useLang } from '../composables/useLang'
-import { GUNZ_WA_PHONE } from '../utils/whatsappBooking'
 
 const props = defineProps({ trip: { type: Object, required: true } })
 const { t } = useLang()
-const route = useRoute()
-const reverse = computed(() => ({
-  path: '/travel-' + props.trip.to.toLowerCase() + '-' + props.trip.from.toLowerCase() + '/',
-  query: route.query,
-}))
-const contact = computed(() => {
-  const { from, to } = props.trip
-  const msg = t(
-    'Halo Gunz Travel, saya ingin cek jadwal dan tarif travel dari ' + from + ' ke ' + to + '.',
-    'Hello Gunz Travel, please send times and fares from ' + from + ' to ' + to + '.',
-  )
-  return 'https://wa.me/' + GUNZ_WA_PHONE + '?text=' + encodeURIComponent(msg)
+const details = computed(() => {
+  const { from, to, pickup, drop, id, en, image } = props.trip
+  const label = from + ' \u2192 ' + to
+  const airport = from === 'Juanda'
+  const tip = airport
+    ? t('Kirim nomor penerbangan dan terminal kedatangan agar admin bisa menentukan titik temu.', 'Share your flight number and arrival terminal to arrange a meeting point.')
+    : t('Kirim lokasi penjemputan, alamat tujuan, dan jam tiba yang Anda inginkan.', 'Share your pickup and destination addresses and preferred arrival time.')
+  const price = t('Cek tarif via WA', 'Ask for a quote')
+  return {
+    title: 'Travel ' + from + t(' ke ', ' to ') + to,
+    subtitle: t(id, en), routeLabel: label, heroImage: image,
+    bookingService: 'Travel ' + from + ' ' + to,
+    pickupAreas: pickup, dropAreas: drop, priceFrom: price,
+    schedule: [{
+      time: airport ? t('Setelah mendarat', 'After landing') : t('Jam jemput', 'Pickup time'),
+      eta: t('Konfirmasi via WA', 'Confirm via WhatsApp'),
+      note: tip,
+    }],
+    notes: [tip, t('Sertakan jumlah penumpang dan koper agar admin dapat mencocokkan kapasitas kendaraan.', 'Share your passenger and luggage count so we can check vehicle capacity.')],
+    pricingOptions: [
+      { tag: label, name: t('Travel reguler', 'Shared shuttle'), price, desc: t('Tarif per orang sesuai titik jemput dan tujuan.', 'Per person, based on pickup and destination.'), features: pickup },
+      { tag: label, name: t('Carter satu mobil', 'Private car'), price, desc: t('Untuk keluarga atau rombongan yang ingin berangkat bersama.', 'For families or groups travelling together.'), features: drop },
+    ],
+    faqs: [
+      { q: t('Di mana saya bisa dijemput di ', 'Where can I be picked up in ') + from + '?', a: pickup.join(', ') + '. ' + tip },
+      { q: t('Bagaimana cara cek tarif ke ', 'How do I check fares to ') + to + '?', a: t('Kirim tanggal perjalanan, jumlah penumpang, dan kedua alamat melalui WhatsApp. Admin akan mengonfirmasi tarif sebelum Anda memesan.', 'Send your travel date, passenger count and addresses via WhatsApp for a quote before booking.') },
+    ],
+  }
 })
 </script>
 
 <template>
-  <main class="mx-auto max-w-6xl px-5 py-8 md:py-16">
-    <div class="grid items-center gap-8 lg:grid-cols-2">
-      <section>
-        <p class="mb-3 font-semibold text-brand-800">{{ t('Travel antar kota', 'City transfers') }}</p>
-        <h1 class="text-4xl font-bold tracking-tight md:text-5xl">
-          Travel {{ trip.from }} {{ t('ke', 'to') }} {{ trip.to }}
-        </h1>
-        <p class="mt-5 text-lg leading-relaxed text-slate-700">{{ t(trip.id, trip.en) }}</p>
-        <a :href="contact" target="_blank" rel="noopener" class="mt-6 inline-flex rounded-xl bg-emerald-800 px-5 py-4 font-bold text-white hover:bg-emerald-900">
-          {{ t('Cek tarif & jadwal via WhatsApp', 'Check fares & times on WhatsApp') }}
-        </a>
-        <p class="mt-3 text-sm text-slate-600">{{ t('Siapkan tanggal perjalanan dan jumlah penumpang.', 'Include your travel date and passenger count.') }}</p>
-        <router-link :to="reverse" class="mt-5 inline-block font-semibold underline underline-offset-4">
-          {{ t('Arah sebaliknya', 'Return trip') }} ? {{ trip.to }} ? {{ trip.from }}
-        </router-link>
-      </section>
-      <img :src="trip.image" alt="" class="aspect-[4/3] w-full rounded-2xl object-cover" fetchpriority="high" />
-    </div>
-    <dl class="mt-10 grid gap-6 border-t border-slate-200 pt-6 md:grid-cols-2">
-      <div v-for="side in ['pickup', 'drop']" :key="side">
-        <dt class="text-xl font-bold">{{ side === 'pickup' ? t('Jemput di ', 'Pickup in ') + trip.from : t('Antar ke ', 'Drop-off in ') + trip.to }}</dt>
-        <dd class="mt-2 text-slate-700">{{ trip[side].join(' ? ') }}</dd>
-      </div>
-    </dl>
-  </main>
+  <TravelLandingPage :key="trip.path" :transfer="trip" v-bind="details" />
+  <p class="mx-auto max-w-6xl px-5 py-4 text-xs text-slate-600">
+    <a class="underline" :href="'https://commons.wikimedia.org/wiki/File:' + trip.photo[3]">{{ trip.photo[1] }}</a>
+    &middot; {{ trip.photo[2] }} &middot;
+    <a class="underline" :href="'https://creativecommons.org/licenses/' + trip.photo[4] + '/'">CC {{ trip.photo[4].replace('/', ' ').toUpperCase() }}</a>
+  </p>
 </template>

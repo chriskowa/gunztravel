@@ -23,6 +23,7 @@ import StepsSection from '../sections/StepsSection.vue'
 const { isEn, t } = useLang()
 
 const props = defineProps({
+  transfer: { type: Object, default: null },
   title: { type: String, required: true },
   subtitle: { type: String, required: true },
   routeLabel: { type: String, required: true },
@@ -59,6 +60,7 @@ function waOption(optName) {
 }
 
 const defaultBookingDestination = computed(() => {
+  if (props.transfer) return props.transfer.to
   const srv = String(props.bookingService || '').toLowerCase()
   if (srv.includes('juanda malang')) return 'Malang / Batu'
   if (srv.includes('juanda')) return 'Bandara Juanda (T1 / T2)'
@@ -194,7 +196,7 @@ watchEffect(() => {
       isPartOf: { '@id': 'https://gunztravel.com/#website' },
     },
     areaServed: [...props.pickupAreas, ...props.dropAreas],
-    offers: {
+    offers: !props.priceFrom.match(/\d/) ? undefined : {
       '@type': 'Offer',
       price: props.priceFrom.replace(/[^0-9]/g, '') || '150000',
       priceCurrency: 'IDR',
@@ -239,7 +241,7 @@ onUnmounted(() => {
       <div class="mx-auto grid max-w-7xl gap-8 px-4 py-8 sm:px-6 lg:grid-cols-[1.08fr_0.92fr] lg:px-8 lg:py-16">
         <div class="flex flex-col justify-center">
           <p class="text-xs font-extrabold uppercase tracking-[0.16em] text-brand-700">
-            {{ routeLabel }} · {{ t('Mulai', 'From') }} {{ priceFrom }}
+            {{ routeLabel }} · {{ transfer ? '' : t('Mulai', 'From') }} {{ priceFrom }}
           </p>
 
           <h1 class="mt-2 max-w-3xl text-2xl font-black leading-tight tracking-tight text-slate-950 sm:text-4xl lg:text-5xl">
@@ -250,6 +252,9 @@ onUnmounted(() => {
             {{ subtitle }}
           </p>
 
+          <router-link v-if="transfer" :to="{ path: '/travel-' + transfer.to.toLowerCase() + '-' + transfer.from.toLowerCase() + '/', query: $route.query }" class="mt-3 inline-block text-sm font-bold text-brand-800 underline underline-offset-4">
+            {{ t('Arah sebaliknya', 'Return trip') }} &middot; {{ transfer.to }} &rarr; {{ transfer.from }}
+          </router-link>
           <div class="mt-6 flex flex-col gap-2.5 sm:flex-row sm:items-center">
             <!-- Desktop primary WA CTA -->
             <a
@@ -298,10 +303,10 @@ onUnmounted(() => {
             <div class="rounded-2xl border border-slate-200 bg-white p-3 sm:p-4">
               <div class="flex items-center gap-1.5 text-xs font-extrabold text-slate-900 sm:text-sm">
                 <font-awesome-icon class="text-brand-700" :icon="faHeadset" />
-                <span class="truncate">{{ t('Respon Cepat', 'Fast Admin') }}</span>
+                <span class="truncate">{{ transfer ? t('Bantuan', 'Help') : t('Respon Cepat', 'Fast Admin') }}</span>
               </div>
               <p class="mt-1 hidden text-xs leading-5 text-slate-600 sm:block">
-                {{ t('Admin standby 24 jam bantu jadwal penerbangan.', '24/7 WhatsApp support for flight schedules.') }}
+                {{ transfer ? t('Konfirmasi jam jemput lewat WhatsApp.', 'Confirm pickup time via WhatsApp.') : t('Admin standby 24 jam bantu jadwal penerbangan.', '24/7 WhatsApp support for flight schedules.') }}
               </p>
             </div>
           </div>
@@ -311,7 +316,7 @@ onUnmounted(() => {
           <div v-if="showHeroImage" class="relative w-full overflow-hidden rounded-2xl shadow-soft">
             <img
               :src="$asset(heroImage)"
-              :alt="`${title} - Gunz Travel Malang`"
+              :alt="transfer?.photo[1] || title"
               width="800"
               height="600"
               class="block h-[220px] w-full object-cover sm:h-[360px] lg:h-[420px]"
@@ -326,7 +331,7 @@ onUnmounted(() => {
                 {{ t('Via Tol · Jemput Alamat', 'Via Toll Road · Direct Pickup') }}
               </span>
               <p class="mt-2 text-lg font-black leading-snug sm:text-2xl">{{ routeLabel }}</p>
-              <p class="mt-0.5 text-xs text-slate-200 sm:text-sm">{{ t('Mulai', 'From') }} {{ priceFrom }}</p>
+              <p class="mt-0.5 text-xs text-slate-200 sm:text-sm">{{ transfer ? '' : t('Mulai', 'From') }} {{ priceFrom }}</p>
             </div>
           </div>
 
@@ -467,11 +472,11 @@ onUnmounted(() => {
               {{ t('Cakupan Area & Jadwal', 'Coverage & Departure Slots') }}
             </p>
             <h2 class="mt-1.5 text-xl font-black tracking-tight text-slate-950 sm:text-3xl">
-              {{ t('Penjemputan Malang, Batu & Singosari dengan jadwal fleksibel', 'Door-to-door pickup in Malang, Batu & Singosari') }}
+              {{ transfer ? routeLabel : t('Penjemputan Malang, Batu & Singosari dengan jadwal fleksibel', 'Door-to-door pickup in Malang, Batu & Singosari') }}
             </h2>
             <p class="mt-2.5 text-sm leading-6 text-slate-600 sm:text-base">
               {{
-                t(
+                transfer ? notes[0] : t(
                   'Kami menyesuaikan jam berangkat Anda, terutama untuk penerbangan pagi di Bandara Juanda atau kedatangan malam.',
                   'Schedules align with your flight or train timing, including early-morning Juanda departures and late arrivals.',
                 )

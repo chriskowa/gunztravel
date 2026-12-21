@@ -24,7 +24,7 @@ const routes = [
     name: trip.path.slice(1,-1),
     component: () => import('./pages/CityTransfer.vue'),
     props: { trip },
-    meta: { title: 'Travel ' + trip.from + ' ke ' + trip.to + ' | Gunz Travel', description: trip.id, ogImage: trip.image },
+    meta: { title: 'Travel ' + trip.from + ' ke ' + trip.to, description: trip.id, ogImage: trip.image },
   })),
   {
     path: '/',
