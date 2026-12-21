@@ -1,9 +1,11 @@
 import { tourRouteMetaList } from './tourRoutesMeta.js'
 import { blogPosts } from './blogPosts.js'
+import { cityTransfers } from './cityTransfers.js'
 
 export const BASE_URL = 'https://gunztravel.com'
 
 export const CORE_ROUTES = [
+  ...cityTransfers.map(({ path }) => ({ path, priority: '0.8', changefreq: 'weekly' })),
   { path: '/', priority: '1.0', changefreq: 'weekly' },
   { path: '/travel-malang-juanda/', priority: '0.9', changefreq: 'weekly' },
   { path: '/travel-malang-surabaya/', priority: '0.9', changefreq: 'weekly' },

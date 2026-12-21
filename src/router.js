@@ -1,4 +1,5 @@
 import { nextTick } from 'vue'
+import { cityTransfers } from './data/cityTransfers'
 import { createRouter, createWebHistory } from 'vue-router'
 import HomePage from './pages/HomePage.vue'
 import { tourRouteMetaList } from './data/tourRoutesMeta'
@@ -18,6 +19,13 @@ const AboutPolicyPage = () => import('./pages/AboutPolicyPage.vue')
 const siteName = 'Gunz Travel'
 
 const routes = [
+  ...cityTransfers.map(trip => ({
+    path: trip.path,
+    name: trip.path.slice(1,-1),
+    component: () => import('./pages/CityTransfer.vue'),
+    props: { trip },
+    meta: { title: 'Travel ' + trip.from + ' ke ' + trip.to + ' | Gunz Travel', description: trip.id, ogImage: trip.image },
+  })),
   {
     path: '/',
     name: 'home',

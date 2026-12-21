@@ -1,4 +1,5 @@
 <script setup>
+import { cityTransfers } from '../data/cityTransfers'
 import { computed } from 'vue'
 import { faWhatsapp } from '@fortawesome/free-brands-svg-icons'
 import { faPhone } from '@fortawesome/free-solid-svg-icons'
@@ -69,6 +70,7 @@ const waHref = computed(() => {
             <router-link class="hover:text-brand-800 hover:underline" to="/travel-malang-surabaya/">Travel Malang Surabaya</router-link>
             <router-link class="hover:text-brand-800 hover:underline" to="/travel-juanda-malang/">Travel Juanda Malang</router-link>
             <router-link class="hover:text-brand-800 hover:underline" to="/travel-batu-juanda/">Travel Batu Juanda</router-link>
+            <router-link v-for="trip in cityTransfers" :key="trip.path" :to="trip.path" class="hover:text-brand-800 hover:underline">Travel {{ trip.from }} ? {{ trip.to }}</router-link>
             <router-link class="hover:text-brand-800 hover:underline" to="/sewa-mobil-malang/">{{ t('Sewa Mobil Malang', 'Malang Car Rental') }}</router-link>
             <router-link class="hover:text-brand-800 hover:underline" to="/blog/">{{ t('Blog & Panduan', 'Blog & Guides') }}</router-link>
             <router-link class="hover:text-brand-800 hover:underline" to="/tentang-kami/">{{ t('Tentang Kami & Kebijakan', 'About & Policies') }}</router-link>
