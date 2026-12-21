@@ -306,4 +306,28 @@
     <priority>0.7</priority>
     <changefreq>monthly</changefreq>
   </url>
+  <url>
+    <loc>https://gunztravel.com/travel-surabaya-malang/</loc>
+    <lastmod>2026-12-21</lastmod>
+    <priority>0.8</priority>
+    <changefreq>weekly</changefreq>
+  </url>
+  <url>
+    <loc>https://gunztravel.com/travel-surabaya-batu/</loc>
+    <lastmod>2026-12-21</lastmod>
+    <priority>0.8</priority>
+    <changefreq>weekly</changefreq>
+  </url>
+  <url>
+    <loc>https://gunztravel.com/travel-batu-surabaya/</loc>
+    <lastmod>2026-12-21</lastmod>
+    <priority>0.8</priority>
+    <changefreq>weekly</changefreq>
+  </url>
+  <url>
+    <loc>https://gunztravel.com/travel-juanda-batu/</loc>
+    <lastmod>2026-12-21</lastmod>
+    <priority>0.8</priority>
+    <changefreq>weekly</changefreq>
+  </url>
 </urlset>
