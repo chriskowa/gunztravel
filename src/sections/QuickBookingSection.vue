@@ -1,6 +1,8 @@
 <script setup>
 import { cityTransfers } from '../data/cityTransfers'
+import { SURABAYA_AREAS } from '../data/surabayaAreas'
 const routeServices = cityTransfers.map(({ from, to }) => 'Travel ' + from + ' ' + to)
+const areaServices = SURABAYA_AREAS.map((a) => a.bookingService)
 import { computed, reactive, ref, watch } from 'vue'
 import { faWhatsapp } from '@fortawesome/free-brands-svg-icons'
 import { faLocationCrosshairs, faLocationDot, faSpinner, faXmark } from '@fortawesome/free-solid-svg-icons'
@@ -39,7 +41,7 @@ const SERVICE_OPTIONS = [
 function normalizeServiceValue(raw) {
   const val = String(raw || '').trim()
   if (!val) return 'Travel Malang Juanda'
-  if (SERVICE_OPTIONS.includes(val)) return val
+  if (SERVICE_OPTIONS.includes(val) || areaServices.includes(val)) return val
   const lower = val.toLowerCase()
   if (lower.includes('tanjung penyu')) return 'Travel & Wisata Tanjung Penyu'
   if (lower.includes('fun trail') || lower.includes('savana')) return 'Paket Fun Trail Savana Bromo'

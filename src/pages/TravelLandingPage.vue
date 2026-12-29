@@ -13,6 +13,7 @@ import {
   faVanShuttle,
 } from '@fortawesome/free-solid-svg-icons'
 import { fleets } from '../data/fleets'
+import { SURABAYA_AREAS } from '../data/surabayaAreas'
 import { useLang } from '../composables/useLang'
 import { openWhatsAppBooking } from '../utils/whatsappBooking'
 import FleetSection from '../sections/FleetSection.vue'
@@ -39,6 +40,9 @@ const props = defineProps({
   faqs: { type: Array, default: () => [] },
   guideSections: { type: Array, default: () => [] },
   relatedGuides: { type: Array, default: () => [] },
+  parentRoute: { type: Object, default: null },
+  defaultDestinationOverride: { type: String, default: '' },
+  showSurabayaHub: { type: Boolean, default: false },
 })
 
 const phone = '6281805093192'
@@ -60,6 +64,7 @@ function waOption(optName) {
 }
 
 const defaultBookingDestination = computed(() => {
+  if (props.defaultDestinationOverride) return props.defaultDestinationOverride
   if (props.transfer) return props.transfer.to
   const srv = String(props.bookingService || '').toLowerCase()
   if (srv.includes('juanda malang')) return 'Malang / Batu'
@@ -217,13 +222,35 @@ watchEffect(() => {
     })
   }
 
+  const breadcrumbItems = [
+    { '@type': 'ListItem', position: 1, name: 'Home', item: baseUrl + '/' },
+  ]
+  if (props.parentRoute?.path && props.parentRoute?.name) {
+    breadcrumbItems.push({
+      '@type': 'ListItem',
+      position: 2,
+      name: props.parentRoute.name,
+      item: baseUrl + props.parentRoute.path,
+    })
+    breadcrumbItems.push({
+      '@type': 'ListItem',
+      position: 3,
+      name: props.title,
+      item: canonicalUrl,
+    })
+  } else {
+    breadcrumbItems.push({
+      '@type': 'ListItem',
+      position: 2,
+      name: props.title,
+      item: canonicalUrl,
+    })
+  }
+
   setJsonLd('ld-breadcrumb', {
     '@context': 'https://schema.org',
     '@type': 'BreadcrumbList',
-    itemListElement: [
-      { '@type': 'ListItem', position: 1, name: 'Home', item: baseUrl + '/' },
-      { '@type': 'ListItem', position: 2, name: props.title, item: canonicalUrl },
-    ],
+    itemListElement: breadcrumbItems,
   })
 })
 
@@ -243,6 +270,15 @@ onUnmounted(() => {
           <p class="text-xs font-extrabold uppercase tracking-[0.16em] text-brand-700">
             {{ routeLabel }} · {{ transfer ? '' : t('Mulai', 'From') }} {{ priceFrom }}
           </p>
+
+          <router-link
+            v-if="parentRoute"
+            :to="parentRoute.path"
+            class="mt-2 inline-flex w-fit items-center gap-1.5 text-xs font-bold text-slate-600 underline decoration-slate-300 underline-offset-4 transition hover:text-brand-800 hover:decoration-brand-400"
+          >
+            <span aria-hidden="true">←</span>
+            <span>{{ parentRoute.name }}</span>
+          </router-link>
 
           <h1 class="mt-2 max-w-3xl text-2xl font-black leading-tight tracking-tight text-slate-950 sm:text-4xl lg:text-5xl">
             {{ title }}
@@ -686,6 +722,33 @@ onUnmounted(() => {
             </router-link>
             <router-link to="/paket-wisata-tumpak-sewu/" class="rounded-xl bg-slate-100 px-3.5 py-2 text-xs font-extrabold text-slate-800 transition hover:bg-slate-200">
               Tumpak Sewu
+            </router-link>
+          </div>
+        </div>
+        <div v-if="showSurabayaHub || route.path === '/travel-malang-surabaya/'" class="mt-4 rounded-2xl border border-brand-200/80 bg-brand-50/45 p-5 sm:p-7">
+          <p class="text-xs font-extrabold uppercase tracking-[0.16em] text-brand-800">
+            {{ t('Titik Tujuan Populer di Surabaya', 'Popular Drop-off Hubs in Surabaya') }}
+          </p>
+          <p class="mt-1 text-sm text-slate-600">
+            {{
+              t(
+                'Pilih area atau hub tujuan di Surabaya untuk melihat rute tol, estimasi waktu, dan titik antar terdekat.',
+                'Choose a specific Surabaya hub to see the toll exit, estimated travel time, and drop-off points.',
+              )
+            }}
+          </p>
+          <div class="mt-3.5 grid gap-2 sm:grid-cols-2 lg:grid-cols-4">
+            <router-link
+              v-for="area in SURABAYA_AREAS"
+              :key="area.path"
+              :to="area.path"
+              class="flex min-h-[44px] items-center justify-between gap-2 rounded-xl border px-3.5 py-2 text-xs font-extrabold transition"
+              :class="route.path === area.path || `${route.path}/` === area.path
+                ? 'border-brand-600 bg-brand-500 text-ink-900'
+                : 'border-slate-200 bg-white text-slate-900 hover:border-brand-400 hover:text-brand-800'"
+            >
+              <span>{{ area.shortName }}</span>
+              <span aria-hidden="true" class="opacity-70">→</span>
             </router-link>
           </div>
         </div>

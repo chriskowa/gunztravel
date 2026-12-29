@@ -1,5 +1,6 @@
 import { nextTick } from 'vue'
 import { cityTransfers } from './data/cityTransfers'
+import { SURABAYA_AREAS } from './data/surabayaAreas'
 import { createRouter, createWebHistory } from 'vue-router'
 import HomePage from './pages/HomePage.vue'
 import { tourRouteMetaList } from './data/tourRoutesMeta'
@@ -25,6 +26,19 @@ const routes = [
     component: () => import('./pages/CityTransfer.vue'),
     props: { trip },
     meta: { title: 'Travel ' + trip.from + ' ke ' + trip.to, description: trip.id, ogImage: trip.image },
+  })),
+  ...SURABAYA_AREAS.map((area) => ({
+    path: area.path,
+    alias: area.path.slice(0, -1),
+    name: area.slug,
+    component: () => import('./pages/SurabayaAreaPage.vue'),
+    props: { area },
+    meta: {
+      title: area.metaTitle,
+      description: area.metaDescription,
+      keywords: area.keywords,
+      ogImage: area.heroImage,
+    },
   })),
   {
     path: '/',

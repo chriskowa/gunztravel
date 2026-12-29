@@ -330,4 +330,52 @@
     <priority>0.8</priority>
     <changefreq>weekly</changefreq>
   </url>
+  <url>
+    <loc>https://gunztravel.com/travel-malang-stasiun-gubeng/</loc>
+    <lastmod>2026-12-30</lastmod>
+    <priority>0.8</priority>
+    <changefreq>weekly</changefreq>
+  </url>
+  <url>
+    <loc>https://gunztravel.com/travel-malang-stasiun-pasar-turi/</loc>
+    <lastmod>2026-12-30</lastmod>
+    <priority>0.8</priority>
+    <changefreq>weekly</changefreq>
+  </url>
+  <url>
+    <loc>https://gunztravel.com/travel-malang-bungurasih/</loc>
+    <lastmod>2026-12-30</lastmod>
+    <priority>0.8</priority>
+    <changefreq>weekly</changefreq>
+  </url>
+  <url>
+    <loc>https://gunztravel.com/travel-malang-tanjung-perak/</loc>
+    <lastmod>2026-12-30</lastmod>
+    <priority>0.8</priority>
+    <changefreq>weekly</changefreq>
+  </url>
+  <url>
+    <loc>https://gunztravel.com/travel-malang-surabaya-barat/</loc>
+    <lastmod>2026-12-30</lastmod>
+    <priority>0.8</priority>
+    <changefreq>weekly</changefreq>
+  </url>
+  <url>
+    <loc>https://gunztravel.com/travel-malang-surabaya-timur/</loc>
+    <lastmod>2026-12-30</lastmod>
+    <priority>0.8</priority>
+    <changefreq>weekly</changefreq>
+  </url>
+  <url>
+    <loc>https://gunztravel.com/travel-malang-surabaya-selatan/</loc>
+    <lastmod>2026-12-30</lastmod>
+    <priority>0.8</priority>
+    <changefreq>weekly</changefreq>
+  </url>
+  <url>
+    <loc>https://gunztravel.com/travel-malang-surabaya-pusat/</loc>
+    <lastmod>2026-12-30</lastmod>
+    <priority>0.8</priority>
+    <changefreq>weekly</changefreq>
+  </url>
 </urlset>

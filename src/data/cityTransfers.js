@@ -20,6 +20,6 @@ export const cityTransfers = [
 ].map(([from, to, id, en], index) => ({
   from, to, id, en, pickup: places[from], drop: places[to],
   path: '/travel-' + from.toLowerCase() + '-' + to.toLowerCase() + '/',
-  image: '/images/hero/' + photos[index][0] + '.jpg',
+  image: '/images/hero/' + photos[index][0] + '.webp',
   photo: photos[index],
 }))
